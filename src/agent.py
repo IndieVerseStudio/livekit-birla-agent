@@ -27,6 +27,7 @@ from tools.instruction_loader import load_instructions_for_intent, get_available
 from tools.code_history_tool import code_history_tool
 from tools.cash_transfer_tool import cash_transfer_history_tool
 from tools.account_block_status import account_block_status_tool
+from tools.tds_enquiry_tool import tds_enquiry_tool
 
 from livekit.plugins import google
 
@@ -56,7 +57,8 @@ class Assistant(Agent):
                 get_available_instruction_flows,
                 code_history_tool,
                 cash_transfer_history_tool,
-                account_block_status_tool
+                account_block_status_tool,
+                tds_enquiry_tool
             ]
         )
 

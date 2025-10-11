@@ -1,126 +1,76 @@
-"""
-KYC Status Checker tool for KYC Customer Care Bot.
-Checks KYC completion status and calculates timeline information.
-"""
-
-import csv
-import os
-from datetime import datetime, timedelta
 from typing import Dict, Any
 from livekit.agents import function_tool, RunContext
+from utils.common import (
+    read_csv_file, find_row_by_field, create_error_response, create_success_response,
+    validate_required_fields, clean_string
+)
+from utils.base_tool import CSVTool
 
-def _get_data_file_path() -> str:
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(os.path.dirname(current_dir))  # Go up two levels from src/tools/
-    return os.path.join(project_root, "data", "mock.csv")
+
+class KYCStatusCheckerTool(CSVTool):
+    def __init__(self):
+        super().__init__("KYC Status Checker Tool")
+    
+    def process(self, opus_pc_id: str) -> Dict[str, Any]:
+        error = validate_required_fields({"opus_pc_id": opus_pc_id}, ["opus_pc_id"])
+        if error:
+            return create_error_response(error)
+        
+        csv_result = self.read_csv_data("data/mock.csv")
+        if not csv_result["success"]:
+            return create_error_response("Customer data file not found")
+        
+        customer_row = find_row_by_field(csv_result["data"], "opus_id", opus_pc_id.strip())
+        if not customer_row:
+            return create_error_response("Customer not found", opus_pc_id=opus_pc_id)
+        
+        kyc_status = clean_string(customer_row.get("kyc_status", ""))
+        account_status = clean_string(customer_row.get("status", ""))
+        is_approved = kyc_status.upper() == "APPROVED"
+        
+        message = self._get_kyc_message(kyc_status, account_status)
+        
+        customer = {
+            "id": customer_row.get("id", ""),
+            "name": clean_string(f"{customer_row.get('first_name', '')} {customer_row.get('last_name', '')}"),
+            "phone": customer_row.get("mobile_number", ""),
+            "email": customer_row.get("email", ""),
+            "opus_pc_id": customer_row.get("opus_id", ""),
+            "kyc_status": kyc_status,
+            "account_status": account_status,
+        }
+        
+        return create_success_response(
+            opus_pc_id=opus_pc_id,
+            kyc_status=kyc_status,
+            account_status=account_status,
+            is_kyc_approved=is_approved,
+            message=message,
+            customer=customer
+        )
+    
+    def _get_kyc_message(self, kyc_status: str, account_status: str) -> str:
+        status_upper = kyc_status.upper()
+        if status_upper == "APPROVED":
+            return f"KYC is approved and account is {account_status.lower()}"
+        elif status_upper == "PENDING":
+            return f"KYC is pending approval"
+        elif status_upper == "REJECTED":
+            return f"KYC is rejected and account is {account_status.lower()}"
+        else:
+            return f"KYC status is {kyc_status.lower()}"
+
+
+def get_kyc_status(opus_pc_id: str) -> Dict[str, Any]:
+    tool = KYCStatusCheckerTool()
+    return tool.execute(opus_pc_id=opus_pc_id)
+
+
+def kyc_status_checker_func(opus_pc_id: str) -> Dict[str, Any]:
+    return get_kyc_status(opus_pc_id)
+
 
 @function_tool()
-async def kyc_status_checker_tool(context: RunContext, opus_id: str) -> dict:
-    """Check KYC status and calculate timeline for account approval."""
-    try:
-        data_file = _get_data_file_path()
-        
-        if not os.path.exists(data_file):
-            return {
-                "success": False,
-                "error": f"Customer data file not found at {data_file}"
-            }
-        
-        # Find the customer record
-        customer_record = None
-        with open(data_file, 'r', encoding='utf-8') as file:
-            csv_reader = csv.DictReader(file)
-            
-            for row in csv_reader:
-                if row.get('opus_id', '') == opus_id:
-                    customer_record = row
-                    break
-        
-        if not customer_record:
-            return {
-                "success": False,
-                "error": f"No customer found with Opus ID: {opus_id}"
-            }
-        
-        # Extract KYC information
-        kyc_status = customer_record.get('kyc_status', '')
-        is_aadhar_added = customer_record.get('is_aadhar_added', '').lower() == 'true'
-        is_pan_added = customer_record.get('is_pan_added', '').lower() == 'true'
-        is_bank_added = customer_record.get('is_bank_added', '').lower() == 'true'
-        is_upi_added = customer_record.get('is_upi_added', '').lower() == 'true'
-        data_created_days = int(customer_record.get('data_created', 0))
-        
-        # Calculate registration date (assuming data_created is days ago)
-        registration_date = datetime.now() - timedelta(days=data_created_days)
-    
-        
-        if kyc_status == 'F':
-            days_since_kyc = data_created_days
-            days_remaining = max(0, 30 - days_since_kyc)
-            
-            if days_since_kyc <= 30:
-                recommendation = "within_timeline"
-                message = f"KYC is done, you need to wait {days_remaining} days"
-            else:
-                recommendation = "timeline_exceeded"
-                message = "KYC completion 30 days passed. Contact TSM or raise a complaint."
-                
-        elif kyc_status == 'P':
-            recommendation = "partial_kyc"
-            missing_docs = []
-            if not is_aadhar_added:
-                missing_docs.append("Aadhar")
-            if not is_pan_added:
-                missing_docs.append("PAN")
-            if not is_bank_added:
-                missing_docs.append("Bank Details")
-            if not is_upi_added:
-                missing_docs.append("UPI")
-                
-            message = f"KYC is not complete. Please complete {', '.join(missing_docs)}"
-            
-        elif kyc_status == 'R':
-            recommendation = "kyc_rejected"
-            message = "KYC is rejected. Please submit documents again."
-            
-        elif kyc_status == 'N':
-            recommendation = "kyc_not_started"
-            message = "KYC is not started. Please complete KYC process."
-            
-        else:
-            recommendation = "unknown_status"
-            message = "KYC status unclear. Please check with TSM"
-        
-        return {
-            "success": True,
-            "opus_id": opus_id,
-            "kyc_status": kyc_status,
-            "kyc_status_description": {
-                'F': 'Full KYC Complete',
-                'P': 'Partial KYC',
-                'R': 'KYC Rejected',
-                'N': 'KYC Not Started'
-            }.get(kyc_status, 'Unknown'),
-            "documents_status": {
-                "aadhar": is_aadhar_added,
-                "pan": is_pan_added,
-                "bank": is_bank_added,
-                "upi": is_upi_added
-            },
-            "timeline_info": {
-                "registration_date": registration_date.strftime("%Y-%m-%d"),
-                "days_since_registration": data_created_days,
-                "days_remaining_for_approval": max(0, 30 - data_created_days) if kyc_status == 'F' else None,
-                "timeline_exceeded": data_created_days > 30 and kyc_status == 'F'
-            },
-            "recommendation": recommendation,
-            "message": message,
-            "customer_name": f"{customer_record.get('first_name', '')} {customer_record.get('last_name', '')}".strip()
-        }
-        
-    except Exception as e:
-        return {
-            "success": False,
-            "error": f"Error checking KYC status: {str(e)}"
-        }
-
+async def kyc_status_checker_tool(context: RunContext, opus_pc_id: str) -> dict:
+    """Checks the KYC status of a customer using their Opus ID."""
+    return kyc_status_checker_func(opus_pc_id=opus_pc_id)

@@ -1,356 +1,244 @@
-import csv
-import os
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 from livekit.agents import function_tool, RunContext
-from utils.helper import get_file_path
-
-TYPE_LABELS: Dict[str, str] = {
-    "U": "UPI transaction",
-    "B": "Bank Transfer",
-}
-
-STATUS_LABELS: Dict[str, str] = {
-    "P": "Pending",
-    "Y": "Success",
-    "N": "Failed",
-    "R": "Rejected",
-}
-
-def _parse_dt(value: str) -> Optional[datetime]:
-    """Parse CSV datetime like '11/08/25 10:50'. Return None if unknown."""
-    if not value:
-        return None
-    value = value.strip()
-    if not value:
-        return None
-    patterns = [
-        "%d/%m/%y %H:%M:%S",
-        "%d/%m/%y %H:%M",
-    ]
-    for p in patterns:
-        try:
-            return datetime.strptime(value, p)
-        except Exception:
-            continue
-    return None
-
-def _compute_point_balance(opus_pc_id: str) -> Dict[str, Any]:
-    """Compute or fetch the latest balance for an opus_pc_id from point_history.csv.
-
-    Preference order:
-    1) Latest non-empty balance field by created_at
-    2) Fallback to computed sum of credits (C) minus debits (D)
-    """
-    result: Dict[str, Any] = {
-        "balance": None,
-        "source": None,
-        "as_of": None,
-    }
-
-    path = get_file_path("data/point_history.csv")
-    if not os.path.exists(path):
-        return result
-
-    rows: List[Dict[str, str]] = []
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                if (row.get("opus_pc_id") or "").strip() == opus_pc_id:
-                    rows.append(row)
-    except Exception:
-        return result
-
-    if not rows:
-        return result
-
-    # Sort by created_at desc
-    rows.sort(key=lambda r: _parse_dt(r.get("created_at", "")) or datetime.min, reverse=True)
-
-    # Try latest non-empty balance field
-    for r in rows:
-        bal_raw = (r.get("balance") or "").strip()
-        if bal_raw != "":
-            result["balance"] = bal_raw
-            result["source"] = "balance_field"
-            result["as_of"] = r.get("created_at")
-            break
-
-    return result
+from utils.common import (
+    read_csv_file, filter_rows_by_field, get_latest_record, get_records_by_status,
+    create_error_response, create_success_response, validate_required_fields,
+    parse_datetime, to_int, sort_key
+)
+from utils.base_tool import CSVTool
 
 
-def _sort_key(row: Dict[str, str]) -> Tuple[Optional[datetime], Optional[datetime], int]:
-    """Sort primarily by created_at, then updated_at, then id (desc)."""
-    def to_int(v: Optional[str]) -> int:
-        try:
-            if v is None or v == "":
-                return 0
-            return int(float(v))
-        except Exception:
-            return 0
-
-    return (
-        _parse_dt(row.get("created_at", "")) or _parse_dt(row.get("updated_at", "")),
-        _parse_dt(row.get("updated_at", "")),
-        to_int(row.get("id")),
-    )
+TYPE_LABELS = {"U": "UPI transaction", "B": "Bank Transfer"}
+STATUS_LABELS = {"P": "Pending", "Y": "Success", "N": "Failed", "R": "Rejected"}
 
 
-def _load_reference_map() -> Dict[str, List[Dict[str, str]]]:
-    """Load reference rows keyed by cash_transfer_id (string)."""
-    ref_path = get_file_path("data/cash_transfer_reference.csv")
-    ref_map: Dict[str, List[Dict[str, str]]] = {}
-    if not os.path.exists(ref_path):
-        return ref_map
-    try:
-        with open(ref_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                key = str(row.get("cash_transfer_id", "")).strip()
-                if not key:
-                    continue
-                ref_map.setdefault(key, []).append(row)
-    except Exception:
-        return ref_map
-    return ref_map
-
-
-def _row_to_entry(row: Dict[str, str], ref_rows: List[Dict[str, str]]) -> Dict[str, Any]:
-    """Project minimal fields needed by the agent for redemption guidance."""
-    type_code = (row.get("type") or "").strip().upper()
-    status_code = (row.get("status") or "").strip().upper()
-
-    # Attach latest reference snapshot if available
-    latest_ref = ref_rows[-1] if ref_rows else None
-    reference = None
-    if latest_ref:
-        reference = {
-            "latitude": latest_ref.get("latitude"),
-            "longitude": latest_ref.get("longitude"),
-            "factor": latest_ref.get("factor"),
-            "transaction_rspn": latest_ref.get("transaction_rspn"),
-            "status_rspn": latest_ref.get("status_rspn"),
-            "created_at": latest_ref.get("created_at"),
-            "updated_at": latest_ref.get("updated_at"),
+class CashTransferTool(CSVTool):
+    def __init__(self):
+        super().__init__("Cash Transfer Tool")
+    
+    def process(self, opus_pc_id: str, limit: int = 3) -> Dict[str, Any]:
+        error = validate_required_fields({"opus_pc_id": opus_pc_id}, ["opus_pc_id"])
+        if error:
+            return create_error_response(error)
+        
+        csv_result = self.read_csv_data("data/cash_transfer.csv")
+        if not csv_result["success"]:
+            return create_error_response("Cash transfer file not found")
+        
+        rows = filter_rows_by_field(csv_result["data"], "opus_pc_id", opus_pc_id)
+        if not rows:
+            return create_success_response(
+                opus_pc_id=opus_pc_id,
+                entries=[],
+                summary={"total_records": 0, "counts_by_status": {}, "latest": None},
+                message="No prior cash transfers found for this Opus ID.",
+                point_balance=None,
+                point_balance_meta={"source": None, "as_of": None},
+                redemption_eligibility=self._get_eligibility_info([], 0),
+                advice=[],
+                latest_non_accepted_transfer=None
+            )
+        
+        sorted_rows = sorted(rows, key=sort_key, reverse=True)
+        limited_rows = sorted_rows[:max(1, int(limit))]
+        
+        entries = [self._format_entry(row) for row in limited_rows]
+        summary = self._create_summary(limited_rows)
+        point_balance_info = self._compute_point_balance(opus_pc_id)
+        eligibility_info = self._get_eligibility_info(rows, point_balance_info.get("balance", 0))
+        advice = self._generate_advice(eligibility_info, rows)
+        latest_non_accepted = self._get_latest_non_accepted(rows)
+        
+        message = self._create_message(summary, eligibility_info, latest_non_accepted)
+        
+        return create_success_response(
+            opus_pc_id=opus_pc_id,
+            entries=entries,
+            summary=summary,
+            message=message,
+            point_balance=point_balance_info.get("balance"),
+            point_balance_meta={"source": point_balance_info.get("source"), "as_of": point_balance_info.get("as_of")},
+            redemption_eligibility=eligibility_info,
+            advice=advice,
+            latest_non_accepted_transfer=latest_non_accepted
+        )
+    
+    def _format_entry(self, row: Dict[str, str]) -> Dict[str, Any]:
+        type_code = (row.get("type") or "").strip().upper()
+        status_code = (row.get("status") or "").strip().upper()
+        
+        return {
+            "id": row.get("id"),
+            "transaction_id": row.get("transaction_id"),
+            "transfer_id": row.get("transfer_id"),
+            "opus_pc_id": row.get("opus_pc_id"),
+            "type": type_code,
+            "type_label": TYPE_LABELS.get(type_code, "Unknown"),
+            "points": row.get("points"),
+            "status": status_code,
+            "status_label": STATUS_LABELS.get(status_code, "Unknown"),
+            "reason": row.get("reason"),
+            "reason_message": row.get("reason_message"),
+            "created_at": row.get("created_at"),
+            "updated_at": row.get("updated_at"),
+            "tds": row.get("tds"),
+            "tds_percentage": row.get("tds_percentage"),
+            "net_amount": row.get("net_amount"),
+            "reference": None
         }
-
-    return {
-        "id": row.get("id"),
-        "transaction_id": row.get("transaction_id"),
-        "transfer_id": row.get("transfer_id"),
-        "opus_pc_id": row.get("opus_pc_id"),
-        "type": type_code,
-        "type_label": TYPE_LABELS.get(type_code, "Unknown"),
-        "points": row.get("points"),
-        "status": status_code,
-        "status_label": STATUS_LABELS.get(status_code, "Unknown"),
-        "reason": row.get("reason"),
-        "reason_message": row.get("reason_message"),
-        "created_at": row.get("created_at"),
-        "updated_at": row.get("updated_at"),
-        "tds": row.get("tds"),
-        "tds_percentage": row.get("tds_percentage"),
-        "net_amount": row.get("net_amount"),
-        "reference": reference,
-    }
-
-
-def get_cash_transfer_history(opus_pc_id: str, limit: int = 3) -> Dict[str, Any]:
-    """Return the last N cash transfer requests for an opus_pc_id.
-
-    Args:
-        opus_pc_id: Opus ID of the caller (accepts loose formats; normalized to PC-XXXXXX)
-        limit: Number of latest transfers to return (default 3)
-
-    Returns:
-        success flag, normalized opus id, compact entries list, and a small summary.
-    """
-    try:
-        if not opus_pc_id:
-            return {"success": False, "error": "opus_pc_id is required"}
-
-        data_path = get_file_path("data/cash_transfer.csv")
-        if not os.path.exists(data_path):
-            return {"success": False, "error": f"Cash transfer file not found at {data_path}"}
-
-        rows: List[Dict[str, str]] = []
-        with open(data_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                if (row.get("opus_pc_id") or "").strip() == opus_pc_id:
-                    rows.append(row)
-
-        # Sort rows (desc)
-        rows.sort(key=_sort_key, reverse=True)
-
-        # Limit i.e: recent 3 entries
-        lim = max(1, int(limit)) if limit else 3
-        limited_rows = rows[:lim]
-
-        # Load reference map and build entries
-        ref_map = _load_reference_map()
-        entries: List[Dict[str, Any]] = []
-        for r in limited_rows:
-            key_by_id = (r.get("id") or "").strip()
-            ref_rows = ref_map.get(key_by_id, [])
-            entries.append(_row_to_entry(r, ref_rows))
-
-        # Compute summary
-        #??? what are we doing here
-        counts_by_status: Dict[str, int] = {}
-        for r in limited_rows:
-            sc = (r.get("status") or "").strip().upper()
-            counts_by_status[sc] = counts_by_status.get(sc, 0) + 1
-
+    
+    def _create_summary(self, rows: List[Dict[str, str]]) -> Dict[str, Any]:
+        counts_by_status = {}
+        for row in rows:
+            status = (row.get("status") or "").strip().upper()
+            counts_by_status[status] = counts_by_status.get(status, 0) + 1
+        
         latest_block = None
-        if len(limited_rows) > 0:
+        if rows:
+            latest = rows[0]
             latest_block = {
-                "status": limited_rows[0].get("status"),
-                "status_label": STATUS_LABELS.get((limited_rows[0].get("status") or "").strip().upper(), "Unknown"),
-                "type": limited_rows[0].get("type"),
-                "type_label": TYPE_LABELS.get((limited_rows[0].get("type") or "").strip().upper(), "Unknown"),
-                "points": limited_rows[0].get("points"),
-                "created_at": limited_rows[0].get("created_at"),
+                "status": latest.get("status"),
+                "status_label": STATUS_LABELS.get((latest.get("status") or "").strip().upper(), "Unknown"),
+                "type": latest.get("type"),
+                "type_label": TYPE_LABELS.get((latest.get("type") or "").strip().upper(), "Unknown"),
+                "points": latest.get("points"),
+                "created_at": latest.get("created_at"),
             }
-
-        summary = {
-            "total_records": len(limited_rows),
+        
+        return {
+            "total_records": len(rows),
             "counts_by_status": {
-                code: {"count": count, "label": STATUS_LABELS.get(code, "Unknown")} for code, count in counts_by_status.items()
+                code: {"count": count, "label": STATUS_LABELS.get(code, "Unknown")} 
+                for code, count in counts_by_status.items()
             },
             "latest": latest_block,
         }
-
-        if summary["latest"] is not None:
-            latest = summary["latest"]
-            message = (
-                f"Latest transfer: {latest['type_label']} of {latest['points']} points is {latest['status_label']} on {latest['created_at']}."
-            )
-        else:
-            message = "No prior cash transfers found for this Opus ID."
-
-        # Attach point balance
-        point_balance_info = _compute_point_balance(opus_pc_id)
-
-        # Determine first-time vs repeat redemption using ANY successful transfer (status=Y)
-        any_success_rows = [r for r in rows if (r.get("status") or "").strip().upper() == "Y"]
-        is_first_redemption = len(any_success_rows) == 0
+    
+    def _compute_point_balance(self, opus_pc_id: str) -> Dict[str, Any]:
+        result = {"balance": None, "source": None, "as_of": None}
+        
+        try:
+            csv_result = self.read_csv_data("data/point_history.csv")
+            if not csv_result["success"]:
+                return result
+            
+            rows = filter_rows_by_field(csv_result["data"], "opus_pc_id", opus_pc_id)
+            if not rows:
+                return result
+            
+            sorted_rows = sorted(rows, key=lambda r: parse_datetime(r.get("created_at", "")) or datetime.min, reverse=True)
+            
+            for row in sorted_rows:
+                balance = (row.get("balance") or "").strip()
+                if balance != "":
+                    result["balance"] = balance
+                    result["source"] = "balance_field"
+                    result["as_of"] = row.get("created_at")
+                    break
+            
+        except Exception:
+            pass
+        
+        return result
+    
+    def _get_eligibility_info(self, rows: List[Dict[str, str]], current_balance: int) -> Dict[str, Any]:
+        successful_rows = get_records_by_status(rows, "Y")
+        is_first_redemption = len(successful_rows) == 0
         required_min_points = 5000 if is_first_redemption else 500
-        current_balance = point_balance_info.get("balance") or 0
         meets_min_requirement = current_balance >= required_min_points
         missing_points = required_min_points - current_balance if current_balance < required_min_points else 0
-
+        
         latest_success = None
-        if any_success_rows:
-            # Sort by created_at desc and pick first
-            any_success_rows.sort(key=lambda r: _parse_dt(r.get("created_at", "")) or datetime.min, reverse=True)
-            s = any_success_rows[0]
-            latest_success = {
-                "id": s.get("id"),
-                "transaction_id": s.get("transaction_id"),
-                "transfer_id": s.get("transfer_id"),
-                "points": s.get("points"),
-                "type": s.get("type"),
-                "created_at": s.get("created_at"),
-            }
-
-        # Eligibility advice and message
-        advice: List[Dict[str, Any]] = []
-        if not meets_min_requirement:
+        if successful_rows:
+            latest_success_row = get_latest_record(successful_rows)
+            if latest_success_row:
+                latest_success = {
+                    "id": latest_success_row.get("id"),
+                    "transaction_id": latest_success_row.get("transaction_id"),
+                    "transfer_id": latest_success_row.get("transfer_id"),
+                    "points": latest_success_row.get("points"),
+                    "type": latest_success_row.get("type"),
+                    "created_at": latest_success_row.get("created_at"),
+                }
+        
+        return {
+            "is_first_redemption": is_first_redemption,
+            "required_min_points": required_min_points,
+            "current_balance": current_balance,
+            "meets_min_requirement": meets_min_requirement,
+            "missing_points": missing_points,
+            "latest_successful_transfer": latest_success,
+            "successful_transfer_count": len(successful_rows),
+            "message": f"Balance {current_balance}. Minimum required is {required_min_points} ({'first' if is_first_redemption else 'repeat'} redemption). Status: {'Eligible' if meets_min_requirement else f'Insufficient by {missing_points} points'}."
+        }
+    
+    def _generate_advice(self, eligibility_info: Dict[str, Any], rows: List[Dict[str, str]]) -> List[Dict[str, Any]]:
+        advice = []
+        
+        if not eligibility_info["meets_min_requirement"]:
             advice.append({
                 "type": "INSUFFICIENT_POINTS",
-                "first_time": is_first_redemption,
-                "required_min_points": required_min_points,
-                "current_balance": current_balance,
-                "missing_points": missing_points,
+                "first_time": eligibility_info["is_first_redemption"],
+                "required_min_points": eligibility_info["required_min_points"],
+                "current_balance": eligibility_info["current_balance"],
+                "missing_points": eligibility_info["missing_points"],
                 "next_action": "create_enquiry_for_minimum_points_guidance",
             })
         else:
             advice.append({
                 "type": "POINTS_SUFFICIENT",
-                "first_time": is_first_redemption,
-                "required_min_points": required_min_points,
-                "current_balance": current_balance,
+                "first_time": eligibility_info["is_first_redemption"],
+                "required_min_points": eligibility_info["required_min_points"],
+                "current_balance": eligibility_info["current_balance"],
                 "next_action": "proceed_with_redemption_checks",
             })
-
-        eligibility_message = (
-            f"Balance {current_balance}. "
-            f"Minimum required is {required_min_points} ({'first' if is_first_redemption else 'repeat'} redemption). "
-            f"Status: {'Eligible' if meets_min_requirement else f'Insufficient by {missing_points} points'}."
-        )
-        # If points are sufficient, surface the most recent non-accepted reason (P/N/R)
-        latest_non_accepted_detail = None
+        
+        return advice
+    
+    def _get_latest_non_accepted(self, rows: List[Dict[str, str]]) -> Optional[Dict[str, Any]]:
         non_accepted_statuses = {"P", "N", "R"}
-        if meets_min_requirement and rows:
-            for r in rows:  # rows already sorted desc
-                st = (r.get("status") or "").strip().upper()
-                if st in non_accepted_statuses:
-                    latest_non_accepted_detail = {
-                        "id": r.get("id"),
-                        "transaction_id": r.get("transaction_id"),
-                        "transfer_id": r.get("transfer_id"),
-                        "status": st,
-                        "status_label": STATUS_LABELS.get(st, "Unknown"),
-                        "reason": r.get("reason"),
-                        "reason_message": r.get("reason_message"),
-                        "type": r.get("type"),
-                        "created_at": r.get("created_at"),
-                        "updated_at": r.get("updated_at"),
-                    }
-                    break
-
-        # Build a user-facing reason if found
+        for row in rows:
+            status = (row.get("status") or "").strip().upper()
+            if status in non_accepted_statuses:
+                return {
+                    "id": row.get("id"),
+                    "transaction_id": row.get("transaction_id"),
+                    "transfer_id": row.get("transfer_id"),
+                    "status": status,
+                    "status_label": STATUS_LABELS.get(status, "Unknown"),
+                    "reason": row.get("reason"),
+                    "reason_message": row.get("reason_message"),
+                    "type": row.get("type"),
+                    "created_at": row.get("created_at"),
+                    "updated_at": row.get("updated_at"),
+                }
+        return None
+    
+    def _create_message(self, summary: Dict[str, Any], eligibility_info: Dict[str, Any], latest_non_accepted: Optional[Dict[str, Any]]) -> str:
+        if summary["latest"] is not None:
+            latest = summary["latest"]
+            message = f"Latest transfer: {latest['type_label']} of {latest['points']} points is {latest['status_label']} on {latest['created_at']}."
+        else:
+            message = "No prior cash transfers found for this Opus ID."
+        
+        eligibility_message = eligibility_info["message"]
+        
         non_accepted_snippet = ""
-        if latest_non_accepted_detail:
-            st_label = latest_non_accepted_detail.get("status_label")
-            reason_msg = (latest_non_accepted_detail.get("reason_message") or latest_non_accepted_detail.get("reason") or "No reason provided").strip()
-            when = latest_non_accepted_detail.get("created_at")
-            non_accepted_snippet = f" Last attempt status: {st_label}. Reason: {reason_msg}. Date: {when}."
-            advice.append({
-                "type": "PAYMENT_NOT_ACCEPTED",
-                "status": latest_non_accepted_detail.get("status"),
-                "status_label": st_label,
-                "reason_message": latest_non_accepted_detail.get("reason_message"),
-                "reason": latest_non_accepted_detail.get("reason"),
-                "created_at": when,
-            })
-
-        # Combine into main message succinctly
-        message = f"{message} {eligibility_message}{non_accepted_snippet}".strip()
-
-        return {
-            "success": True,
-            "opus_pc_id": opus_pc_id,
-            "entries": entries,
-            "summary": summary,
-            "message": message,
-            "point_balance": point_balance_info.get("balance"),
-            "point_balance_meta": {
-                "source": point_balance_info.get("source"),
-                "as_of": point_balance_info.get("as_of"),
-            },
-            "redemption_eligibility": {
-                "is_first_redemption": is_first_redemption,
-                "required_min_points": required_min_points,
-                "current_balance": current_balance,
-                "meets_min_requirement": meets_min_requirement,
-                "missing_points": missing_points,
-                "latest_successful_transfer": latest_success,
-                "successful_transfer_count": len(any_success_rows),
-                "message": eligibility_message,
-            },
-            "advice": advice,
-            "latest_non_accepted_transfer": latest_non_accepted_detail,
-        }
-
-    except Exception as e:
-        return {"success": False, "error": f"Error reading cash transfer history: {str(e)}"}
+        if latest_non_accepted:
+            status_label = latest_non_accepted.get("status_label")
+            reason_msg = (latest_non_accepted.get("reason_message") or latest_non_accepted.get("reason") or "No reason provided").strip()
+            when = latest_non_accepted.get("created_at")
+            non_accepted_snippet = f" Last attempt status: {status_label}. Reason: {reason_msg}. Date: {when}."
+        
+        return f"{message} {eligibility_message}{non_accepted_snippet}".strip()
 
 
-# Export the main function for LiveKit use
-# The agent.py will wrap this with @function_tool() decorator
+def get_cash_transfer_history(opus_pc_id: str, limit: int = 3) -> Dict[str, Any]:
+    tool = CashTransferTool()
+    return tool.execute(opus_pc_id=opus_pc_id, limit=limit)
+
+
 cash_transfer_history_func = get_cash_transfer_history
 
 @function_tool()

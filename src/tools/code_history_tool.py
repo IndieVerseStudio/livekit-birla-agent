@@ -1,35 +1,13 @@
-"""
-Code History Tool for QR Scan Entries (LiveKit Version)
-
-Provides lookup for scan history from code_history.csv by opus_pc_id or coupon_code,
-and returns a structured summary the agent can use to explain outcomes.
-"""
-
 import csv
 import os
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 from livekit.agents import function_tool, RunContext
-
-
-def _get_data_file_path() -> str:
-    """Get absolute path to code_history.csv."""
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(os.path.dirname(current_dir))
-    return os.path.join(project_root, "data/code_history.csv")
-
-
-# Reference (extended) data
-def _get_reference_file_path() -> str:
-    """Get absolute path to code_history_reference.csv."""
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(os.path.dirname(current_dir))
-    return os.path.join(project_root, "data/code_history_reference.csv")
-
+from utils.helper import get_file_path
 
 def _load_reference_map() -> Dict[str, List[Dict[str, str]]]:
     """Load reference rows keyed by code_history_id (as string)."""
-    ref_path = _get_reference_file_path()
+    ref_path = get_file_path("data/code_history_reference.csv")
     ref_map: Dict[str, List[Dict[str, str]]] = {}
     if not os.path.exists(ref_path):
         return ref_map
@@ -169,7 +147,7 @@ def query_code_history(
         return {"success": False, "error": "Either opus_pc_id or coupon_code must be provided"}
 
     try:
-        data_file = _get_data_file_path()
+        data_file = get_file_path("data/code_history.csv")
         if not os.path.exists(data_file):
             return {
                 "success": False,

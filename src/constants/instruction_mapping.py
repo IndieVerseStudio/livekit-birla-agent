@@ -21,6 +21,11 @@ Instruction = SimpleNamespace(
         DESCRIPTION = "Customer account is blocked, facing login issues, or access problems",
         SRC = "Painter_Contractor_Account_Blocked"
     ),
+    TDS_ENQUIRY = SimpleNamespace(
+        NAME = "TDS_ENQUIRY",
+        DESCRIPTION = "Customer has TDS related queries, less amount received, or tax deduction concerns",
+        SRC = "TDS_Related_Enquiry"
+    ),
     UNCLEAR = SimpleNamespace(
         NAME = "UNCLEAR",
         DESCRIPTION = "Customer intent is not clear from the initial statement",

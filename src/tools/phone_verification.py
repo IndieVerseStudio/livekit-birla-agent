@@ -1,79 +1,59 @@
-"""
-Phone verification tool for KYC Customer Care Bot.
-Verifies if customer is calling from registered phone number.
-"""
-
-import csv
-import os
-from typing import Dict, Any, List
+from typing import Dict, Any
 from livekit.agents import function_tool, RunContext
+from utils.common import (
+    create_error_response, create_success_response, validate_required_fields,
+    normalize_phone_number, is_valid_indian_phone, format_phone_number
+)
+from utils.base_tool import BaseTool
 
 
-def _get_data_file_path() -> str:
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    project_root = os.path.dirname(os.path.dirname(current_dir))  # Go up two levels from src/tools/
-    return os.path.join(project_root, "data", "mock.csv")
-
-# All the field are harcoded now cause in future we will rely on api call, so no need to refactor this for now
-@function_tool()
-async def verify_phone_number(context: RunContext, phone_number: str) -> dict:
-    """Verify if phone number is registered and get associated accounts."""
-    try:
-        clean_phone = ''.join(filter(str.isdigit, phone_number))
+class PhoneVerificationTool(BaseTool):
+    def __init__(self):
+        super().__init__("Phone Verification Tool")
+    
+    def process(self, phone: str) -> Dict[str, Any]:
+        error = validate_required_fields({"phone": phone}, ["phone"])
+        if error:
+            return create_error_response(error)
         
+        clean_phone = normalize_phone_number(phone)
+        
+        if not is_valid_indian_phone(clean_phone):
+            return create_error_response(
+                "Invalid phone number",
+                phone=phone,
+                is_valid=False,
+                error_details=self._get_validation_error(clean_phone)
+            )
+        
+        return create_success_response(
+            phone=phone,
+            is_valid=True,
+            country_code="+91",
+            formatted_phone=format_phone_number(clean_phone),
+            message="Valid Indian phone number"
+        )
+    
+    def _get_validation_error(self, clean_phone: str) -> str:
         if len(clean_phone) != 10:
-            return {
-                "success": False,
-                "error": "Invalid phone number format. Please provide a 10-digit phone number."
-            }
-        
-        data_file = _get_data_file_path()
-        
-        if not os.path.exists(data_file):
-            return {
-                "success": False,
-                "error": f"Customer data file not found at {data_file}"
-            }
-        
-        accounts = []
-        with open(data_file, 'r', encoding='utf-8') as file:
-            csv_reader = csv.DictReader(file)
-            
-            for row in csv_reader:
-                row_mobile = ''.join(filter(str.isdigit, row.get('mobile_number', '')))
-                
-                if row_mobile == clean_phone:
-                    accounts.append({
-                        "opus_id": row.get('opus_id', ''),
-                        "name": f"{row.get('first_name', '')} {row.get('last_name', '')}".strip(),
-                        "email": row.get('email', ''),
-                        "kyc_status": row.get('kyc_status', ''),
-                        "account_status": row.get('status', ''),
-                        "data_created": row.get('data_created', '')
-                    })
-        
-        if not accounts:
-            return {
-                "success": True,
-                "is_registered": False,
-                "message": f"No accounts found for phone number {phone_number}",
-                "accounts": []
-            }
-        
-        return {
-            "success": True,
-            "is_registered": True,
-            "message": f"Found {len(accounts)} account(s) for phone number {phone_number}",
-            "accounts": accounts,
-            "multiple_accounts": len(accounts) > 1
-        }
-        
-    except Exception as e:
-        return {
-            "success": False,
-            "error": f"Error during phone verification: {str(e)}"
-        }
+            return "Phone number must be 10 digits"
+        if clean_phone.startswith('0'):
+            return "Phone number cannot start with 0"
+        if clean_phone.startswith('1'):
+            return "Phone number cannot start with 1"
+        if not clean_phone.isdigit():
+            return "Phone number must contain only digits"
+        return "Invalid phone number format"
 
 
+def verify_phone_number_func(phone: str) -> Dict[str, Any]:
+    tool = PhoneVerificationTool()
+    return tool.execute(phone=phone)
 
 
+@function_tool()
+async def verify_phone_number(context: RunContext, phone: str) -> dict:
+    """
+    Verifies the validity of a phone number.
+    """
+    return verify_phone_number_func(phone=phone)

@@ -1,0 +1,46 @@
+TDS Related, Less amount received related Enquiry
+
+When a customer contacts regarding TDS (Tax Deducted at Source) related issues or mentions receiving less amount than expected, follow this process:
+
+1. **Find Recent Successful Cash Transfer**
+   - Use the `tds_enquiry_tool` to find the customer's recent successful cash transfer request
+   - Confirm the amount of points redeemed by the user
+   - Check the TDS details and compliance status
+
+2. **Check TDS Compliance Status**
+   - If the customer's account is TDS compliant (compliant = 'Y'):
+     - Inform: "10% amount is deducted as TDS for any transaction above Rs. 16,000"
+     - Explain the standard TDS deduction as per government regulations
+     - Provide details of their recent transaction showing TDS calculation
+   
+   - If the customer's account is NOT TDS compliant (compliant = 'N'):
+     - Inform: "Since you have not updated your PAN and Aadhar details, your account is not TDS compliant. Therefore 20% of the amount will be deducted from each transaction"
+     - Explain that higher TDS is due to incomplete KYC documentation
+     - Provide details of their recent transaction showing the 20% TDS deduction
+     - Recommend updating PAN and Aadhar details to reduce TDS to 10%
+
+3. **Provide Transaction Details**
+   - Show the customer their recent successful transfer details:
+     - Points redeemed
+     - TDS amount deducted
+     - TDS percentage applied
+     - Net amount received
+     - Transaction date
+
+4. **Offer Assistance**
+   - If customer wants to update PAN/Aadhar details, guide them to the profile section
+   - If they have other TDS-related questions, provide additional clarification
+   - Create an enquiry record if needed for follow-up
+
+**Key Points:**
+- Always use the TDS enquiry tool to get accurate transaction details
+- Be empathetic about the customer's concern regarding less amount received
+- Clearly explain the difference between 10% and 20% TDS rates
+- Encourage KYC completion to reduce future TDS deductions
+- Provide specific transaction details to build trust and transparency
+
+**Response Tone:**
+- Understanding and empathetic
+- Clear and detailed explanation
+- Helpful and solution-oriented
+- Professional yet friendly

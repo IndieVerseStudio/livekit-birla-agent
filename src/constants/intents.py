@@ -63,6 +63,24 @@ intent_patterns = {
         r'ऐप.*?(?:नहीं|नहि).*?(?:खुल|ओपन)',
         r'लॉगिन.*समस्या',
         r'(?:अकाउंट|एकाउंट|खाता).*?(?:लॉक|अवरुद्ध)'
+    ],
+    Instruction.TDS_ENQUIRY.NAME: [
+        # English patterns
+        r'\b(?:tds|tax.*deduct|less.*amount|deduction|tax.*cut|amount.*less)\b',
+        # Hindi/Hinglish patterns
+        r'\b(?:tds.*problem|tax.*kat|amount.*kam|paise.*kam|deduction.*issue)\b',
+        # Common phrases
+        r'\b(?:why.*less.*money|less.*received|tax.*deducted|amount.*deducted)\b',
+        # Devanagari (Hindi) patterns
+        r'(?:टी\s*डी\s*एस|टीडीएस)',
+        r'(?:टैक्स|कर).*?(?:कट|कटा|कटे)',
+        r'(?:पैसे|रुपए|रुपये).*?(?:कम|कमी)',
+        r'(?:राशि|अमाउंट).*?(?:कम|कमी)',
+        r'(?:कटौती|डिडक्शन)',
+        r'(?:क्यों|क्यूं).*?(?:कम|कमी).*?(?:पैसे|रुपए)',
+        r'(?:कम|कमी).*?(?:पैसे|रुपए|राशि).*?(?:मिल|मिले)',
+        r'(?:टैक्स|कर).*?(?:समस्या|प्रॉब्लम)',
+        r'(?:पैन|आधार).*?(?:अपडेट|अपडेटेड).*?(?:नहीं|नहि)'
     ]
 }
 

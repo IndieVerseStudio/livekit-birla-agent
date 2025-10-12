@@ -24,6 +24,33 @@ def _load_reference_map() -> Dict[str, List[Dict[str, str]]]:
     return ref_map
 
 
+def _load_valid_codes() -> set:
+    """Load valid codes from CSV file."""
+    valid_codes_path = get_file_path("data/valid_codes.csv")
+    valid_codes = set()
+    if not os.path.exists(valid_codes_path):
+        return valid_codes
+    try:
+        with open(valid_codes_path, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                code = row.get("valid_code", "").strip()
+                if code:
+                    valid_codes.add(code)
+    except Exception:
+        return valid_codes
+    return valid_codes
+
+
+def _is_valid_code(coupon_code: str) -> bool:
+    """Check if a coupon code is in the valid codes list."""
+    if not coupon_code:
+        return False
+    
+    valid_codes = _load_valid_codes()
+    return coupon_code in valid_codes
+
+
 # Map status codes to human-readable labels
 STATUS_LABELS: Dict[str, str] = {
     "Y": "Success",
@@ -257,6 +284,21 @@ def query_code_history(
             },
         }
 
+        # Check if the code is in the valid codes list (for new codes not in history)
+        valid_code_check = None
+        if coupon_code:
+            is_valid = _is_valid_code(coupon_code)
+            if is_valid:
+                valid_code_check = {
+                    "is_valid": True,
+                    "message": "Code is valid and found in our database."
+                }
+            else:
+                valid_code_check = {
+                    "is_valid": False,
+                    "message": "Code is not found in our valid codes database. Please verify the code or contact support."
+                }
+
         # Build decision hints and common-case messages
         advice: List[Dict[str, Any]] = []
         caller_id = _normalize_opus_pc_id(caller_opus_pc_id or opus_pc_id)
@@ -448,8 +490,12 @@ def query_code_history(
                     "coupon_code_length": code_len,
                 })
 
-        # Compose final message preference order: mismatch > already > manual > status-specific > generic summary
-        if mismatch_message:
+        # Compose final message preference order: valid_code > mismatch > already > manual > status-specific > generic summary
+        if valid_code_check and not valid_code_check["is_valid"]:
+            message = valid_code_check["message"]
+        elif valid_code_check and valid_code_check["is_valid"]:
+            message = valid_code_check["message"]
+        elif mismatch_message:
             message = mismatch_message
         elif already_message:
             message = already_message
@@ -479,6 +525,7 @@ def query_code_history(
             "message": message,
             "advice": advice,
             "requires_kyc_check": requires_kyc_check,
+            "valid_code_check": valid_code_check,
             "derived": {
                 "coupon_code_length": code_len,
                 "derived_type": derived_type,

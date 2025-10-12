@@ -17,6 +17,7 @@ class InstructionLoader:
             'POINT_REDEMPTION': 'Unable_to_redeem_points_OPTIMIZED.txt', 
             'QR_SCANNING': 'QR_Scanning.txt',
             'ACCOUNT_BLOCKED': 'Account_Blocked_OPTIMIZED.txt',
+            'TDS_ENQUIRY': 'TDS_Related_Enquiry_OPTIMIZED.txt',
             'UNCLEAR': None
         }
         
@@ -253,9 +254,9 @@ def validate_instruction_files_func() -> Dict:
     }
 
 @function_tool()
-async def load_instructions_for_intent(context: RunContext, intent: str, scenario: Optional[str] = None) -> dict:
+async def load_instructions_for_intent(context: RunContext, intent: str) -> dict:
     """Load the appropriate instruction flow based on customer intent."""
-    return load_instructions_for_intent_func(intent, scenario)
+    return load_instructions_for_intent_func(intent, None)
 
 @function_tool()
 async def get_available_instruction_flows(context: RunContext) -> dict:

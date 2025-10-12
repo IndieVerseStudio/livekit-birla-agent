@@ -26,11 +26,19 @@ class TDSEnquiryTool(CSVTool):
         
         successful_transfers = get_records_by_status(rows, "Y")
         if not successful_transfers:
-            return create_error_response("No successful cash transfer found", response_message="No successful cash transfer found. TDS information is only available for completed transactions.")
-        
+            return create_success_response(
+                found=False,
+                message="No successful cash transfer found for TDS query",
+                opus_pc_id=opus_pc_id
+            )
+
         recent_transfer = get_latest_record(successful_transfers)
         if not recent_transfer:
-            return create_error_response("No successful cash transfer found", response_message="No successful cash transfer found. TDS information is only available for completed transactions.")
+            return create_success_response(
+                found=False,
+                message="No successful cash transfer found for TDS query",
+                opus_pc_id=opus_pc_id
+            )
         
         is_compliant = (recent_transfer.get("compliant") or "").strip().upper() == "Y"
         
@@ -54,24 +62,19 @@ class TDSEnquiryTool(CSVTool):
             tds_explanation = "Higher TDS deduction due to incomplete KYC documentation (PAN/Aadhar not updated)"
         
         return create_success_response(
+            found=True,
             opus_pc_id=opus_pc_id,
-            recent_successful_transfer={
-                "id": recent_transfer.get("id"),
-                "transaction_id": recent_transfer.get("transaction_id"),
-                "transfer_id": recent_transfer.get("transfer_id"),
-                "points": recent_transfer.get("points"),
-                "tds_amount": recent_transfer.get("tds"),
-                "tds_percentage": recent_transfer.get("tds_percentage"),
-                "net_amount": recent_transfer.get("net_amount"),
-                "compliant": recent_transfer.get("compliant"),
-                "created_at": recent_transfer.get("created_at"),
-                "type": recent_transfer.get("type"),
-            },
-            tds_compliance={
-                "is_compliant": is_compliant,
-                "compliant_status": recent_transfer.get("compliant"),
-                "explanation": tds_explanation,
-            },
+            transaction_id=recent_transfer.get("transaction_id"),
+            transfer_id=recent_transfer.get("transfer_id"),
+            points=recent_transfer.get("points"),
+            tds_amount=recent_transfer.get("tds"),
+            tds_percentage=recent_transfer.get("tds_percentage"),
+            net_amount=recent_transfer.get("net_amount"),
+            compliant=recent_transfer.get("compliant"),
+            created_at=recent_transfer.get("created_at"),
+            type=recent_transfer.get("type"),
+            is_compliant=is_compliant,
+            tds_explanation=tds_explanation,
             response_message=response_message,
             recommendation=(
                 "Update your PAN and Aadhar details in your profile to reduce TDS from 20% to 10%"

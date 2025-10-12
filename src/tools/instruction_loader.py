@@ -11,18 +11,18 @@ class InstructionLoader:
         project_root = os.path.dirname(os.path.dirname(current_dir))
         self.instructions_dir = os.path.join(project_root, 'data', 'Instructions')
         
-        # Mapping between intents and instruction files (OPTIMIZED versions)
+        # Mapping between intents and instruction files (OPTIMIZED/CORRECT versions)
         self.intent_to_file = {
             'KYC_APPROVAL': 'Enhanced_KYC_Approval_Contractor.txt',
-            'POINT_REDEMPTION': 'Unable_to_redeem_points.txt', 
-            'QR_SCANNING': 'QR_Scanning_Merged.txt',
-            'ACCOUNT_BLOCKED': 'Painter_Contractor_Account_Blocked.txt',
+            'POINT_REDEMPTION': 'Unable_to_redeem_points_OPTIMIZED.txt', 
+            'QR_SCANNING': 'QR_Scanning.txt',
+            'ACCOUNT_BLOCKED': 'Account_Blocked_OPTIMIZED.txt',
             'UNCLEAR': None
         }
         
         self.scenario_to_file = {
             'KYC_PENDING': 'Enhanced_KYC_Approval_Contractor.txt',
-            'INVALID_BARCODE': 'QR_Scanning_Merged.txt',
+            'INVALID_BARCODE': 'QR_Scanning.txt',
             'ENHANCED_KYC': 'Enhanced_KYC_Approval_Contractor.txt'
         }
     
@@ -52,30 +52,46 @@ class InstructionLoader:
             print(f"Error loading instruction file {filename}: {str(e)}")
             return None
     
-    def get_instruction_for_intent(self, intent: str, scenario: Optional[str] = None) -> Optional[str]:
+    def load_common_rules(self) -> Optional[str]:
+        """
+        Load the common rules file that applies to all flows
+        
+        Returns:
+            Common rules content as string, or None if file not found
+        """
+        return self.load_instruction_file('_COMMON_RULES.txt')
+    
+    def get_instruction_for_intent(self, intent: str, scenario: Optional[str] = None, include_common_rules: bool = True) -> Optional[str]:
         """
         Get instruction content for a specific intent
         
         Args:
             intent: Customer intent (KYC_APPROVAL, POINT_REDEMPTION, etc.)
             scenario: Optional specific scenario within the intent
+            include_common_rules: Whether to prepend common rules to the instructions
             
         Returns:
-            Instruction content as string
+            Instruction content as string (with common rules prepended if requested)
         """
         # First check for specific scenario
+        content = None
         if scenario and scenario in self.scenario_to_file:
             filename = self.scenario_to_file[scenario]
             content = self.load_instruction_file(filename)
-            if content:
-                return content
         
-        # Fall back to general intent mapping
-        filename = self.intent_to_file.get(intent)
-        if filename:
-            return self.load_instruction_file(filename)
+        # Fall back to general intent mapping if scenario not found
+        if not content:
+            filename = self.intent_to_file.get(intent)
+            if filename:
+                content = self.load_instruction_file(filename)
         
-        return None
+        # Prepend common rules if requested and content exists
+        if content and include_common_rules:
+            common_rules = self.load_common_rules()
+            if common_rules:
+                content = f"{common_rules}\n\n{'='*80}\n\n{content}"
+        
+        return content
     
     def list_available_instructions(self) -> Dict:
         """
@@ -121,7 +137,8 @@ def load_instructions_for_intent_func(intent: str, scenario: Optional[str] = Non
     Load the appropriate instruction flow based on customer intent.
     
     This tool loads the specific instruction file that the agent should follow
-    based on the customer's identified intent.
+    based on the customer's identified intent. Common rules are automatically
+    prepended to provide consistent behavior across all flows.
     
     Args:
         intent: The customer intent (KYC_APPROVAL, POINT_REDEMPTION, QR_SCANNING, ACCOUNT_BLOCKED)
@@ -131,13 +148,14 @@ def load_instructions_for_intent_func(intent: str, scenario: Optional[str] = Non
         Dictionary containing:
         - intent: The intent being handled
         - scenario: The specific scenario (if provided)
-        - instructions: The full instruction content to follow
+        - instructions: The full instruction content to follow (includes common rules)
         - filename: The instruction file that was loaded
         - available: Whether instructions were found
         - summary: Brief summary of what these instructions cover
+        - includes_common_rules: Whether common rules were prepended
     """
     
-    instructions = _instruction_loader.get_instruction_for_intent(intent, scenario)
+    instructions = _instruction_loader.get_instruction_for_intent(intent, scenario, include_common_rules=True)
     filename = None
     
     # Determine which file was loaded
@@ -148,10 +166,10 @@ def load_instructions_for_intent_func(intent: str, scenario: Optional[str] = Non
     
     # Create summary based on intent
     summaries = {
-        'KYC_APPROVAL': 'Instructions for handling KYC approval and contractor verification issues',
-        'POINT_REDEMPTION': 'Instructions for handling point redemption and cash withdrawal issues', 
-        'QR_SCANNING': 'Instructions for handling QR code scanning and barcode related issues',
-        'ACCOUNT_BLOCKED': 'Instructions for handling account blocking and access issues',
+        'KYC_APPROVAL': 'Common Rules + Instructions for handling KYC approval and contractor verification issues',
+        'POINT_REDEMPTION': 'Common Rules + Instructions for handling point redemption and cash withdrawal issues', 
+        'QR_SCANNING': 'Common Rules + Instructions for handling QR code scanning and barcode related issues',
+        'ACCOUNT_BLOCKED': 'Common Rules + Instructions for handling account blocking and access issues',
         'UNCLEAR': 'No specific instructions - use general inquiry approach'
     }
     
@@ -162,7 +180,8 @@ def load_instructions_for_intent_func(intent: str, scenario: Optional[str] = Non
         'filename': filename,
         'available': instructions is not None,
         'summary': summaries.get(intent, 'Unknown intent type'),
-        'instructions_length': len(instructions) if instructions else 0
+        'instructions_length': len(instructions) if instructions else 0,
+        'includes_common_rules': True
     }
 
 
@@ -234,7 +253,7 @@ def validate_instruction_files_func() -> Dict:
     }
 
 @function_tool()
-async def load_instructions_for_intent(context: RunContext, intent: str, scenario: str = None) -> dict:
+async def load_instructions_for_intent(context: RunContext, intent: str, scenario: Optional[str] = None) -> dict:
     """Load the appropriate instruction flow based on customer intent."""
     return load_instructions_for_intent_func(intent, scenario)
 

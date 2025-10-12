@@ -1,0 +1,47 @@
+# Testing Data for Account Block Status Flow
+# Format: Name | Mobile | Opus ID | Block Status | Description
+
+# UNBLOCKED (U) - Account is not blocked
+Vivaan Das | 9812345680 | PC-023401 | U | Unblocked account - no restrictions
+Myra Chauhan | 9812345685 | PC-024680 | U | Unblocked account - multiple services
+
+# AUTOMATIC BLOCK (A) - Auto-blocked (48-hour policy)
+Arjun Singh | 9812345672 | PC-034567 | A | Auto-blocked due to OTP-related activity
+Anika Desai | 9812345683 | PC-001234 | A | Auto-blocked due to suspicious scans
+
+# MANUAL BLOCK (M) - Manually blocked by backend
+Neha Gupta | 9812345673 | PC-045678 | M | Manual block - requires TSM decision
+Rohan Mehta | 9812345676 | PC-078901 | M | Manual block - backend review needed
+Siddharth Jain | 9812345678 | PC-090123 | M | Manual block - investigation required
+
+# PERMANENT BLOCK (P) - Permanently blocked
+Diya Patel | 9812345671 | PC-023456 | P | Permanent block - multiple violations
+Priya Yadav | 9812345675 | PC-067890 | P | Permanent block - suspicious activity
+Ananya Reddy | 9812345677 | PC-089012 | P | Permanent block - investigation needed
+
+# ADDITIONAL TEST CASES
+
+# EDGE CASES
+# Unknown status (for testing error handling)
+# Test with various Opus ID formats: PC-023456, PC023456, PC 0 2 3 4 5 6
+
+# FLOW TESTING SCENARIOS:
+# 1. U status: Should show "not blocked" message + create enquiry
+# 2. A < 48hrs: Should show wait message + guidance + create enquiry
+# 3. A ≥ 48hrs: Should ask consent for complaint + create complaint if yes
+# 4. M status: Should ask consent for complaint + mention TSM + create complaint if yes
+# 5. P status: Should ask consent for complaint + create complaint if yes
+# 6. Invalid Opus ID: Should show error message
+# 7. Phone number lookup: Should find associated Opus ID and proceed
+
+# CLOSURE TESTING:
+# - User says "धन्यवाद" → Skip to closure immediately
+# - User says "no/thanks" → Skip to closure immediately
+# - User asks new question → Reclassify intent
+# - User needs follow-up → Address specific questions
+
+# OPUS ID FORMATS TO TEST:
+# - Standard: PC-023456
+# - Without hyphen: PC023456
+# - Spoken: PC 0 2 3 4 5 6
+# - Mixed: pc-023456, Pc023456

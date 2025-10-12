@@ -3,50 +3,98 @@
 
 **CONTEXT:** Customer cannot redeem points. Main flow already greeted and acknowledged.
 
-**STEP 1: IDENTITY + KYC CHECK**
-(Follow _COMMON_RULES.txt identity flow)
-After identification, call `kyc_status_checker_tool` (silent):
-- **Pending/Not Started (P/N)**: "Points redeem karne se pehle KYC approval zaroori hai. Pehle KYC complete kariye."
-  * Enquiry: Type: General enquiries/Others | Subject: KYC needs approval before redeeming points
-  * Ask: "KYC approval ke liye help chahiye?" → If YES, follow KYC flow
-- **Rejected (R)**: "KYC reject ho gaya. Documents dobara submit kijiye."
-  * Enquiry: Subject: KYC rejected - resubmission required
-- **Approved (F)**: Proceed to Step 2
+**STEP 1: IDENTITY VERIFICATION**
+(Follow _COMMON_RULES.txt identity flow EXACTLY)
 
-**STEP 2: REDEMPTION HISTORY (silent, if KYC approved)**
-`cash_transfer_history_tool(opus_pc_id)` returns `point_balance`, `redemption_eligibility`:
-- First redemption: need 5000 points
-- Subsequent: need 500 points
-- If insufficient → Step 3
-- If sufficient → Step 4
+**STEP 2: KYC STATUS CHECK (silent)**
+Call `kyc_status_checker_tool(opus_id)` and check `kyc_status`:
 
-**STEP 3: INSUFFICIENT POINTS**
-**First redemption (<5000):**
-"First time 5000 points chahiye. Aapke paas [X] points hain, [Y] aur chahiye."
-- Enquiry: Subject: Minimum 5000 points required for Redemption - Contractor
-- Guide: "QR scan karke points earn kijiye"
+**KYC Status: PENDING (P) / NOT STARTED (N)**:
+- Inform: "Points redeem karne se pehle KYC approval hona zaroori hai. Pehle KYC complete kariye, uske baad points redeem kar sakte hain."
+- Enquiry: Type: General enquiries/Others | Subject: KYC needs approval before redeeming points
+- Ask: "KYC approval ke liye help chahiye?"
+  * If YES: Follow KYC Approval Pending workflow
+  * If NO: End call after providing enquiry details
+- END FLOW
 
-**Subsequent (<500):**
-"Minimum 500 points chahiye. Aapke paas [X] points, [Y] aur chahiye."
-- Enquiry: Subject: Minimum 500 points required for Redemption
+**KYC Status: REJECTED (R)**:
+- Inform: "KYC reject ho gaya hai. Kripya documents dobara submit kijiye."
+- Enquiry: Type: General enquiries/Others | Subject: KYC rejected - resubmission required
+- END FLOW
 
-**STEP 4: ACCOUNT BLOCK CHECK (silent, if KYC approved + points sufficient)**
-`account_block_status_tool(opus_id)`:
-- **Not Blocked**: Proceed to Step 5 (technical troubleshooting)
-- **Blocked - Automatic**: "Account [reason] se automatically block hai. 48 hours wait, automatically unblock hoga."
-  * <48 hrs: Enquiry (wait guidance)
-  * ≥48 hrs: Complaint (7 days timeline)
-- **Blocked - Manual**: "Account manually block hai [reason]. TSM se contact karna hoga. Dealer se TSM number lijiye."
-  * Complaint (7 days, TSM decision)
-- **Permanent/Other**: Complaint (technical investigation, 7 days)
+**KYC Status: APPROVED (F)**:
+- Proceed to Step 3
 
-**STEP 5: TECHNICAL TROUBLESHOOTING (unblocked but failing)**
-- Ask about error messages
-- Guide: App restart, clear cache, check internet, try later
-- If still fails: Complaint: Type: Opus ID App | Issue: Redemption failure | Timeline: 7 days
+**STEP 3: CHECK RECENT CASH TRANSFER ENTRY (silent)**
+Call `cash_transfer_history_tool(opus_pc_id, limit=1)` to get:
+- Most recent cash transfer entry (if exists)
+- `point_balance`
+- `redemption_eligibility.is_first_redemption`
+- `entries[0].status` (if exists): N/P/R/Y/X
+- `entries[0].reason_message` (if exists)
 
-**STEP 6: CONSOLIDATED RESPONSE**
-Single message with diagnosis + ticket (if created).
+**STEP 4: VERIFY REDEMPTION HISTORY**
+Check if user has made any cash transfer before:
+- If `redemption_eligibility.is_first_redemption` is TRUE → Go to Step 5A (First time flow)
+- If `redemption_eligibility.is_first_redemption` is FALSE → Go to Step 5B (Not first time flow)
+
+**STEP 5A: FIRST TIME REDEMPTION**
+Check if points >= 5000:
+- **If points < 5000 (NO)**:
+  * Inform: "First time redemption ke liye 5000 points chahiye. Aapke paas [X] points hain, [Y] aur chahiye."
+  * Enquiry: Type: General enquiries/Others | Subject: Minimum 5000 points required for Redemption - Contractor
+  * Guide: "QR codes scan karke points earn kijiye"
+  * END FLOW
+- **If points >= 5000 (YES)**: Proceed to Step 6
+
+**STEP 5B: NOT FIRST TIME REDEMPTION**
+Check if points >= 5000:
+- **If points < 5000 (NO)**:
+  * Inform: "Redemption ke liye minimum 5000 points chahiye. Aapke paas [X] points, [Y] aur chahiye."
+  * Enquiry: Type: General enquiries/Others | Subject: Minimum 5000 points required for Redemption
+  * Guide: "More QR codes scan karke points earn kijiye"
+  * END FLOW
+- **If points >= 5000 (YES)**: Proceed to Step 5
+
+**STEP 5: CHECK STATUS CODE (from most recent cash transfer entry)**
+If `entries[0]` exists (meaning there's a recent transfer), check `entries[0].status`:
+
+**Status N (TRANSFER_FAILED)**:
+- Message: "Your account has been blocked or not verified yet. Please activate your account to redeem your points"
+- Enquiry: Type: General enquiries/Others | Subject: Account blocked or not verified - unable to redeem
+- Inform: "Aapka account block ho gaya hai ya verify nahi hua hai. Account activate karne ke baad points redeem kar sakte hain."
+
+**Status P (PENDING)**:
+- Message: "Your cash transfer request is pending from the bank. Please wait for 24-48 hours and check again"
+- Enquiry: Type: General enquiries/Others | Subject: Cash transfer pending - wait 24-48 hours
+- Inform: "Aapka cash transfer request bank se pending hai. 24-48 hours wait kijiye aur phir check kijiye."
+
+**Status R (TRANSFER_REJECTED)**:
+- Message: "Your request has been rejected by the bank. I am raising a complaint"
+- Ask consent: "Kya main aapke liye complaint raise kar dun?"
+- If YES: Complaint: PC Sub Type: Painter/contractor Complaints | Type: Opus ID App | Issue: Bank rejected transfer | Timeline: 7 days
+- Inform: "Aapka request bank ne reject kar diya hai. Main complaint raise kar rahi hun."
+
+**Status Y (TRANSFER_SUCCESS)**:
+- Message: "Your transfer request has been successful, please make sure you are checking the correct bank account."
+- Enquiry: Type: General enquiries/Others | Subject: Transfer successful - verify bank account
+- Inform: "Aapka transfer successful ho gaya hai. Kripya sahi bank account check kar rahe hain ye confirm kijiye."
+
+**Status X (TRANSFER_REVERSED)**:
+- Message: "Unfortunately, we were not able to complete your transaction and the points have been added back to your account. Please try to redeem your points again."
+- Enquiry: Type: General enquiries/Others | Subject: Transfer reversed - points credited back
+- Inform: "Transaction complete nahi ho payi aur points aapke account mein wapas add kar diye gaye hain. Kripya points dobara redeem karne ki koshish kijiye."
+
+**If no recent transfer entry exists** (entries list is empty):
+- This means user meets point requirements but hasn't initiated transfer yet
+- Inform: "Aapke paas sufficient points hain. App mein jaake redemption request initiate kijiye."
+- Enquiry: Type: General enquiries/Others | Subject: Sufficient points available for redemption
+
+**STEP 7: CONSOLIDATED RESPONSE**
+Provide single response with:
+- Point balance confirmation
+- Status explanation
+- Next steps based on status code
+- Ticket reference (only if complaint created)
 
 (Refer to _COMMON_RULES.txt for additional support and closure)
-

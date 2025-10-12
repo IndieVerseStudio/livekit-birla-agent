@@ -10,10 +10,10 @@ from livekit.agents import (
     RoomInputOptions,
     WorkerOptions,
     cli,
-    metrics, 
+    metrics,
     inference,
 )
-from livekit.plugins import silero
+from livekit.plugins import (deepgram, silero, sarvam, google, cartesia)
 
 from tools.hardcoded_context import hardcoded_context_tool, set_caller_context_tool
 
@@ -28,8 +28,7 @@ from tools.instruction_loader import load_instructions_for_intent, get_available
 from tools.code_history_tool import code_history_tool
 from tools.cash_transfer_tool import cash_transfer_history_tool
 from tools.account_block_status import account_block_status_tool
-
-from livekit.plugins import google
+from tools.validate_qr_code_tool import validate_qr_code_tool
 
 logger = logging.getLogger("agent")
 
@@ -57,7 +56,8 @@ class Assistant(Agent):
                 get_available_instruction_flows,
                 code_history_tool,
                 cash_transfer_history_tool,
-                account_block_status_tool
+                account_block_status_tool,
+                validate_qr_code_tool
             ]
         )
 
@@ -81,20 +81,24 @@ async def entrypoint(ctx: JobContext):
     # )
 
     # CARTESIA TTS (uncomment this line and comment the above to switch):
-    tts_provider = inference.TTS(
-        model="cartesia/sonic-2", 
+    tts_provider = cartesia.TTS(
+        model="sonic-2",
         voice="f8f5f1b2-f02d-4d8e-a40d-fd850a487b3d",
         language="hi",
-        extra_kwargs={"speed": 0.4}
+        speed=-0.5
     )
 
+    # Sarvam TTS (uncomment this line and comment the above to switch):
+#     tts_provider = sarvam.TTS(
+#       target_language_code="hi-IN",
+#       speaker="anushka",
+#    )
+
     session = AgentSession(
-        llm = inference.LLM(
-            model="google/gemini-2.5-flash",
-            extra_kwargs={
-                "max_completion_tokens": 800,
-                "temperature": 0.5,
-            }
+        llm = google.LLM(
+            model="gemini-2.5-flash",
+            max_output_tokens=800,
+            temperature=0.5,
         ),
         # stt=google.STT(model="telephony", spoken_punctuation=False, languages=["en-IN"], use_streaming=True),
         stt=deepgram.STT(
@@ -106,11 +110,12 @@ async def entrypoint(ctx: JobContext):
         vad=silero.VAD.load(),
         allow_interruptions=True,
         discard_audio_if_uninterruptible=False,
+        max_tool_steps=15,  # Increased from default 3 to handle complex flows (identity+KYC+tools+records)
         
         # AGGRESSIVE EOU DETECTION (Vapi-style - responds in <0.5s after speech ends)
-        min_interruption_duration=0.05,     # Reduced from 0.1s - faster interruption detection
+        min_interruption_duration=0.1,     # Reduced from 0.1s - faster interruption detection
         min_interruption_words=0,
-        min_endpointing_delay=0.05,         # Reduced from 0.1s - start processing much faster!
+        min_endpointing_delay=0.1,         # Reduced from 0.1s - start processing much faster!
         max_endpointing_delay=0.3,          # Reduced from 0.5s - confirm speech ended faster
         min_consecutive_speech_delay=0.0,
         

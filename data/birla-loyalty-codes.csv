@@ -1,0 +1,15 @@
+Code,Technical Meaning,Message,Action
+Y,Successful (Successful Scan - Points Credited),The code has been succefully scanned and points have been added to your account. ,E
+N,Invalid (QR Code Not Found on Propix),We appologize for the inconvenience,C
+A,Already Used (QR Code has already been used),This QR code has already been used by a different customer,C
+E,Expired (QR Code has expired),The code has been expired.,E
+P,Pending (If the user is pending and ASM/TSM agents approve the request),"Your profile verification is pending, please check with your nearest TSS",E
+R,"Rejected From Badge Approval (If the user is rejected from badge approval, the status changes from P to R)","Your profile can not scan this QR code at the moment, please reachout to nearest TSM, raise enquiry",E
+G,User has been scanned on Geo Restricted (User scanned in a geo-restricted area),Please scan from a different location,E
+U,Unmapped Loyalty Product Points (Product/pack is not mapped with points),Scanned code do not have loyalty points on [product name],E
+X,"Deactivate From Self-Enrollment Approval Process (When a user is deactivated or an admin deactivates the user, the status changes from P to X)",,E
+Z,"Rejected From Self-Enrollment Approval Process (When an admin rejects a pending user, the status changes from P to Z)",,E
+I,Inactive (Propix E022 - Deactivated QR Code),"QR code is under process, please scan after 48 hours.",E
+V,Invalid (Propix E023 - QR Code pending for activation,"QR code is under process, please scan after 7 days.",E
+B,Non Birls Opus code,The code you are scanning is not related to Birla Opus Loyalty programme. Please scan a valid code,E
+O,Carton scanned,"The code you are scanning is from the carton, please scan the code mentioned on the product bucket",

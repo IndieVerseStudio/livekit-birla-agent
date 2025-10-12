@@ -180,9 +180,16 @@ def query_code_history(
         with open(data_file, "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
-                if opus_pc_id and row.get("opus_pc_id") != opus_pc_id:
-                    continue
-                if coupon_code and row.get("coupon_code") != coupon_code:
+                # When searching by coupon_code, get ALL scans of that code (any user)
+                # When searching by opus_pc_id only, filter by that ID
+                if coupon_code:
+                    if row.get("coupon_code") != coupon_code:
+                        continue
+                elif opus_pc_id:
+                    if row.get("opus_pc_id") != opus_pc_id:
+                        continue
+                else:
+                    # Should not happen (checked above), but skip if neither provided
                     continue
                 rows.append(row)
 

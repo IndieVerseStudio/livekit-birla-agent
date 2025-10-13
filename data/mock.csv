@@ -1,7 +1,7 @@
 id,opus_id,first_name,last_name,mobile_number,email,status,kyc_status,is_aadhar_added,is_pan_added,is_bank_added,is_upi_added,data_created
 1,PC-012345,Aarav,Sharma,9812345670,aarav.s@example.com,Y,F,true,true,true,true,30
 2,PC-023456,Diya,Patel,9812345671,diya.p@example.com,P,P,true,false,false,false,27
-3,PC-034567,Arjun,Singh,9812345672,arjun.s@example.com,R,R,false,false,false,false,35
+3,PC-034567,Arjun,Singh,9812345672,arjun.s@example.com,R,F,true,false,false,false,35
 4,PC-045678,Neha,Gupta,9812345673,neha.g@example.com,Y,F,true,true,true,false,28
 5,PC-056789,Kabir,Kumar,9812345674,kabir.k@example.com,X,N,false,false,false,false,31
 6,PC-067890,Priya,Yadav,9812345675,priya.y@example.com,P,P,true,true,false,true,29
@@ -12,7 +12,7 @@ id,opus_id,first_name,last_name,mobile_number,email,status,kyc_status,is_aadhar_
 11,PC-023401,Vivaan,Das,9812345680,vivaan.d@example.com,Y,F,true,true,true,true,34
 12,PC-034012,Kavya,Sharma,9812345681,kavya.s@example.com,P,P,true,true,false,false,27
 13,PC-040123,Reyansh,Pillai,9812345682,reyansh.p@example.com,Y,F,true,true,true,true,31
-14,PC-001234,Anika,Desai,9812345683,anika.d@example.com,P,R,false,true,false,false,28
+14,PC-001234,Anika,Desai,9812345683,anika.d@example.com,P,F,true,true,true,false,28
 15,PC-013579,Dhruv,Verma,9812345684,dhruv.v@example.com,X,N,false,false,false,false,26
 16,PC-024680,Myra,Chauhan,9812345685,myra.c@example.com,Y,F,true,true,true,true,30
 17,PC-035791,Vihaan,Choudhury,9812345686,vihaan.c@example.com,P,P,true,true,true,false,33

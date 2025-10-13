@@ -151,7 +151,12 @@ if "RAISE_COMPLAINT_OVER_48_HOURS" in [adv["type"] for adv in advice]:
 
 **Response after complaint created:**
 ```
-"जी, मैंने आपकी complaint raise कर दी है। आपका complaint number है [complaint_number]। यह 7 दिन में resolve हो जाएगा। आपको SMS confirmation भी मिलेगा।"
+"जी, मैंने आपकी complaint raise कर दी है। आपका complaint number है [complaint_number_SPACED]। यह 7 दिन में resolve हो जाएगा। आपको SMS confirmation भी मिलेगा।"
+
+**CRITICAL:** ALWAYS space complaint numbers for TTS:
+Example: If complaint_number is "KYC202510130038"
+Say: "आपका complaint number है K Y C 2 0 2 5 1 0 1 3 0 0 3 8"
+This makes TTS say each digit (kay wai see do shoonya paanch...) instead of "6 lakh 99 hazaar"
 ```
 
 **If NO:**

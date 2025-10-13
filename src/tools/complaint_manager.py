@@ -18,6 +18,8 @@ class ComplaintManagerTool(JSONTool):
             return self._create_enquiry(**kwargs)
         elif operation == "auto_create_complaint":
             return self._auto_create_complaint(**kwargs)
+        elif operation == "check_existing_complaints":
+            return self._check_existing_complaints(**kwargs)
         elif operation == "create_record_from_code_history":
             return self._create_record_from_code_history(**kwargs)
         elif operation == "create_record_from_account_block":
@@ -26,6 +28,61 @@ class ComplaintManagerTool(JSONTool):
             return self._ensure_record_creation(**kwargs)
         else:
             return create_error_response(f"Unknown operation: {operation}")
+    
+    def _check_existing_complaints(self, opus_pc_id: str) -> Dict[str, Any]:
+        """
+        Checks for existing complaints/enquiries for a given Opus ID.
+        Returns active complaints and their status.
+        """
+        error = validate_required_fields({"opus_pc_id": opus_pc_id}, ["opus_pc_id"])
+        if error:
+            return create_error_response(error)
+        
+        json_result = self.read_json_data("data/complaints.json")
+        if "success" in json_result and not json_result["success"]:
+            return json_result
+        
+        complaints_data = json_result.get("data")
+        
+        # Handle both array and object structures
+        if isinstance(complaints_data, list):
+            complaints_list = complaints_data
+        elif isinstance(complaints_data, dict) and "complaints" in complaints_data:
+            complaints_list = complaints_data["complaints"]
+        else:
+            return create_error_response("Invalid complaints file structure")
+        
+        # Filter complaints/enquiries for this Opus ID
+        active_complaints = []
+        for item in complaints_list:
+            if item.get("opus_id", "").strip().upper() == opus_pc_id.strip().upper():
+                # Check if it's active
+                status = item.get("status", "").lower()
+                if status in ["active", "open", "pending"]:
+                    active_complaints.append({
+                        "number": item.get("complaint_number") or item.get("enquiry_number"),
+                        "type": item.get("type", "Unknown"),
+                        "subject": item.get("subject", ""),
+                        "status": status,
+                        "created_date": item.get("created_date", ""),
+                        "timeline_days": item.get("timeline_days", 0),
+                        "is_complaint": "complaint_number" in item
+                    })
+        
+        if not active_complaints:
+            return create_success_response(
+                opus_pc_id=opus_pc_id,
+                has_active_complaints=False,
+                active_complaints=[],
+                message="No active complaints or enquiries found for this customer"
+            )
+        
+        return create_success_response(
+            opus_pc_id=opus_pc_id,
+            has_active_complaints=True,
+            active_complaints=active_complaints,
+            message=f"Found {len(active_complaints)} active complaint(s)/enquiry(ies) for this customer"
+        )
     
     def _create_complaint(self, opus_pc_id: str, complaint_type: str, description: str) -> Dict[str, Any]:
         error = validate_required_fields(
@@ -36,25 +93,41 @@ class ComplaintManagerTool(JSONTool):
             return create_error_response(error)
         
         json_result = self.read_json_data("data/complaints.json")
-        if not json_result["success"]:
-            return create_error_response("Complaints file not found")
+        # If success=False exists, it's an error response
+        if "success" in json_result and not json_result["success"]:
+            return json_result  # Return the error response as-is
         
-        complaints_data = json_result["data"]
+        complaints_data = json_result.get("data")
+        
+        # Handle both array and object structures
+        if isinstance(complaints_data, list):
+            complaints_list = complaints_data
+        elif isinstance(complaints_data, dict) and "complaints" in complaints_data:
+            complaints_list = complaints_data["complaints"]
+        else:
+            return create_error_response("Invalid complaints file structure")
+        
         complaint_id = generate_id()
         
         new_complaint = {
-            "id": complaint_id,
-            "opus_pc_id": opus_pc_id,
+            "complaint_number": complaint_id,
+            "opus_id": opus_pc_id,
             "type": complaint_type,
-            "status": "OPEN",
-            "description": description,
-            "created_at": get_current_timestamp(),
-            "updated_at": get_current_timestamp()
+            "status": "active",
+            "issue_description": description,
+            "created_date": get_current_timestamp(),
+            "timeline_days": 7,
+            "priority": "standard",
+            "category": "Painter/contractor Complaints",
+            "sub_category": "Opus ID App",
+            "escalation_level": "standard"
         }
         
-        complaints_data["complaints"].append(new_complaint)
+        complaints_list.append(new_complaint)
         
-        write_result = self.write_json_data("data/complaints.json", complaints_data)
+        # Write back in the same structure
+        write_data = complaints_list if isinstance(complaints_data, list) else complaints_data
+        write_result = self.write_json_data("data/complaints.json", write_data)
         if not write_result["success"]:
             return create_error_response("Error saving complaint")
         
@@ -62,9 +135,10 @@ class ComplaintManagerTool(JSONTool):
             opus_pc_id=opus_pc_id,
             complaint_type=complaint_type,
             description=description,
-            status="OPEN",
+            status="active",
             complaint_id=complaint_id,
-            created_at=new_complaint["created_at"]
+            created_at=new_complaint["created_date"],
+            timeline_days=7
         )
     
     def _create_enquiry(self, opus_pc_id: str, enquiry_type: str, description: str) -> Dict[str, Any]:
@@ -76,25 +150,40 @@ class ComplaintManagerTool(JSONTool):
             return create_error_response(error)
         
         json_result = self.read_json_data("data/complaints.json")
-        if not json_result["success"]:
-            return create_error_response("Complaints file not found")
+        # If success=False exists, it's an error response
+        if "success" in json_result and not json_result["success"]:
+            return json_result  # Return the error response as-is
         
-        complaints_data = json_result["data"]
+        complaints_data = json_result.get("data")
+        
+        # Handle both array and object structures
+        if isinstance(complaints_data, list):
+            complaints_list = complaints_data
+        elif isinstance(complaints_data, dict) and "complaints" in complaints_data:
+            complaints_list = complaints_data["complaints"]
+        else:
+            return create_error_response("Invalid complaints file structure")
+        
         enquiry_id = generate_id()
         
         new_enquiry = {
-            "id": enquiry_id,
-            "opus_pc_id": opus_pc_id,
-            "type": f"ENQUIRY_{enquiry_type}",
-            "status": "OPEN",
+            "enquiry_number": enquiry_id,
+            "opus_id": opus_pc_id,
+            "type": "enquiry",
+            "enquiry_type": enquiry_type,
+            "status": "logged",
             "description": description,
-            "created_at": get_current_timestamp(),
-            "updated_at": get_current_timestamp()
+            "created_date": get_current_timestamp(),
+            "category": "General enquiries/Others",
+            "sub_category": "Other Enquiries",
+            "issue": "Become a Painter/Contractor"
         }
         
-        complaints_data["complaints"].append(new_enquiry)
+        complaints_list.append(new_enquiry)
         
-        write_result = self.write_json_data("data/complaints.json", complaints_data)
+        # Write back in the same structure
+        write_data = complaints_list if isinstance(complaints_data, list) else complaints_data
+        write_result = self.write_json_data("data/complaints.json", write_data)
         if not write_result["success"]:
             return create_error_response("Error saving enquiry")
         
@@ -102,9 +191,9 @@ class ComplaintManagerTool(JSONTool):
             opus_pc_id=opus_pc_id,
             enquiry_type=enquiry_type,
             description=description,
-            status="OPEN",
+            status="logged",
             enquiry_id=enquiry_id,
-            created_at=new_enquiry["created_at"]
+            created_at=new_enquiry["created_date"]
         )
     
     def _auto_create_complaint(self, opus_pc_id: str, intent: str, customer_query: str) -> Dict[str, Any]:
@@ -248,3 +337,18 @@ async def ensure_record_creation_tool(context: RunContext, opus_pc_id: str, reco
     Ensures the creation of a record for a customer.
     """
     return ensure_record_creation_func(opus_pc_id=opus_pc_id, record_type=record_type, record_data=record_data)
+
+
+def check_existing_complaints_func(opus_pc_id: str) -> Dict[str, Any]:
+    tool = ComplaintManagerTool()
+    return tool.execute(operation="check_existing_complaints", opus_pc_id=opus_pc_id)
+
+
+@function_tool()
+async def check_existing_complaints_tool(context: RunContext, opus_pc_id: str) -> dict:
+    """
+    Checks for existing active complaints or enquiries for a customer by their Opus ID.
+    Returns a list of active complaints/enquiries with their numbers, status, and timeline.
+    Use this BEFORE creating a new complaint to avoid duplicates.
+    """
+    return check_existing_complaints_func(opus_pc_id=opus_pc_id)

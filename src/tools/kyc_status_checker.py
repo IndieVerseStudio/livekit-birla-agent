@@ -26,9 +26,10 @@ class KYCStatusCheckerTool(CSVTool):
         
         kyc_status = clean_string(customer_row.get("kyc_status", ""))
         account_status = clean_string(customer_row.get("status", ""))
+        days_since_kyc = int(customer_row.get("data_created", 0))
         is_approved = kyc_status.upper() == "APPROVED"
         
-        message = self._get_kyc_message(kyc_status, account_status)
+        message = self._get_kyc_message(kyc_status, account_status, days_since_kyc)
         
         customer = {
             "id": customer_row.get("id", ""),
@@ -38,20 +39,32 @@ class KYCStatusCheckerTool(CSVTool):
             "opus_pc_id": customer_row.get("opus_id", ""),
             "kyc_status": kyc_status,
             "account_status": account_status,
+            "days_since_kyc_completion": days_since_kyc,
         }
         
         return create_success_response(
             opus_pc_id=opus_pc_id,
             kyc_status=kyc_status,
             account_status=account_status,
+            days_since_kyc_completion=days_since_kyc,
             is_kyc_approved=is_approved,
             message=message,
             customer=customer
         )
     
-    def _get_kyc_message(self, kyc_status: str, account_status: str) -> str:
+    def _get_kyc_message(self, kyc_status: str, account_status: str, days_since_kyc: int) -> str:
         status_upper = kyc_status.upper()
-        if status_upper == "APPROVED":
+        if status_upper == "F":
+            if days_since_kyc >= 30:
+                return f"Full KYC completed {days_since_kyc} days ago (beyond 30-day timeline)"
+            else:
+                remaining_days = 30 - days_since_kyc
+                return f"Full KYC completed {days_since_kyc} days ago (within 30-day timeline, {remaining_days} days remaining)"
+        elif status_upper == "P":
+            return f"Partial KYC - Aadhar/PAN pending, completed {days_since_kyc} days ago"
+        elif status_upper == "N":
+            return f"No KYC - Not started yet"
+        elif status_upper == "APPROVED":
             return f"KYC is approved and account is {account_status.lower()}"
         elif status_upper == "PENDING":
             return f"KYC is pending approval"

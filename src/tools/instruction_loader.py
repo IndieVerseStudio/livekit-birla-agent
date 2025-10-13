@@ -13,7 +13,7 @@ class InstructionLoader:
         
         # Mapping between intents and instruction files (OPTIMIZED/CORRECT versions)
         self.intent_to_file = {
-            'KYC_APPROVAL': 'Enhanced_KYC_Approval_Contractor.txt',
+            'KYC_APPROVAL': 'Enhanced_KYC_Approval_Contractor_OPTIMIZED.txt',
             'POINT_REDEMPTION': 'Unable_to_redeem_points_OPTIMIZED.txt', 
             'QR_SCANNING': 'QR_Scanning.txt',
             'ACCOUNT_BLOCKED': 'Account_Blocked_OPTIMIZED.txt',
@@ -22,7 +22,7 @@ class InstructionLoader:
         }
         
         self.scenario_to_file = {
-            'KYC_PENDING': 'Enhanced_KYC_Approval_Contractor.txt',
+            'KYC_PENDING': 'Enhanced_KYC_Approval_Contractor_OPTIMIZED.txt',
             'INVALID_BARCODE': 'QR_Scanning.txt',
             'ENHANCED_KYC': 'Enhanced_KYC_Approval_Contractor.txt'
         }
@@ -142,7 +142,7 @@ def load_instructions_for_intent_func(intent: str, scenario: Optional[str] = Non
     prepended to provide consistent behavior across all flows.
     
     Args:
-        intent: The customer intent (KYC_APPROVAL, POINT_REDEMPTION, QR_SCANNING, ACCOUNT_BLOCKED)
+        intent: The customer intent (KYC_APPROVAL, POINT_REDEMPTION, QR_SCANNING, ACCOUNT_BLOCKED, TDS_ENQUIRY)
         scenario: Optional specific scenario for more targeted instructions
         
     Returns:
@@ -171,6 +171,7 @@ def load_instructions_for_intent_func(intent: str, scenario: Optional[str] = Non
         'POINT_REDEMPTION': 'Common Rules + Instructions for handling point redemption and cash withdrawal issues', 
         'QR_SCANNING': 'Common Rules + Instructions for handling QR code scanning and barcode related issues',
         'ACCOUNT_BLOCKED': 'Common Rules + Instructions for handling account blocking and access issues',
+        'TDS_ENQUIRY': 'Common Rules + Instructions for handling TDS deduction and less amount received issues',
         'UNCLEAR': 'No specific instructions - use general inquiry approach'
     }
     

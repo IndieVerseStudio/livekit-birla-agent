@@ -1,0 +1,80 @@
+# Testing Data for Account Block Status Flow
+# Format: Name | Mobile | Opus ID | Block Status | Description
+
+prompts : mera account unblock kaise hoga?
+prompts : mera account block kyu hua hai?
+prompts : mujhe apne account ke block status ki jankari nikaalni hai?
+
+# UNBLOCKED (U) - Account is not blocked
+Vivaan Das | 9812345680 | PC-023401 | U | Unblocked account - no restrictions
+
+# AUTOMATIC BLOCK (A) - Auto-blocked (48-hour policy)
+Arjun Singh | 9812345672 | PC-034567 | A | Auto-blocked due to OTP-related activity
+
+# MANUAL BLOCK (M) - Manually blocked by backend
+Neha Gupta | 9812345673 | PC-045678 | M | Manual block - requires TSM decision
+
+# PERMANENT BLOCK (P) - Permanently blocked
+Diya Patel | 9812345671 | PC-023456 | P | Permanent block - multiple violations
+
+
+Testing Data for TDS Related Enquiry Flow
+
+prompts: mere account me kam paise aaye ?
+prompts: mere account me paise kat kar aaye hain.
+
+# COMPLIANT ACCOUNTS (10% TDS) - Transaction > Rs. 16,000
+Vivaan Das | 9812345680 | PC-023401 | 10% TDS | Y | Y | Compliant account, 10% TDS deduction
+
+# NON-COMPLIANT ACCOUNTS (20% TDS) - PAN/Aadhar not updated
+Anika Desai | 9812345683 | PC-001234 | 20% TDS | N | Y | Non-compliant, higher TDS rate
+
+
+
+# Testing Data for KYC Approval (Contractor/Painter) Flow
+# Format: Name | Mobile | Opus ID | KYC Status | Days Since Completion | Expected action
+
+prompts : mera KYC nahi horha hai.
+prompts : mera KYC ka status kya hai.
+
+# Test Case KYC-1: PARTIAL KYC (P) - Aadhar Pending
+Rajesh Kumar | 9812345770 | PC-055555 | KYC=P | N/A | Aadhar pending
+
+# Test Case KYC-2: FULL KYC (F) - Within 30 Days (Day 15)
+Priya Sharma | 9812345771 | PC-066666 | KYC=F | Days=15 | Within timeline
+
+# Test Case KYC-3: FULL KYC (F) - Beyond 30 Days (Day 45) - NEEDS COMPLAINT
+Suresh Patel | 9812345772 | PC-077777 | KYC=F | Days=45 | Exceeded Timeline
+
+# Test Case KYC-5: REPEATED COMPLAINT - Previous Active Complaint Exists
+Vikram Singh | 9812345774 | PC-099999 | KYC=F | Days=50 | Has active complaint
+
+
+# Testing Data for Unable to Redeem Points Flow 
+
+prompts : mai points redeem nahi kar paa raha hu.
+prompts : mujhe points redeem krne me issue aarha hai.
+
+# Test Case 1.1: KYC PENDING
+Diya Patel | 9812345671 | PC-023456 | KYC=P | Has transactions
+Expected: "Points redeem karne se pehle KYC approval hona zaroori hai"
+
+# Test Case 2.1: Repeat customer, sufficient points
+# Aarav Sharma | 9812345670 | PC-012345 | KYC=F | Latest=Y, 9825 points
+
+# Test Case 2.1: Repeat customer with very low points
+Trisha Joshi | 9812345693 | PC-002468 | KYC=F | Latest=Y, 171 points
+Cash Transfer: 1 successful transfer (500 points on 14/02/25)
+Expected: "Aapka pichla transfer successful raha. Aapke paas abhi 171 points hain. Next redemption ke liye minimum 5000 points chahiye."
+Action: Create Enquiry (Subject: Need more points for redemption - Contractor)
+Note: Has successful transfer history, but balance below minimum 5000 for repeat redemption
+
+# Test Case 2.2: First-time customer with very low points
+Arjun Singh | 9812345672 | PC-034567 | KYC=R | Latest=P, 983 points
+Cash Transfer: 1 pending transfer (100 points on 25/06/25) - NO successful transfers
+Expected: "First time redemption ke liye minimum 5000 points chahiye. Aapke paas 983 points hain."
+Action: Create Enquiry (Subject: Minimum 5000 points required for first redemption - Contractor)
+Note: KYC is rejected (R), has never had successful transfer, needs 5000 points for first redemption
+
+
+

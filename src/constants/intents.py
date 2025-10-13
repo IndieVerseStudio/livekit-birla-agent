@@ -8,6 +8,7 @@ intent_patterns = {
         r'\b(?:approval.*nahi|account.*approve.*nahi|kyc.*pending|verification.*pending)\b',
         # Common phrases
         r'\b(?:id.*verify.*nahi|account.*active.*nahi|contractor.*ban.*nahi)\b',
+        r'\b(?:kyc.*problem|kyc.*issue|kyc.*pending)\b',
         # Devanagari (Hindi) patterns
         r'(?:के\s*वाई\s*सी|केवाईसी)',
         r'(?:वेरिफिकेशन|सत्यापन).*?(?:नहीं|नहि|पेंडिंग|लंबित)',
@@ -67,15 +68,29 @@ intent_patterns = {
     Instruction.TDS_ENQUIRY.NAME: [
         # English patterns
         r'\b(?:tds|tax.*deduct|less.*amount|deduction|tax.*cut|amount.*less)\b',
-        # Hindi/Hinglish patterns
+        r'\b(?:full.*amount.*not|complete.*amount.*not|partial.*amount|incomplete.*amount)\b',
+        # Hindi/Hinglish patterns - mixed script
         r'\b(?:tds.*problem|tax.*kat|amount.*kam|paise.*kam|deduction.*issue)\b',
+        r'\b(?:pure.*paise.*nahi|poore.*paise.*nahi|full.*paise.*nahi|complete.*paise.*nahi)\b',
+        r'(?:paise|paisa).*?(?:cut|kat)',
+        r'(?:account|अकाउंट).*?(?:paise|paisa|पैसे).*?(?:cut|kat|कट)',
         # Common phrases
         r'\b(?:why.*less.*money|less.*received|tax.*deducted|amount.*deducted)\b',
+        r'\b(?:full.*amount.*not|complete.*amount.*not|partial.*amount|incomplete.*amount)\b',
+        r'\b(?:pure.*paise.*nahi|poore.*paise.*nahi|full.*paise.*nahi|complete.*paise.*nahi)\b',
+        # Paise cut kr aaye hain.
+        r'\b(?:paise.*cut.*kr.*aaye.*hain|paise.*kat.*kr.*aaye.*hain)\b',
+        # Paise cut kr aaye hain.
+        r'\b(?:paise.*cut.*kr.*aaye.*hain|paise.*kat.*kr.*aaye.*hain)\b',
         # Devanagari (Hindi) patterns
         r'(?:टी\s*डी\s*एस|टीडीएस)',
         r'(?:टैक्स|कर).*?(?:कट|कटा|कटे)',
         r'(?:पैसे|रुपए|रुपये).*?(?:कम|कमी)',
         r'(?:राशि|अमाउंट).*?(?:कम|कमी)',
+        r'(?:पूरे|पुरे).*?(?:पैसे|रुपए|रुपये).*?(?:नहीं|नहि)',
+        r'(?:पैसे|रुपए|रुपये).*?(?:नहीं|नहि).*?(?:आ|मिल)',
+        r'(?:पैसे|रुपए|रुपये).*?(?:cut|कट)',
+        r'account.*?(?:पूरे|पुरे).*?(?:पैसे|रुपए)',
         r'(?:कटौती|डिडक्शन)',
         r'(?:क्यों|क्यूं).*?(?:कम|कमी).*?(?:पैसे|रुपए)',
         r'(?:कम|कमी).*?(?:पैसे|रुपए|राशि).*?(?:मिल|मिले)',

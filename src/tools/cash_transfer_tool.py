@@ -46,7 +46,10 @@ class CashTransferTool(CSVTool):
         entries = [self._format_entry(row) for row in limited_rows]
         summary = self._create_summary(limited_rows)
         point_balance_info = self._compute_point_balance(opus_pc_id)
-        eligibility_info = self._get_eligibility_info(rows, point_balance_info.get("balance", 0))
+        # Ensure balance is an int, default to 0 if None
+        balance = point_balance_info.get("balance")
+        balance = balance if balance is not None else 0
+        eligibility_info = self._get_eligibility_info(rows, balance)
         advice = self._generate_advice(eligibility_info, rows)
         latest_non_accepted = self._get_latest_non_accepted(rows)
         
@@ -132,7 +135,11 @@ class CashTransferTool(CSVTool):
             for row in sorted_rows:
                 balance = (row.get("balance") or "").strip()
                 if balance != "":
-                    result["balance"] = balance
+                    # Convert balance string to int for calculations
+                    try:
+                        result["balance"] = int(balance)
+                    except (ValueError, TypeError):
+                        result["balance"] = 0
                     result["source"] = "balance_field"
                     result["as_of"] = row.get("created_at")
                     break
@@ -143,9 +150,16 @@ class CashTransferTool(CSVTool):
         return result
     
     def _get_eligibility_info(self, rows: List[Dict[str, str]], current_balance: int) -> Dict[str, Any]:
+        # Ensure current_balance is an int
+        try:
+            current_balance = int(current_balance) if current_balance is not None else 0
+        except (ValueError, TypeError):
+            current_balance = 0
+        
         successful_rows = get_records_by_status(rows, "Y")
         is_first_redemption = len(successful_rows) == 0
-        required_min_points = 5000 if is_first_redemption else 500
+        # ALL redemptions require minimum 5000 points
+        required_min_points = 5000
         meets_min_requirement = current_balance >= required_min_points
         missing_points = required_min_points - current_balance if current_balance < required_min_points else 0
         

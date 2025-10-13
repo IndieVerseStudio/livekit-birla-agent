@@ -22,7 +22,7 @@ from tools.hardcoded_context import hardcoded_context_tool, set_caller_context_t
 from tools.customer_lookup import customer_lookup_tool, customer_lookup_by_opus_id_tool
 from tools.phone_verification import verify_phone_number
 from tools.kyc_status_checker import kyc_status_checker_tool
-from tools.complaint_manager import auto_create_complaint_tool, create_complaint_tool, create_enquiry_tool, create_record_from_code_history, create_record_from_account_block, ensure_record_creation_tool
+from tools.complaint_manager import auto_create_complaint_tool, create_complaint_tool, create_enquiry_tool, create_record_from_code_history, create_record_from_account_block, ensure_record_creation_tool, check_existing_complaints_tool
 from tools.intent_classifier_tool import classify_customer_intent_tool
 from tools.instruction_loader import load_instructions_for_intent, get_available_instruction_flows
 from tools.code_history_tool import code_history_tool
@@ -45,6 +45,7 @@ class Assistant(Agent):
                 customer_lookup_by_opus_id_tool,
                 verify_phone_number,
                 kyc_status_checker_tool,
+                check_existing_complaints_tool,
                 auto_create_complaint_tool,
                 create_complaint_tool,
                 create_enquiry_tool,
@@ -81,18 +82,15 @@ async def entrypoint(ctx: JobContext):
     # )
 
     # CARTESIA TTS (uncomment this line and comment the above to switch):
-    tts_provider = cartesia.TTS(
-        model="sonic-2",
-        voice="f8f5f1b2-f02d-4d8e-a40d-fd850a487b3d",
-        language="hi",
-        speed=-0.5
-    )
+    # tts_provider = cartesia.TTS(
+    #     model="sonic-2-2025-06-11",
+    #     voice="f8f5f1b2-f02d-4d8e-a40d-fd850a487b3d",
+    #     language="hi",
+    #     speed=-0.5
+    # )
 
     # Sarvam TTS (uncomment this line and comment the above to switch):
-#     tts_provider = sarvam.TTS(
-#       target_language_code="hi-IN",
-#       speaker="anushka",
-#    )
+    tts_provider = google.TTS(gender="female", voice_name="hi-IN-Chirp3-HD-Achernar", language="hi-IN", use_streaming=True)
 
     session = AgentSession(
         llm = google.LLM(

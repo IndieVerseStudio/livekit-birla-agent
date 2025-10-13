@@ -552,12 +552,12 @@ query_code_history_func = query_code_history
 
 @function_tool()
 async def code_history_tool(context: RunContext, 
-                            opus_pc_id: str = None,
-                            coupon_code: str = None,
-                            limit: int = None,
-                            order: str = None,
-                            user_type: str = None,
-                            caller_opus_pc_id: str = None) -> dict:
+                            opus_pc_id: Optional[str] = None,
+                            coupon_code: Optional[str] = None,
+                            limit: Optional[int] = None,
+                            order: Optional[str] = None,
+                            user_type: Optional[str] = None,
+                            caller_opus_pc_id: Optional[str] = None) -> dict:
     """Query code history by opus_pc_id or coupon_code for QR scanning issues."""
     return query_code_history_func(
         opus_pc_id=opus_pc_id,

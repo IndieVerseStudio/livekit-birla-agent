@@ -250,10 +250,22 @@ def check_account_block_status(
 # The agent.py will wrap this with @function_tool() decorator
 account_block_status_func = check_account_block_status
 
+from typing import Optional
+
 @function_tool()
-async def account_block_status_tool(context: RunContext, 
-                                    opus_id: str = None,
-                                    mobile_number: str = None) -> dict:
-    """Check account block status and provide recommendations."""
+async def account_block_status_tool(
+    context: RunContext, 
+    opus_id: Optional[str] = None,
+    mobile_number: Optional[str] = None
+) -> dict:
+    """
+    Check account block status and provide recommendations.
+    
+    Args:
+        opus_id: Customer's Opus ID (PC-XXXXXX format or just digits)
+        mobile_number: Customer's 10-digit mobile number
+        
+    At least one of opus_id or mobile_number must be provided.
+    """
     return account_block_status_func(opus_id=opus_id, mobile_number=mobile_number)
 

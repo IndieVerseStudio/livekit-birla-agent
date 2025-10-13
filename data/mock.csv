@@ -99,3 +99,9 @@ id,opus_id,first_name,last_name,mobile_number,email,status,kyc_status,is_aadhar_
 98,PC-047058,Ajay,Mishra,9812345767,ajay.m@example.com,Y,F,true,true,true,true,26
 99,PC-058169,Divya,Verma,9812345768,divya.v@example.com,P,P,true,false,true,false,32
 100,PC-069270,Amit,Chandra,9812345769,amit.c@example.com,P,P,false,true,true,true,32
+101,PC-055555,Rajesh,Kumar,9812345770,rajesh.k@example.com,Y,P,true,false,false,false,15
+102,PC-066666,Priya,Sharma,9812345771,priya.s@example.com,Y,F,true,true,true,true,15
+103,PC-077777,Suresh,Patel,9812345772,suresh.p@example.com,Y,F,true,true,true,true,45
+104,PC-088888,Anita,Reddy,9812345773,anita.r@example.com,Y,N,false,false,false,false,0
+105,PC-099999,Vikram,Singh,9812345774,vikram.s@example.com,Y,F,true,true,true,true,50
+106,PC-100000,Deepak,Joshi,9812345775,deepak.j@example.com,Y,F,true,true,true,true,60

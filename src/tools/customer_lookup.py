@@ -111,7 +111,9 @@ def _normalize_opus_id(opus_id: str) -> str:
     opus_id_lower = opus_id.lower().strip()
 
     # Number word to digit mapping - ordered from longest to shortest to handle overlaps
+    # Includes both English and Devanagari (Hindi) number words
     word_to_digit = [
+        # English
         ('seven', '7'),
         ('eight', '8'), ('ate', '8'),
         ('three', '3'), ('tree', '3'),
@@ -123,6 +125,17 @@ def _normalize_opus_id(opus_id: str) -> str:
         ('one', '1'), ('won', '1'),
         ('two', '2'), ('too', '2'), ('to', '2'),
         ('o', '0'),  # Single letter O last to avoid replacing in "four"
+        # Hindi/Devanagari
+        ('शून्य', '0'),
+        ('एक', '1'),
+        ('दो', '2'),
+        ('तीन', '3'),
+        ('चार', '4'),
+        ('पांच', '5'), ('पाँच', '5'),
+        ('छह', '6'), ('छः', '6'),
+        ('सात', '7'),
+        ('आठ', '8'),
+        ('नौ', '9'),
     ]
 
     # Replace number words with digits using a delimiter to avoid re-matching

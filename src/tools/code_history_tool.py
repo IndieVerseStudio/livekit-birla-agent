@@ -551,19 +551,29 @@ def query_code_history(
 query_code_history_func = query_code_history
 
 @function_tool()
-async def code_history_tool(context: RunContext, 
-                            opus_pc_id: Optional[str] = None,
-                            coupon_code: Optional[str] = None,
-                            limit: Optional[int] = None,
-                            order: Optional[str] = None,
-                            user_type: Optional[str] = None,
-                            caller_opus_pc_id: Optional[str] = None) -> dict:
-    """Query code history by opus_pc_id or coupon_code for QR scanning issues."""
+async def code_history_tool(
+    context: RunContext, 
+    opus_pc_id: str,
+    limit: int = 1,
+    order: str = "DESC"
+) -> dict:
+    """Query code history by opus_pc_id for QR scanning issues.
+    
+    Retrieves the latest scan history for a customer to troubleshoot QR code scanning problems.
+    
+    Args:
+        opus_pc_id: Customer's Opus PC ID (e.g., "PC-012345"). Required.
+        limit: Maximum number of records to return. Default: 1.
+        order: Sort order - "ASC" or "DESC". Default: "DESC".
+    
+    Returns:
+        Dict with success status, scan history records, and user details.
+    """
     return query_code_history_func(
         opus_pc_id=opus_pc_id,
-        coupon_code=coupon_code,
+        coupon_code=None,
         limit=limit,
         order=order,
-        user_type=user_type,
-        caller_opus_pc_id=caller_opus_pc_id
-        )
+        user_type=None,
+        caller_opus_pc_id=None
+    )

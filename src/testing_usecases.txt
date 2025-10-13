@@ -77,4 +77,31 @@ Action: Create Enquiry (Subject: Minimum 5000 points required for first redempti
 Note: KYC is rejected (R), has never had successful transfer, needs 5000 points for first redemption
 
 
+# ============================================================
+# Testing Data for QR Code Scanning Flow
+# ============================================================
 
+prompts: mera QR code scan nahi ho raha hai
+prompts: code scan karne me problem aa rahi hai
+prompts: barcode scan nahi ho pa raha
+
+# TEST CASE QR-1: Status Y (Successful Scan) - Contractor
+# User has recent successful scan in history
+Name: Aarav Sharma
+Mobile: 9812345670
+Opus ID: PC-012345
+Type: C (Contractor)
+Latest Scan: LOYFF0T0PVN9E (Status Y - Successful)
+Product: Opus Interior Emulsion 10L
+Scan Date: 07/02/24
+
+
+# TEST CASE QR-5: Status P (Pending - Profile Verification) - Contractor
+# Profile verification pending
+Name: Kabir Kumar
+Mobile: 9812345674
+Opus ID: PC-056789
+Type: C (Contractor)
+Latest Scan: CASH8W3ZP08J3T (Status P - Pending)
+Product: Opus Putty 30kg
+Scan Date: 26/09/24

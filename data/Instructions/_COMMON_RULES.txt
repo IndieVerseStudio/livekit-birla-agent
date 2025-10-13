@@ -8,7 +8,7 @@
    - Run SILENTLY: `hardcoded_context_tool`, `set_caller_context_tool`, `customer_lookup_tool`
    - **After lookup succeeds**: Say "[Name] ji, मैं अभी आपकी [issue] की जानकारी देख रही हूं।" then proceed to flow
 4. If NO:
-   - Ask: "Kya aap apna Opus ID ya phir koi dusra dus ank wala phone number bata sakte hain?"
+   - Ask: "Kya aap apna Opus ID ya registered mobile number bata sakte hain?"
    - User provides Opus ID or phone number
    - **CONFIRM BEFORE LOOKUP**:
      * For Opus ID: Repeat in spaced format "आपका Opus ID [P C  X X X X X X] है, क्या यह सही है?"

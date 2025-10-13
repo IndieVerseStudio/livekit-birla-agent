@@ -31,7 +31,7 @@ Before ANY database lookups, say the appropriate notice ONCE, then run ALL tools
    - Say pre-lookup notice ONCE: "मैं अभी आपकी जानकारी देख रही हूं, कृपया कुछ समय दीजिए।"
    - Run tools SILENTLY (no more notices): `hardcoded_context_tool`, `set_caller_context_tool`, `customer_lookup_tool`
 4. If NO:
-   - Ask: "Kya aap apna Opus ID ya phir koi dusra 10-digit phone number bata sakte hain?"
+   - Ask: "Kya aap apna Opus ID ya registered mobile number bata sakte hain?"
    - Wait for response
    - If Opus ID provided:
      * Say pre-lookup notice ONCE: "मैं अभी आपकी जानकारी देख रही हूं, कृपया कुछ समय दीजिए।"

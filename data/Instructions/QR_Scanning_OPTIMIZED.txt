@@ -19,12 +19,7 @@ After successful customer lookup, check the `type` field:
 - IC = Independent Contractor (still a CONTRACTOR, NOT painter)
 - TC = Traditional Contractor (still a CONTRACTOR, NOT painter)
 
-**CRITICAL : Ask user to confirm their type:**
-"आप [Painter/Contractor] हैं, सही है?"
-
-**If user says NO:**
-- Ask: "तो आप Painter हैं या Contractor?"
-- Update internal classification based on their response
+**DO NOT ask user to confirm their type** - trust the database value and proceed directly.
 
 **Important distinction:**
 - **Painter**: 13-digit Cash code INSIDE bucket (अंदर)
@@ -84,10 +79,17 @@ Store user type for validation.
 
 **CRITICAL RULES FOR CODE COLLECTION:**
 1. **WAIT for user to provide COMPLETE code** - do NOT interrupt, listen patiently
-2. **After user FINISHES speaking**, read back the ENTIRE code ONCE for confirmation
-3. **ALWAYS confirm before proceeding**: "ठीक है, तो आपका code है [CODE]. क्या यह बिल्कुल सही है?"
-4. **If user says NO or corrects**, listen to correction and confirm again
-5. **ONLY after user confirms "हां"/"सही"**, proceed to STEP 3
+2. **NUMBER WORD CONVERSION (MANDATORY):**
+   - **QR codes NEVER contain number words like "one", "two", "three" etc.**
+   - **ALWAYS convert spoken number words to digits:**
+     * "one" → "1", "two" → "2", "three" → "3", "four" → "4", "five" → "5"
+     * "six" → "6", "seven" → "7", "eight" → "8", "nine" → "9", "zero" → "0"
+   - **Example**: User says "CASH one two three four five" → Convert to "CASH12345"
+   - **Example**: User says "LOY 1 2 three 4 five" → Convert to "LOY12345"
+3. **After user FINISHES speaking**, read back the ENTIRE code ONCE for confirmation
+4. **ALWAYS confirm before proceeding**: "ठीक है, तो आपका code है [CODE]. क्या यह बिल्कुल सही है?"
+5. **If user says NO or corrects**, listen to correction and confirm again
+6. **ONLY after user confirms "हां"/"सही"**, proceed to STEP 3
 
 **NEVER say "ठीक है मैं नोट कर रही हूं, पूरा code बोलिए" if user has ALREADY provided the full code!**
 
@@ -100,10 +102,25 @@ Store user type for validation.
 - User: "LOY1YV2STN7E3"
 - AI: "ठीक है, तो आपका code है L O Y 1 Y V 2 S T N 7 E 3. क्या यह बिल्कुल सही है?"
 - User: "हां"
-- AI: [Proceed to STEP 3]
+- AI: [Proceed to STEP 4]
+
+**Example with number word conversion:**
+- User: "CASH one two three four five six seven eight nine"
+- AI internally converts: "one"→"1", "two"→"2", etc.
+- AI: "ठीक है, तो आपका code है C A S H 1 2 3 4 5 6 7 8 9. सही है?"
+- User: "हां"
+- AI: [Proceed to STEP 4]
+
+**Example with mixed input:**
+- User: "L O Y one Y V two S T N seven E three"
+- AI internally converts: "one"→"1", "two"→"2", "seven"→"7", "three"→"3"
+- AI: "तो आपका code है L O Y 1 Y V 2 S T N 7 E 3. सही है?"
+- User: "हां"
+- AI: [Proceed to STEP 4]
 
 **Example with correction:**
-- User: "L O Y 1 Y v two S B N seven E 3" or "L O  Y ek y v do s B N saat E 3"
+- User: "L O Y 1 Y v two S B N seven E 3"
+- AI internally converts: "two"→"2", "seven"→"7"
 - AI: "तो आपका code है L O Y 1 Y V 2 S B N 7 E 3. सही है?"
 - User: "नहीं, B नहीं, T है"
 - AI: "ठीक है, L O Y 1 Y V 2 S T N 7 E 3. अब सही है?"
@@ -137,10 +154,8 @@ Store user type for validation.
 
 2. **If is_12_digit = True (contractor code):**
    - **STOP immediately - do NOT call check_valid_code_tool**
-   - **Explain in Hindi:**
-     * "यह code बारह digit का है। यह Contractor के लिए है, आप इसे scan नहीं कर सकते।"
-     * "आपका code bucket के अंदर है। वह code terah digit का होगा।"
-     * "कृपया bucket के अंदर देखकर वह code scan कीजिए।"
+   - **Explain in Hindi (SHORT & SIMPLE):**
+     * "जो code आप scan करने की कोशिश कर रहे हैं वो code Contractor के लिए है। आप Painter हैं और आपका तेरह digit code bucket के अंदर होगा। कृपया उसे scan करें।"
    - **Ask:** "क्या कुछ और सहायता कर सकती हूं?"
    - **END conversation here** - do NOT proceed with validation
 

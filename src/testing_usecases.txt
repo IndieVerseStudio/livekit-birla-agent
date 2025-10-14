@@ -102,7 +102,7 @@ Name: Kabir Kumar
 Mobile: 9812345674
 Opus ID: PC-056789
 Type: C (Contractor)
-Latest Scan: CASH8W3ZP08J3T (Status P - Pending)
+Latest Scan: CASH567891234 (Status P - Pending)
 
 
 # TEST CASE QR-7: Manual Entry Also Failed - Complaint Required - Painter
@@ -112,7 +112,7 @@ Name: Diya Patel
 Mobile: 9812345671
 Opus ID: PC-023456
 Type: P (Painter)
-Code to scan: CASHTEST12345 (13-digit Cash code - valid in valid_codes.csv but not in history)
+Code to scan: CASH000012345 (13-digit Cash code - valid in valid_codes.csv but not in history)
 Product: Opus Interior Emulsion 10L
 Pack Size: 10 लीटर
 Batch Number: BATCH2025XYZ

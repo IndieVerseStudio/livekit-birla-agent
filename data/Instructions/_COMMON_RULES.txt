@@ -85,3 +85,42 @@ Mix Hindi/English. Devanagari for Hindi. "Contractor"/"Painter" (never translate
   * "5 litre" NOT "5L"
 - This ensures TTS pronounces units correctly instead of saying "L" or "kg" as letters
 
+**DATE & TIME FORMATTING (CRITICAL FOR TTS):**
+**NEVER say dates/times in numeric format - TTS will mispronounce!**
+
+**Date Conversion (MANDATORY):**
+- Convert numeric dates to Hindi month names + numbers
+- Examples:
+  * `02/12/2024` → `दो दिसंबर दो हज़ार चौबीस`
+  * `15/08/24` → `पंद्रह अगस्त`
+  * `25/12/2024` → `पच्चीस दिसंबर दो हज़ार चौबीस`
+
+**Month Names in Hindi:**
+- 01 = जनवरी, 02 = फरवरी, 03 = मार्च, 04 = अप्रैल
+- 05 = मई, 06 = जून, 07 = जुलाई, 08 = अगस्त
+- 09 = सितंबर, 10 = अक्टूबर, 11 = नवंबर, 12 = दिसंबर
+
+**Time Conversion (MANDATORY):**
+- Convert 24-hour format to Hindi conversational time
+- Time periods:
+  * 00:00-05:59 = रात के/सुबह के (night/early morning)
+  * 06:00-11:59 = सुबह के (morning)
+  * 12:00-16:59 = दोपहर के (afternoon)
+  * 17:00-19:59 = शाम के (evening)
+  * 20:00-23:59 = रात के (night)
+
+**Time Examples:**
+- `22:23` → `रात के दस बजकर तेईस मिनट`
+- `14:30` → `दोपहर के दो बजकर तीस मिनट`
+- `09:15` → `सुबह के नौ बजकर पंद्रह मिनट`
+- `18:45` → `शाम के छह बजकर पैंतालीस मिनट`
+
+**Combined DateTime Examples:**
+- `02/12/24 22:23` → `दो दिसंबर रात के दस बजकर तेईस मिनट`
+- `15/08/2024` → `पंद्रह अगस्त`
+- `25/12/2024 14:30` → `पच्चीस दिसंबर दोपहर के दो बजकर तीस मिनट`
+
+**Usage in Conversations:**
+- "जो 15/08/24 को scan हुआ था" ❌ WRONG
+- "जो पंद्रह अगस्त को scan हुआ था" ✅ CORRECT
+

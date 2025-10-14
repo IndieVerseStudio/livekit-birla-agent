@@ -145,19 +145,17 @@ def _sort_key(row: Dict[str, str]) -> Tuple[Optional[datetime], Optional[datetim
 
 def query_code_history(
     opus_pc_id: Optional[str] = None,
-    coupon_code: Optional[str] = None,
     limit: Optional[int] = None,
     order: Optional[str] = None,
     user_type: Optional[str] = None,
     caller_opus_pc_id: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Query code history by opus_pc_id or coupon_code.
+    """Query code history by opus_pc_id.
 
     Also enriches with reference data and provides conversational messages and advice.
 
     Args:
-        opus_pc_id: The opus_pc_id to filter by.
-        coupon_code: The coupon_code to filter by.
+        opus_pc_id: The opus_pc_id to filter by. Required.
         limit: The maximum number of records to return.
         order: The sort order for records ('asc' or 'desc').
         user_type: 'PAINTER' or 'CONTRACTOR' to check for code-type mismatch.
@@ -170,8 +168,8 @@ def query_code_history(
     limit = limit if limit is not None else 50
     order = order if order is not None else "desc"
 
-    if not opus_pc_id and not coupon_code:
-        return {"success": False, "error": "Either opus_pc_id or coupon_code must be provided"}
+    if not opus_pc_id:
+        return {"success": False, "error": "opus_pc_id is required"}
 
     try:
         data_file = get_file_path("data/code_history.csv")
@@ -185,27 +183,10 @@ def query_code_history(
         with open(data_file, "r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
-                # When searching by coupon_code, get ALL scans of that code (any user)
-                # When searching by opus_pc_id only, filter by that ID
-                if coupon_code:
-                    if row.get("coupon_code") != coupon_code:
-                        continue
-                elif opus_pc_id:
-                    if row.get("opus_pc_id") != opus_pc_id:
-                        continue
-                else:
-                    # Should not happen (checked above), but skip if neither provided
+                # Filter by opus_pc_id to get user's scan history
+                if row.get("opus_pc_id") != opus_pc_id:
                     continue
                 rows.append(row)
-
-        # If we need complete code-level history (e.g., already-scanned checks), gather all rows for this code
-        code_rows: List[Dict[str, str]] = []
-        if coupon_code:
-            with open(data_file, "r", encoding="utf-8") as f2:
-                reader2 = csv.DictReader(f2)
-                for r in reader2:
-                    if r.get("coupon_code") == coupon_code:
-                        code_rows.append(r)
 
         if not rows:
             return {
@@ -213,7 +194,6 @@ def query_code_history(
                 "error": "No matching scan records found",
                 "query": {
                     "opus_pc_id": opus_pc_id,
-                    "coupon_code": coupon_code,
                 },
             }
 
@@ -291,21 +271,6 @@ def query_code_history(
             },
         }
 
-        # Check if the code is in the valid codes list (for new codes not in history)
-        valid_code_check = None
-        if coupon_code:
-            is_valid = _is_valid_code(coupon_code)
-            if is_valid:
-                valid_code_check = {
-                    "is_valid": True,
-                    "message": "Code is valid and found in our database."
-                }
-            else:
-                valid_code_check = {
-                    "is_valid": False,
-                    "message": "Code is not found in our valid codes database. Please verify the code or contact support."
-                }
-
         # Build decision hints and common-case messages
         advice: List[Dict[str, Any]] = []
         caller_id = _normalize_opus_pc_id(caller_opus_pc_id or opus_pc_id)
@@ -333,60 +298,6 @@ def query_code_history(
                         "expected_type": expected_type,
                         "actual_type": actual_type,
                         "message": mismatch_message,
-                    })
-
-        # Ownership checks for A (already used) and Y (successful) statuses
-        already_message = None
-        if coupon_code and latest_entry:
-            # Determine latest owner of this scan
-            latest_owner = _normalize_opus_pc_id(latest_entry.get("opus_pc_id"))
-
-            # For status A: find who scanned first successfully/used
-            # For status Y: treat as already used as well; if caller != owner => someone else scanned
-            if latest_status in {"A", "Y"}:
-                # Examine full code history for this code
-                def dt(row):
-                    return _parse_dt(row.get("created_at", "")) or _parse_dt(row.get("updated_at", ""))
-
-                prior_rows_sorted = sorted(code_rows, key=lambda r: dt(r) or datetime.min)
-                own_prior = None
-                other_prior = None
-                for r in prior_rows_sorted:
-                    if r.get("status") in {"Y", "A"}:
-                        rid_owner = _normalize_opus_pc_id(r.get("opus_pc_id"))
-                        if caller_id and rid_owner == caller_id and not own_prior:
-                            own_prior = r
-                        elif not other_prior and (not caller_id or rid_owner != caller_id):
-                            other_prior = r
-
-                # Prefer the latest known owner if lists are empty
-                if not own_prior and latest_owner and caller_id == latest_owner:
-                    own_prior = limited_rows[0]
-                if not other_prior and latest_owner and caller_id and latest_owner != caller_id:
-                    other_prior = limited_rows[0]
-
-                if own_prior:
-                    when = own_prior.get("created_at") or own_prior.get("updated_at")
-                    already_message = (
-                        f"This code was already scanned by you on {when}. Each code can be scanned only once."
-                    )
-                    advice.append({
-                        "type": "DUPLICATE_SCAN_BY_SAME_USER",
-                        "scanned_at": when,
-                        "coupon_code": coupon_code,
-                    })
-                elif other_prior:
-                    when = other_prior.get("created_at") or other_prior.get("updated_at")
-                    who = _normalize_opus_pc_id(other_prior.get("opus_pc_id"))
-                    already_message = (
-                        "This code was scanned by another user. I recommend creating a complaint; our technical team will resolve within 7 days."
-                    )
-                    advice.append({
-                        "type": "CREATE_COMPLAINT_FOR_FRAUD_SCAN",
-                        "coupon_code": coupon_code,
-                        "scanned_by": who,
-                        "scanned_at": when,
-                        "next_action": "call_create_complaint_tool",
                     })
 
         # Status-specific quick guidance
@@ -426,40 +337,11 @@ def query_code_history(
         elif latest_status == "E":
             status_message = "The code has expired. Points cannot be credited."
 
-        # Camera vs Manual guidance (reference table)
-        manual_message = None
-        latest_ref = None
-        if coupon_code and entries:
-            latest_cid = (limited_rows[0].get("id") or "").strip()
-            latest_ref_rows = ref_map.get(latest_cid, [])
-            latest_ref_methods = { (ref.get("scan_method") or "").upper() for ref in latest_ref_rows }
-            latest_ref = latest_ref_rows[-1] if latest_ref_rows else None
-            # Consider only this user's history for the same code
-            user_rows = [r for r in code_rows if caller_id and r.get("opus_pc_id") == caller_id]
-            user_manual_found = False
-            for r in user_rows:
-                rid = (r.get("id") or "").strip()
-                for ref in ref_map.get(rid, []):
-                    if (ref.get("scan_method") or "").upper() == "M":
-                        user_manual_found = True
-                        break
-                if user_manual_found:
-                    break
-            if ("C" in latest_ref_methods) and not user_manual_found:
-                manual_message = (
-                    "The code was scanned using the camera and no manual entry from this user is found. "
-                    "Please enter the code manually in the app and call back if the issue persists."
-                )
-                advice.append({
-                    "type": "CAMERA_USED_NO_MANUAL_TRY",
-                    "next_action": "ask_user_manual_entry",
-                })
-            elif ("C" in latest_ref_methods) and user_manual_found:
-                advice.append({
-                    "type": "CAMERA_USED_AND_MANUAL_TRIED",
-                })
-
         # Propix-response consistency hints (mapping: 200 OK->accepted, 404->pending, 500->invalid origin)
+        latest_cid = (limited_rows[0].get("id") or "").strip()
+        latest_ref_rows = ref_map.get(latest_cid, [])
+        latest_ref = latest_ref_rows[-1] if latest_ref_rows else None
+        
         if latest_ref:
             propix = (latest_ref.get("propix_response") or "").upper()
             if propix == "404 NOT FOUND" and latest_status != "P":
@@ -470,7 +352,7 @@ def query_code_history(
                     "hint": "Server hasn't updated the code yet (404). Treat as pending.",
                 })
                 # Prefer pending-style message if nothing stronger selected
-                if not mismatch_message and not already_message and not manual_message:
+                if not mismatch_message:
                     status_message = (
                         "The code is not yet updated in our database. Please try scanning again after 2–3 days."
                     )
@@ -497,17 +379,9 @@ def query_code_history(
                     "coupon_code_length": code_len,
                 })
 
-        # Compose final message preference order: valid_code > mismatch > already > manual > status-specific > generic summary
-        if valid_code_check and not valid_code_check["is_valid"]:
-            message = valid_code_check["message"]
-        elif valid_code_check and valid_code_check["is_valid"]:
-            message = valid_code_check["message"]
-        elif mismatch_message:
+        # Compose final message preference order: mismatch > status-specific > generic summary
+        if mismatch_message:
             message = mismatch_message
-        elif already_message:
-            message = already_message
-        elif manual_message:
-            message = manual_message
         elif status_message:
             message = status_message
         else:
@@ -521,7 +395,6 @@ def query_code_history(
             "success": True,
             "query": {
                 "opus_pc_id": opus_pc_id,
-                "coupon_code": coupon_code,
                 "limit": limit,
                 "order": order,
                 "user_type": user_type,
@@ -532,7 +405,6 @@ def query_code_history(
             "message": message,
             "advice": advice,
             "requires_kyc_check": requires_kyc_check,
-            "valid_code_check": valid_code_check,
             "derived": {
                 "coupon_code_length": code_len,
                 "derived_type": derived_type,
@@ -552,28 +424,38 @@ query_code_history_func = query_code_history
 
 @function_tool()
 async def code_history_tool(
-    context: RunContext, 
-    opus_pc_id: str,
+    context: RunContext,
+    caller_opus_pc_id: str,
+    user_type: str,
     limit: int = 1,
     order: str = "DESC"
 ) -> dict:
-    """Query code history by opus_pc_id for QR scanning issues.
+    """Get user's recent scan history.
     
-    Retrieves the latest scan history for a customer to troubleshoot QR code scanning problems.
+    Returns the customer's most recent code scans to see what they were trying to scan.
+    Use this to check if user has recent scan history and what product they were scanning.
     
     Args:
-        opus_pc_id: Customer's Opus PC ID (e.g., "PC-012345"). Required.
-        limit: Maximum number of records to return. Default: 1.
-        order: Sort order - "ASC" or "DESC". Default: "DESC".
+        caller_opus_pc_id: Customer's Opus PC ID (e.g., "PC-012345"). Required.
+        user_type: User type - "PAINTER" or "CONTRACTOR". Required for code-type validation.
+        limit: Maximum number of records to return. Default: 1 (most recent).
+        order: Sort order - "ASC" or "DESC". Default: "DESC" (most recent first).
     
     Returns:
-        Dict with success status, scan history records, and user details.
+        Dict with success status, code scan history, product details, and status information.
+    
+    Example:
+        code_history_tool(caller_opus_pc_id="PC-012345", user_type="CONTRACTOR", limit=1)
+    
+    Note:
+        - This tool ONLY gets user's scan history (by opus_pc_id)
+        - To validate a specific code, use check_valid_code_tool instead
+        - Most recent scan will be first when order="DESC"
     """
     return query_code_history_func(
-        opus_pc_id=opus_pc_id,
-        coupon_code=None,
+        opus_pc_id=caller_opus_pc_id,
         limit=limit,
         order=order,
-        user_type=None,
-        caller_opus_pc_id=None
+        user_type=user_type,
+        caller_opus_pc_id=caller_opus_pc_id
     )

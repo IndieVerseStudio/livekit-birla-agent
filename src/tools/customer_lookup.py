@@ -32,7 +32,7 @@ class CustomerLookupTool(CSVTool):
         if len(clean_phone) != 10:
             return create_error_response(f"Invalid mobile number format. Please provide a 10-digit mobile number. You provided: {mobile_number}")
 
-        csv_result = self.read_csv_data("data/mock.csv")
+        csv_result = self.read_csv_data("data/mock_extended.csv")
         if not csv_result["success"]:
             return create_error_response("Customer data file not found")
 
@@ -48,11 +48,11 @@ class CustomerLookupTool(CSVTool):
         if error:
             return create_error_response(error)
 
-        csv_result = self.read_csv_data("data/mock.csv")
+        csv_result = self.read_csv_data("data/mock_extended.csv")
         if not csv_result["success"]:
             return create_error_response("Customer data file not found")
 
-        customer_row = find_row_by_field(csv_result["data"], "opus_id", opus_id.strip())
+        customer_row = find_row_by_field(csv_result["data"], "opus_pc_id", opus_id.strip())
         if not customer_row:
             return create_error_response(f"No customer found with Opus ID: {opus_id}")
 
@@ -65,7 +65,8 @@ class CustomerLookupTool(CSVTool):
             "name": clean_string(f"{row.get('first_name', '')} {row.get('last_name', '')}"),
             "phone": row.get("mobile_number", ""),
             "email": row.get("email", ""),
-            "opus_pc_id": row.get("opus_id", ""),
+            "opus_pc_id": row.get("opus_pc_id", ""),
+            "type": row.get("type", ""),
             "kyc_status": row.get("kyc_status", ""),
             "account_status": row.get("status", ""),
         }
@@ -84,7 +85,7 @@ def get_customer_lookup_by_opus_id(opus_id: str) -> Dict[str, Any]:
 def _get_data_file_path() -> str:
     current_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(os.path.dirname(current_dir))
-    return os.path.join(project_root, "data", "mock.csv")
+    return os.path.join(project_root, "data", "mock_extended.csv")
 
 def _normalize_opus_id(opus_id: str) -> str:
     """
@@ -202,9 +203,10 @@ def _find_customers(key: str, value: str) -> List[Dict[str, Any]]:
                 row_value = ''.join(filter(str.isdigit, row.get(key, '')))
                 if row_value == value:
                     accounts.append({
-                        "opus_id": row.get('opus_id', ''),
+                        "opus_id": row.get('opus_pc_id', ''),
                         "name": f"{row.get('first_name', '')} {row.get('last_name', '')}".strip(),
                         "email": row.get('email', ''),
+                        "type": row.get('type', ''),
                         "kyc_status": row.get('kyc_status', ''),
                         "account_status": row.get('status', ''),
                         "data_created": row.get('data_created', '')
@@ -213,9 +215,10 @@ def _find_customers(key: str, value: str) -> List[Dict[str, Any]]:
                 row_value = row.get(key, '')
                 if row_value.lower() == value.lower():
                     accounts.append({
-                        "opus_id": row.get('opus_id', ''),
+                        "opus_id": row.get('opus_pc_id', ''),
                         "name": f"{row.get('first_name', '')} {row.get('last_name', '')}".strip(),
                         "email": row.get('email', ''),
+                        "type": row.get('type', ''),
                         "kyc_status": row.get('kyc_status', ''),
                         "account_status": row.get('status', ''),
                         "data_created": row.get('data_created', '')
@@ -254,11 +257,11 @@ async def customer_lookup_by_opus_id_tool(context: RunContext, opus_id: str) -> 
         normalized_opus_id = _normalize_opus_id(opus_id)
 
         # Try to find with normalized ID first
-        accounts = _find_customers('opus_id', normalized_opus_id)
+        accounts = _find_customers('opus_pc_id', normalized_opus_id)
 
         # If not found with normalized ID, try original format as fallback
         if not accounts:
-            accounts = _find_customers('opus_id', opus_id)
+            accounts = _find_customers('opus_pc_id', opus_id)
 
         if not accounts:
             return f"No account found for Opus ID {opus_id} (normalized: {normalized_opus_id}). Please verify the Opus ID is correct."

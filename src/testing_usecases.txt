@@ -103,5 +103,27 @@ Mobile: 9812345674
 Opus ID: PC-056789
 Type: C (Contractor)
 Latest Scan: CASH8W3ZP08J3T (Status P - Pending)
-Product: Opus Putty 30kg
-Scan Date: 26/09/24
+
+
+# TEST CASE QR-7: Manual Entry Also Failed - Complaint Required - Painter
+# Camera scan failed, manual entry also failed, code not in system
+# This tests CODE NOT FOUND scenario requiring complaint with product details
+Name: Diya Patel
+Mobile: 9812345671
+Opus ID: PC-023456
+Type: P (Painter)
+Code to scan: CASHTEST12345 (13-digit Cash code - valid in valid_codes.csv but not in history)
+Product: Opus Interior Emulsion 10L
+Pack Size: 10 लीटर
+Batch Number: BATCH2025XYZ
+
+
+
+# TEST CASE QR-8: Wrong Code Type - Painter Scanning Contractor Code
+# Painter trying to scan 12-digit Loyalty code (contractor code)
+# This tests WRONG_CODE_TYPE detection and education
+Name: Arjun Singh
+Mobile: 9812345672
+Opus ID: PC-034567
+Type: P (Painter)
+Code trying to scan: LOYABCD12345 (12-digit Loyalty code - starts with LOY)

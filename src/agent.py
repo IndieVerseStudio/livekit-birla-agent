@@ -26,6 +26,8 @@ from tools.complaint_manager import auto_create_complaint_tool, create_complaint
 from tools.intent_classifier_tool import classify_customer_intent_tool
 from tools.instruction_loader import load_instructions_for_intent, get_available_instruction_flows
 from tools.code_history_tool import code_history_tool
+from tools.check_valid_code_tool import check_valid_code_tool
+from tools.check_code_length_tool import check_code_length_tool
 from tools.cash_transfer_tool import cash_transfer_history_tool
 from tools.account_block_status import account_block_status_tool
 from tools.tds_enquiry_tool import tds_enquiry_tool
@@ -56,6 +58,8 @@ class Assistant(Agent):
                 load_instructions_for_intent,
                 get_available_instruction_flows,
                 code_history_tool,
+                check_valid_code_tool,
+                check_code_length_tool,
                 cash_transfer_history_tool,
                 account_block_status_tool,
                 tds_enquiry_tool

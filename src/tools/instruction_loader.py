@@ -15,7 +15,7 @@ class InstructionLoader:
         self.intent_to_file = {
             'KYC_APPROVAL': 'Enhanced_KYC_Approval_Contractor_OPTIMIZED.txt',
             'POINT_REDEMPTION': 'Unable_to_redeem_points_OPTIMIZED.txt', 
-            'QR_SCANNING': 'QR_Scanning.txt',
+            'QR_SCANNING': 'QR_Scanning_OPTIMIZED.txt',
             'ACCOUNT_BLOCKED': 'Account_Blocked_OPTIMIZED.txt',
             'TDS_ENQUIRY': 'TDS_Related_Enquiry_OPTIMIZED.txt',
             'UNCLEAR': None
@@ -23,7 +23,7 @@ class InstructionLoader:
         
         self.scenario_to_file = {
             'KYC_PENDING': 'Enhanced_KYC_Approval_Contractor_OPTIMIZED.txt',
-            'INVALID_BARCODE': 'QR_Scanning.txt',
+            'INVALID_BARCODE': 'QR_Scanning_OPTIMIZED.txt',
             'ENHANCED_KYC': 'Enhanced_KYC_Approval_Contractor.txt'
         }
     

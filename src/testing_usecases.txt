@@ -47,7 +47,7 @@ Ananya Reddy | 9812345677 | PC-089012 | type=IC (Contractor) | KYC=Y | data_crea
 Ishita Mishra | 9812345679 | PC-012340 | type=C (Contractor) | KYC=N | data_created=25 days | No KYC completed
 
 # Test Case KYC-4: REJECTED KYC (R) - KYC was rejected
-Aanya Goyal | 9812345687 | PC-046802 | type=TC (Contractor) | KYC=N | data_created=35 days | No KYC, needs to complete first
+Aanya Goyal | 9812345687 | PC-046802 | type=TC (Contractor) | KYC=R | data_created=35 days | KYC was rejected, needs to resubmit
 
 
 # Testing Data for Unable to Redeem Points Flow 

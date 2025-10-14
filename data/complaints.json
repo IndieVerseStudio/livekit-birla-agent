@@ -784,5 +784,17 @@
     "category": "Painter/contractor Complaints",
     "sub_category": "Opus ID App",
     "escalation_level": "standard"
+  },
+  {
+    "enquiry_number": "1760438440835",
+    "opus_id": "PC-056789",
+    "type": "enquiry",
+    "enquiry_type": "QR_SCANNING",
+    "status": "logged",
+    "description": "Code status pending - wait guidance provided",
+    "created_date": "2025-10-14T16:10:40.835413Z",
+    "category": "General enquiries/Others",
+    "sub_category": "Other Enquiries",
+    "issue": "Become a Painter/Contractor"
   }
 ]

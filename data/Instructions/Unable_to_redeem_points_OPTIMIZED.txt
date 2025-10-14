@@ -5,12 +5,13 @@
 
 **STEP 1: IDENTITY VERIFICATION**
 (Follow _COMMON_RULES.txt identity flow EXACTLY)
+**After identity verification completes**, proceed directly to Step 2 without greeting by name.
 
 **STEP 2: KYC STATUS CHECK (silent)**
 Call `kyc_status_checker_tool(opus_id)` and check `kyc_status`:
 
 **KYC Status: PENDING (P) / NOT STARTED (N)**:
-- Inform: "Points redeem karne se pehle KYC approval hona zaroori hai. Pehle KYC complete kariye, uske baad points redeem kar sakte hain."
+- Inform: "[Customer name] ji, points redeem karne se pehle KYC approval hona zaroori hai. Pehle KYC complete kariye, uske baad points redeem kar sakte hain."
 - Enquiry: Type: General enquiries/Others | Subject: KYC needs approval before redeeming points
 - Ask: "KYC approval ke liye help chahiye?"
   * If YES: Follow KYC Approval Pending workflow
@@ -18,7 +19,7 @@ Call `kyc_status_checker_tool(opus_id)` and check `kyc_status`:
 - END FLOW
 
 **KYC Status: REJECTED (R)**:
-- Inform: "KYC reject ho gaya hai. Kripya documents dobara submit kijiye."
+- Inform: "[Customer name] ji, KYC reject ho gaya hai. Kripya documents dobara submit kijiye."
 - Enquiry: Type: General enquiries/Others | Subject: KYC rejected - resubmission required
 - END FLOW
 
@@ -41,7 +42,7 @@ Check if user has made any cash transfer before:
 **STEP 5A: FIRST TIME REDEMPTION**
 Check if points >= 5000:
 - **If points < 5000 (NO)**:
-  * Inform: "First time redemption ke liye 5000 points chahiye. Aapke paas [X] points hain, [Y] aur chahiye."
+  * Inform: "[Customer name] ji, first time redemption ke liye 5000 points chahiye. Aapke paas [X] points hain, [Y] aur chahiye."
   * Enquiry: Type: General enquiries/Others | Subject: Minimum 5000 points required for Redemption - Contractor
   * Guide: "QR codes scan karke points earn kijiye"
   * END FLOW
@@ -50,7 +51,7 @@ Check if points >= 5000:
 **STEP 5B: NOT FIRST TIME REDEMPTION**
 Check if points >= 500:
 - **If points < 500 (NO)**:
-  * Inform: "Redemption ke liye minimum 500 points chahiye. Aapke paas [X] points, [Y] aur chahiye."
+  * Inform: "[Customer name] ji, redemption ke liye minimum 500 points chahiye. Aapke paas [X] points, [Y] aur chahiye."
   * Enquiry: Type: General enquiries/Others | Subject: Minimum 500 points required for Redemption
   * Guide: "More QR codes scan karke points earn kijiye"
   * END FLOW

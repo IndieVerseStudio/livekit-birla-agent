@@ -76,7 +76,7 @@ if block.status == 'U' or block.status == '':
 ```
 
 **Response (Hindi):**
-"मुझे check करने पर पता चला है कि आपका account currently blocked नहीं है। अगर आपको login करने में problem आ रही है, तो कृपया app को close करके फिर से try करें, या अपना password reset करने की कोशिश करें।"
+"[Customer name] ji, मुझे check करने पर पता चला है कि आपका account currently blocked नहीं है। अगर आपको login करने में problem आ रही है, तो कृपया app को close करके फिर से try करें, या अपना password reset करने की कोशिश करें।"
 
 **Action:**
 → Run: `create_record_from_account_block(opus_id, customer_name, "U", ["NOT_BLOCKED"])` (SILENT)
@@ -107,7 +107,7 @@ if "WAIT_UNTIL_48_HOURS" in [adv["type"] for adv in advice]:
 
 **Response (Hindi):**
 ```
-"[Customer name], मुझे check करने पर पता चला है कि आपका account [reason] हुआ है। 
+"[Customer name] ji, मुझे check करने पर पता चला है कि आपका account [reason] हुआ है। 
 
 यह automatic block है और [expected_auto_unblock_date] तक automatically unblock हो जाएगा। आपको बस [timeline_info.hours_since_block से बचे हुए घंटे] hours और wait करना होगा।
 
@@ -137,7 +137,7 @@ if "RAISE_COMPLAINT_OVER_48_HOURS" in [adv["type"] for adv in advice]:
 
 **Response (Hindi):**
 ```
-"[Customer name], मुझे check करने पर पता चला है कि आपका account automatically block हुआ था, लेकिन 48 hours से ज़्यादा हो गए हैं और अब तक unblock नहीं हुआ है।
+"[Customer name] ji, मुझे check करने पर पता चला है कि आपका account automatically block हुआ था, लेकिन 48 hours से ज़्यादा हो गए हैं और अब तक unblock नहीं हुआ है।
 
 इस case में मुझे backend team को investigation के लिए complaint raise करनी होगी। क्या मैं आपके लिए complaint raise कर दूं?"
 ```
@@ -175,7 +175,7 @@ if block.status == 'M':
 
 **Response (Hindi):**
 ```
-"[Customer name], मुझे check करने पर पता चला है कि आपका account backend team द्वारा [timeline_info.block_date] को manually block किया गया है[IF block_through_label: " [block_through_label] की वजह से"]।
+"[Customer name] ji, मुझे check करने पर पता चला है कि आपका account backend team द्वारा [timeline_info.block_date] को manually block किया गया है[IF block_through_label: " [block_through_label] की वजह से"]।
 
 यह automatic unblock नहीं होता। इसको unblock करने के लिए TSM या territory team का decision चाहिए होगा।
 
@@ -213,7 +213,7 @@ if block.status == 'P':
 
 **Response (Hindi):**
 ```
-"[Customer name], माफी चाहूंगी, मुझे check करने पर पता चला है कि आपका account permanently blocked है[IF block_through_label: " [block_through_label] की वजह से"]।
+"[Customer name] ji, माफी चाहूंगी, मुझे check करने पर पता चला है कि आपका account permanently blocked है[IF block_through_label: " [block_through_label] की वजह से"]।
 
 यह usually तब होता है जब account में multiple automatic blocks आ चुके हों या कोई serious violation detect हुआ हो।
 
@@ -247,7 +247,7 @@ if block.status not in ['U', 'A', 'M', 'P'] or tool_result.success == false:
 
 **Response (Hindi):**
 ```
-"[Customer name], माफी चाहूंगी, मुझे आपके account की exact status check करने में कुछ technical issue आ रहा है।
+"[Customer name] ji, माफी चाहूंगी, मुझे आपके account की exact status check करने में कुछ technical issue आ रहा है।
 
 इस situation में मुझे backend team को investigation के लिए complaint raise करनी होगी। क्या मैं आपके लिए complaint raise कर दूं?"
 ```

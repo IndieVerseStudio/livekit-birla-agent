@@ -5,6 +5,7 @@
 
 **STEP 1: IDENTITY VERIFICATION**
 (Follow _COMMON_RULES.txt identity flow EXACTLY)
+**After identity verification completes**, proceed directly to Step 2 without greeting by name.
 
 **STEP 2: FIND RECENT SUCCESSFUL CASH TRANSFER WITH TDS (silent)**
 Call `tds_enquiry_tool(opus_pc_id)` to find recent successful transfers with TDS information.
@@ -31,7 +32,7 @@ Extract from the successful transaction entry:
 **STEP 4: CHECK TDS COMPLIANCE STATUS**
 
 **Case A: Compliant = 'Y' (TDS Compliant)**
-- Inform: "Aapka account TDS compliant hai. Rs. 16,000 se zyada ke transaction par 10% TDS government regulations ke hisaab se deduct hota hai."
+- Inform: "[Customer name] ji, aapka account TDS compliant hai. Rs. 16,000 se zyada ke transaction par 10% TDS government regulations ke hisaab se deduct hota hai."
 - Provide transaction details:
   * Points redeemed: [points]
   * TDS deducted (10%): Rs. [tds]
@@ -41,7 +42,7 @@ Extract from the successful transaction entry:
 - Additional info: "Yeh standard TDS deduction hai jo sarkaar ke niyam ke anusar lagaya gaya hai."
 
 **Case B: Compliant = 'N' (NOT TDS Compliant)**
-- Inform: "Aapka account TDS compliant nahi hai kyunki aapne PAN aur Aadhar details update nahi kiye hain. Isliye har transaction par 20% TDS deduct ho raha hai."
+- Inform: "[Customer name] ji, aapka account TDS compliant nahi hai kyunki aapne PAN aur Aadhar details update nahi kiye hain. Isliye har transaction par 20% TDS deduct ho raha hai."
 - Provide transaction details:
   * Points redeemed: [points]
   * TDS deducted (20%): Rs. [tds]

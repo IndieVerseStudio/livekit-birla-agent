@@ -37,17 +37,17 @@ Anika Desai | 9812345683 | PC-001234 | 20% TDS | N | Y | Non-compliant, higher T
 prompts : mera KYC nahi horha hai.
 prompts : mera KYC ka status kya hai.
 
-# Test Case KYC-1: PARTIAL KYC (P) - Aadhar Pending
-Rajesh Kumar | 9812345770 | PC-055555 | KYC=P | N/A | Aadhar pending
+# Test Case KYC-1: PARTIAL KYC (P) - Incomplete KYC
+Diya Patel | 9812345671 | PC-023456 | type=P (Painter) | KYC=P | data_created=27 days | Painter with partial KYC
 
-# Test Case KYC-2: FULL KYC (F) - Within 30 Days (Day 15)
-Priya Sharma | 9812345771 | PC-066666 | KYC=F | Days=15 | Within timeline
+# Test Case KYC-2: FULL KYC (Y) - Within 30 Days (Day 26)
+Ananya Reddy | 9812345677 | PC-089012 | type=IC (Contractor) | KYC=Y | data_created=26 days | Within timeline
 
-# Test Case KYC-3: FULL KYC (F) - Beyond 30 Days (Day 45) - NEEDS COMPLAINT
-Suresh Patel | 9812345772 | PC-077777 | KYC=F | Days=45 | Exceeded Timeline
+# Test Case KYC-3: NO KYC (N) - Account created but KYC not started
+Ishita Mishra | 9812345679 | PC-012340 | type=C (Contractor) | KYC=N | data_created=25 days | No KYC completed
 
-# Test Case KYC-5: REPEATED COMPLAINT - Previous Active Complaint Exists
-Vikram Singh | 9812345774 | PC-099999 | KYC=F | Days=50 | Has active complaint
+# Test Case KYC-4: REJECTED KYC (R) - KYC was rejected
+Aanya Goyal | 9812345687 | PC-046802 | type=TC (Contractor) | KYC=N | data_created=35 days | No KYC, needs to complete first
 
 
 # Testing Data for Unable to Redeem Points Flow 

@@ -499,3 +499,503 @@ id,code_history_id,latitude,longitude,scan_from,pincode,propix_response,scan_met
 498,498,26.068708,83.182784,A,631824,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHUV58OHCU0E.jpg,Invalid QR,https://qrs.opus.example/CASHUV58OHCU0E,SKU-OW0O2N,Opus Exterior WeatherGuard 20L
 499,499,18.024267,73.376016,A,631824,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHB6SP0Y3ROR.jpg,Already used,https://qrs.opus.example/CASHB6SP0Y3ROR,SKU-KLUMCM,Opus Exterior WeatherGuard 20L
 500,500,23.637211,70.356326,A,631824,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHRTQJ8CW8N5.jpg,Already used,https://qrs.opus.example/CASHRTQJ8CW8N5,SKU-WRJIWM,Opus Primer 5L
+501,501,19.273858,87.998157,A,809897,404 Not Found,C,https://azure.blob.core.windows.net/coupons/LOYKFIWKESVR.jpg,Geo restricted,https://qrs.opus.example/LOYKFIWKESVR,SKU-GEOKF,Opus Gloss Enamel 1 litre
+251,251,24.868898,85.281951,A,538963,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/LOYSRHR8WMLWW.jpg,Already used,https://qrs.opus.example/LOYSRHR8WMLWW,SKU-N8CQPH,Opus Primer 5L
+
+252,252,13.559553,76.989698,A,538963,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHZV3IU6L5NF.jpg,Already used,https://qrs.opus.example/CASHZV3IU6L5NF,SKU-12JF4C,Opus Exterior WeatherGuard 20L
+
+253,253,11.010846,68.505674,A,538963,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHH3G7VKC5SS.jpg,Already used,https://qrs.opus.example/CASHH3G7VKC5SS,SKU-X1CQ6F,Opus Gloss Enamel 1L
+
+254,254,20.813415,83.21063,P,538963,200 OK,C,https://azure.blob.core.windows.net/coupons/CASH8E5TNLZTWX.jpg,Invalid QR,https://qrs.opus.example/CASH8E5TNLZTWX,SKU-XL1BS0,Opus Exterior WeatherGuard 20L
+
+255,255,10.408707,86.228488,P,538963,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHCMCOCO2ZTD.jpg,Invalid QR,https://qrs.opus.example/CASHCMCOCO2ZTD,SKU-JIXUB4,Opus Exterior WeatherGuard 20L
+
+256,256,10.353063,82.496181,A,441388,404 Not Found,C,https://azure.blob.core.windows.net/coupons/LOY80NKXKBEFQ.jpg,Expired,https://qrs.opus.example/LOY80NKXKBEFQ,SKU-Q5ZJAU,Opus Interior Emulsion 10L
+
+257,257,25.911263,79.178888,P,441388,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHX85ZZHJY8G.jpg,Already used,https://qrs.opus.example/CASHX85ZZHJY8G,SKU-Z2Z0KD,Opus Primer 5L
+
+258,258,17.751003,83.074066,P,441388,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHGOQMK31RTM.jpg,Pending manual check,https://qrs.opus.example/CASHGOQMK31RTM,SKU-5FBS4W,Opus Putty 30kg
+
+259,259,23.295763,83.93826,A,441388,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH9TSUJT70Y2.jpg,Invalid QR,https://qrs.opus.example/CASH9TSUJT70Y2,SKU-TOXOU0,Opus Interior Emulsion 10L
+
+260,260,27.747879,81.231701,A,441388,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH1KHW8GAKH3.jpg,Expired,https://qrs.opus.example/CASH1KHW8GAKH3,SKU-AVMNKW,Opus Gloss Enamel 1L
+
+261,261,11.877163,76.265115,A,481741,200 OK,M,https://azure.blob.core.windows.net/coupons/LOYRSI7EADGHX.jpg,Pending manual check,https://qrs.opus.example/LOYRSI7EADGHX,SKU-UIFEZA,Opus Interior Emulsion 10L
+
+262,262,21.103066,76.270172,P,481741,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHXRHGTW4CY4.jpg,Already used,https://qrs.opus.example/CASHXRHGTW4CY4,SKU-W73O1B,Opus Primer 5L
+
+263,263,17.708198,84.136228,P,481741,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOY5X1FVK1PBC.jpg,Expired,https://qrs.opus.example/LOY5X1FVK1PBC,SKU-7KTLL8,Opus Putty 30kg
+
+264,264,10.910903,83.398181,A,481741,200 OK,M,https://azure.blob.core.windows.net/coupons/LOYVI7LIG9GMY.jpg,Invalid QR,https://qrs.opus.example/LOYVI7LIG9GMY,SKU-KYNTL2,Opus Putty 30kg
+
+265,265,17.504496,87.817075,A,481741,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASH7QMJCENTOC.jpg,Expired,https://qrs.opus.example/CASH7QMJCENTOC,SKU-VJUHBP,Opus Gloss Enamel 1L
+
+266,266,13.327948,72.571137,A,837103,200 OK,M,https://azure.blob.core.windows.net/coupons/LOY58YUXCZAUM.jpg,Already used,https://qrs.opus.example/LOY58YUXCZAUM,SKU-N9RG4X,Opus Putty 30kg
+
+267,267,26.220831,80.418893,P,837103,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHBC7QK4K6IL.jpg,Scan successful,https://qrs.opus.example/CASHBC7QK4K6IL,SKU-U2550K,Opus Gloss Enamel 1L
+
+268,268,8.433005,78.090195,P,837103,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHT2TNGTG2LG.jpg,Expired,https://qrs.opus.example/CASHT2TNGTG2LG,SKU-CEBFE5,Opus Primer 5L
+
+269,269,25.50642,76.103972,P,837103,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHQ2YOTOS87M.jpg,Pending manual check,https://qrs.opus.example/CASHQ2YOTOS87M,SKU-J7G4EB,Opus Interior Emulsion 10L
+
+270,270,17.722778,85.647669,P,837103,200 OK,M,https://azure.blob.core.windows.net/coupons/LOYH11QV1F2OF.jpg,Expired,https://qrs.opus.example/LOYH11QV1F2OF,SKU-QOB867,Opus Primer 5L
+
+271,271,22.575278,78.116873,P,606272,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHRLSR0O8K5D.jpg,Expired,https://qrs.opus.example/CASHRLSR0O8K5D,SKU-OOUKIW,Opus Interior Emulsion 10L
+
+272,272,26.738549,86.687485,P,606272,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/LOYVO4KVFFLNC.jpg,Scan successful,https://qrs.opus.example/LOYVO4KVFFLNC,SKU-2ZFBQB,Opus Primer 5L
+
+273,273,13.433628,80.869281,P,606272,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASH263RJK4CWE.jpg,Pending manual check,https://qrs.opus.example/CASH263RJK4CWE,SKU-ZDVYB4,Opus Exterior WeatherGuard 20L
+
+274,274,27.434351,81.365387,A,606272,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYFFCVEDQFC1.jpg,Already used,https://qrs.opus.example/LOYFFCVEDQFC1,SKU-Y0KZ6X,Opus Primer 5L
+
+275,275,18.176089,87.767377,P,606272,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHEL8PL6UZA2.jpg,Already used,https://qrs.opus.example/CASHEL8PL6UZA2,SKU-F5IV86,Opus Exterior WeatherGuard 20L
+
+276,276,13.816482,69.665362,A,707103,200 OK,C,https://azure.blob.core.windows.net/coupons/CASH4AI2278EQE.jpg,Invalid QR,https://qrs.opus.example/CASH4AI2278EQE,SKU-2MNG80,Opus Putty 30kg
+
+277,277,12.161463,68.839293,A,707103,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/LOYDS3HGW10C9.jpg,Scan successful,https://qrs.opus.example/LOYDS3HGW10C9,SKU-QAM97X,Opus Gloss Enamel 1L
+
+278,278,9.147682,74.004102,A,707103,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHTT1E32WITP.jpg,Scan successful,https://qrs.opus.example/CASHTT1E32WITP,SKU-8EJNFM,Opus Gloss Enamel 1L
+
+279,279,25.586664,79.004168,P,707103,200 OK,M,https://azure.blob.core.windows.net/coupons/LOYZ57V4NDJM5.jpg,Scan successful,https://qrs.opus.example/LOYZ57V4NDJM5,SKU-T43TUY,Opus Primer 5L
+
+280,280,27.18961,82.013949,A,707103,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYC8VDRQNTJV.jpg,Pending manual check,https://qrs.opus.example/LOYC8VDRQNTJV,SKU-D3Q0E0,Opus Putty 30kg
+
+281,281,26.01585,78.329611,A,464053,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYH6AIRH8S7D.jpg,Expired,https://qrs.opus.example/LOYH6AIRH8S7D,SKU-LOC8D6,Opus Primer 5L
+
+282,282,26.606373,74.494301,A,464053,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHG0ZPZJHO4V.jpg,Pending manual check,https://qrs.opus.example/CASHG0ZPZJHO4V,SKU-4M1TRP,Opus Putty 30kg
+
+283,283,15.123019,72.73419,P,464053,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHZHHNBAVEKV.jpg,Scan successful,https://qrs.opus.example/CASHZHHNBAVEKV,SKU-E22TW1,Opus Interior Emulsion 10L
+
+284,284,12.895189,68.904083,A,464053,200 OK,C,https://azure.blob.core.windows.net/coupons/LOYIUAZ71UF09.jpg,Invalid QR,https://qrs.opus.example/LOYIUAZ71UF09,SKU-G3HKCQ,Opus Putty 30kg
+
+285,285,22.916796,85.676573,A,464053,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYRANTY6D1HF.jpg,Expired,https://qrs.opus.example/LOYRANTY6D1HF,SKU-T6V8VL,Opus Gloss Enamel 1L
+
+286,286,9.853591,82.477985,A,297417,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/LOYG1S2LQSQBB.jpg,Scan successful,https://qrs.opus.example/LOYG1S2LQSQBB,SKU-JFNEO2,Opus Putty 30kg
+
+287,287,8.98202,70.448209,A,297417,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYOIVWQM9128.jpg,Expired,https://qrs.opus.example/LOYOIVWQM9128,SKU-O4EUTA,Opus Primer 5L
+
+288,288,8.432826,85.588922,A,297417,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHJFCZWKGUY0.jpg,Expired,https://qrs.opus.example/CASHJFCZWKGUY0,SKU-1E04PD,Opus Primer 5L
+
+289,289,20.032327,84.294439,A,297417,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/LOYOIYMYK86AD.jpg,Invalid QR,https://qrs.opus.example/LOYOIYMYK86AD,SKU-S710NU,Opus Putty 30kg
+
+290,290,9.976615,79.997104,A,297417,404 Not Found,M,https://azure.blob.core.windows.net/coupons/LOY9KHH83GSV5.jpg,Invalid QR,https://qrs.opus.example/LOY9KHH83GSV5,SKU-SZ2TVH,Opus Putty 30kg
+
+291,291,14.695905,82.903226,A,184014,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOY2ABG9SHO5D.jpg,Expired,https://qrs.opus.example/LOY2ABG9SHO5D,SKU-DGH6M3,Opus Putty 30kg
+
+292,292,15.822924,82.477147,A,184014,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASH0BI6ATQGKR.jpg,Pending manual check,https://qrs.opus.example/CASH0BI6ATQGKR,SKU-BYQYVB,Opus Primer 5L
+
+293,293,26.583264,73.91095,P,184014,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH1UN2KTVV0Y.jpg,Pending manual check,https://qrs.opus.example/CASH1UN2KTVV0Y,SKU-TNN8IL,Opus Interior Emulsion 10L
+
+294,294,11.634816,72.318137,A,184014,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHKF8OU7OZ9R.jpg,Pending manual check,https://qrs.opus.example/CASHKF8OU7OZ9R,SKU-U9IVLX,Opus Primer 5L
+
+295,295,13.560206,83.672017,P,184014,200 OK,C,https://azure.blob.core.windows.net/coupons/CASH96UPB22O1T.jpg,Invalid QR,https://qrs.opus.example/CASH96UPB22O1T,SKU-NNOC3A,Opus Gloss Enamel 1L
+
+296,296,8.009707,70.252401,P,146708,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHH6OQ7QH96Y.jpg,Invalid QR,https://qrs.opus.example/CASHH6OQ7QH96Y,SKU-1ISYER,Opus Putty 30kg
+
+297,297,25.388809,75.967192,A,146708,200 OK,C,https://azure.blob.core.windows.net/coupons/CASH5LFOS9DJ9I.jpg,Scan successful,https://qrs.opus.example/CASH5LFOS9DJ9I,SKU-T760RS,Opus Exterior WeatherGuard 20L
+
+298,298,12.784183,83.005425,P,146708,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOY0R0VIP35T5.jpg,Expired,https://qrs.opus.example/LOY0R0VIP35T5,SKU-8A2VZP,Opus Interior Emulsion 10L
+
+299,299,16.463135,71.00681,P,146708,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYFXGIMYDO5N.jpg,Pending manual check,https://qrs.opus.example/LOYFXGIMYDO5N,SKU-CX7CUL,Opus Gloss Enamel 1L
+
+300,300,26.444065,74.754419,P,146708,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH8E7428YI4P.jpg,Scan successful,https://qrs.opus.example/CASH8E7428YI4P,SKU-0SWXKQ,Opus Putty 30kg
+
+301,301,13.493551,75.725582,A,165340,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHMVYD47DZNA.jpg,Already used,https://qrs.opus.example/CASHMVYD47DZNA,SKU-4LV11K,Opus Primer 5L
+
+302,302,11.626352,80.387591,P,165340,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHH3MI2DNODK.jpg,Pending manual check,https://qrs.opus.example/CASHH3MI2DNODK,SKU-HP08D2,Opus Gloss Enamel 1L
+
+303,303,25.654276,78.535662,P,165340,200 OK,M,https://azure.blob.core.windows.net/coupons/LOY1GNT9ZSUV4.jpg,Pending manual check,https://qrs.opus.example/LOY1GNT9ZSUV4,SKU-4MFEL3,Opus Gloss Enamel 1L
+
+304,304,28.223559,84.248358,P,165340,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHRMM0YTMV82.jpg,Scan successful,https://qrs.opus.example/CASHRMM0YTMV82,SKU-PLE45B,Opus Primer 5L
+
+305,305,28.797599,77.812588,P,165340,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHRSWP0YKKSW.jpg,Scan successful,https://qrs.opus.example/CASHRSWP0YKKSW,SKU-R49HQW,Opus Gloss Enamel 1L
+
+306,306,16.21541,72.942706,A,287923,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASH6LN824TL7J.jpg,Scan successful,https://qrs.opus.example/CASH6LN824TL7J,SKU-AL5U8R,Opus Interior Emulsion 10L
+
+307,307,8.586838,81.504413,A,287923,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHQSRER6LUU6.jpg,Already used,https://qrs.opus.example/CASHQSRER6LUU6,SKU-8EN00B,Opus Exterior WeatherGuard 20L
+
+308,308,25.02666,85.103713,A,287923,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHYMIT72723B.jpg,Pending manual check,https://qrs.opus.example/CASHYMIT72723B,SKU-UDC4FH,Opus Putty 30kg
+
+309,309,21.235775,82.635109,A,287923,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHGWHAOQHVD8.jpg,Scan successful,https://qrs.opus.example/CASHGWHAOQHVD8,SKU-EF578O,Opus Exterior WeatherGuard 20L
+
+310,310,15.947927,72.168038,P,287923,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHQ0X717HW0B.jpg,Scan successful,https://qrs.opus.example/CASHQ0X717HW0B,SKU-AGXXKS,Opus Exterior WeatherGuard 20L
+
+311,311,10.097883,75.972767,P,376279,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHQABCE2EH30.jpg,Pending manual check,https://qrs.opus.example/CASHQABCE2EH30,SKU-1DFSTS,Opus Primer 5L
+
+312,312,12.169436,76.012343,P,376279,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHBQIQICB5NT.jpg,Pending manual check,https://qrs.opus.example/CASHBQIQICB5NT,SKU-EHAPM4,Opus Primer 5L
+
+313,313,28.478297,76.059687,P,376279,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYVF37746PFM.jpg,Expired,https://qrs.opus.example/LOYVF37746PFM,SKU-PLLV12,Opus Interior Emulsion 10L
+
+314,314,13.340403,80.176984,P,376279,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHCZ14WJAI9C.jpg,Invalid QR,https://qrs.opus.example/CASHCZ14WJAI9C,SKU-BVXVR6,Opus Putty 30kg
+
+315,315,22.870076,86.221417,P,376279,500 Error,C,https://azure.blob.core.windows.net/coupons/LOY8FR8RUI31P.jpg,Scan successful,https://qrs.opus.example/LOY8FR8RUI31P,SKU-FP9XAQ,Opus Putty 30kg
+
+316,316,16.019971,72.973098,A,139059,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYULND7U4XXG.jpg,Scan successful,https://qrs.opus.example/LOYULND7U4XXG,SKU-JWAQLC,Opus Interior Emulsion 10L
+
+317,317,19.018674,80.038849,A,139059,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/LOYTA882JOZIB.jpg,Invalid QR,https://qrs.opus.example/LOYTA882JOZIB,SKU-CA3DC9,Opus Interior Emulsion 10L
+
+318,318,16.96438,81.005715,P,139059,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHBJUDL3AF6K.jpg,Already used,https://qrs.opus.example/CASHBJUDL3AF6K,SKU-5ZJ2O4,Opus Gloss Enamel 1L
+
+319,319,20.903799,86.302761,P,139059,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH3FJPO4DILG.jpg,Already used,https://qrs.opus.example/CASH3FJPO4DILG,SKU-ZUZTLS,Opus Putty 30kg
+
+320,320,23.731562,79.104788,P,139059,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHYCYRNZNZMC.jpg,Pending manual check,https://qrs.opus.example/CASHYCYRNZNZMC,SKU-OPI9XD,Opus Putty 30kg
+
+321,321,27.218005,69.069424,P,708589,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHU5M767JEZ2.jpg,Expired,https://qrs.opus.example/CASHU5M767JEZ2,SKU-TI1RIM,Opus Putty 30kg
+
+322,322,26.18029,84.910199,P,708589,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHZILJ29JB8J.jpg,Expired,https://qrs.opus.example/CASHZILJ29JB8J,SKU-CFG79K,Opus Putty 30kg
+
+323,323,14.875082,80.706833,P,708589,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYGG3TY36MAT.jpg,Already used,https://qrs.opus.example/LOYGG3TY36MAT,SKU-BV2IZS,Opus Exterior WeatherGuard 20L
+
+324,324,16.934697,84.517037,A,708589,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHZORK64MGJ7.jpg,Invalid QR,https://qrs.opus.example/CASHZORK64MGJ7,SKU-HTNCVH,Opus Putty 30kg
+
+325,325,17.392756,70.750606,P,708589,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASH2UPVSF5YC9.jpg,Invalid QR,https://qrs.opus.example/CASH2UPVSF5YC9,SKU-NBD0V0,Opus Gloss Enamel 1L
+
+326,326,24.155817,83.204176,P,321926,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASH9AQLO36JWB.jpg,Pending manual check,https://qrs.opus.example/CASH9AQLO36JWB,SKU-PTKFTU,Opus Putty 30kg
+
+327,327,12.948024,68.445539,A,321926,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYETYX2CB2PN.jpg,Already used,https://qrs.opus.example/LOYETYX2CB2PN,SKU-DPZ9Q8,Opus Putty 30kg
+
+328,328,22.065162,84.695714,A,321926,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHS8ERKD0RNG.jpg,Already used,https://qrs.opus.example/CASHS8ERKD0RNG,SKU-TKVV7P,Opus Exterior WeatherGuard 20L
+
+329,329,22.845408,68.361236,P,321926,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASH6DTYN4BPSA.jpg,Invalid QR,https://qrs.opus.example/CASH6DTYN4BPSA,SKU-0CO76O,Opus Interior Emulsion 10L
+
+330,330,27.679388,78.844899,A,321926,200 OK,M,https://azure.blob.core.windows.net/coupons/LOY55KCRX6SFJ.jpg,Scan successful,https://qrs.opus.example/LOY55KCRX6SFJ,SKU-71AC27,Opus Interior Emulsion 10L
+
+331,331,19.799535,82.583731,A,596110,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHTLB37ZOQMC.jpg,Invalid QR,https://qrs.opus.example/CASHTLB37ZOQMC,SKU-AB76LB,Opus Primer 5L
+
+332,332,22.266088,87.964218,A,596110,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHZQOYGWOW7L.jpg,Expired,https://qrs.opus.example/CASHZQOYGWOW7L,SKU-6YG626,Opus Primer 5L
+
+333,333,10.698924,79.899209,A,596110,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH6M2YVP6MPB.jpg,Already used,https://qrs.opus.example/CASH6M2YVP6MPB,SKU-BM0YX6,Opus Interior Emulsion 10L
+
+334,334,28.060747,75.183483,A,596110,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHAM75PSZ1CT.jpg,Expired,https://qrs.opus.example/CASHAM75PSZ1CT,SKU-1INUFN,Opus Interior Emulsion 10L
+
+335,335,28.130465,75.499373,A,596110,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHCTZRBZIRJY.jpg,Already used,https://qrs.opus.example/CASHCTZRBZIRJY,SKU-IARN4F,Opus Primer 5L
+
+336,336,15.977943,78.335281,A,774828,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHUP1SHNTCVL.jpg,Pending manual check,https://qrs.opus.example/CASHUP1SHNTCVL,SKU-Z117R1,Opus Putty 30kg
+
+337,337,10.663931,86.532425,A,774828,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASH8LBDSG1FBT.jpg,Scan successful,https://qrs.opus.example/CASH8LBDSG1FBT,SKU-9E8CDK,Opus Primer 5L
+
+338,338,26.778883,83.186081,P,774828,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYEW9JZF4EPM.jpg,Expired,https://qrs.opus.example/LOYEW9JZF4EPM,SKU-SP5OOA,Opus Interior Emulsion 10L
+
+339,339,28.176043,78.824245,P,774828,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYX9DY39CK5B.jpg,Pending manual check,https://qrs.opus.example/LOYX9DY39CK5B,SKU-JWOFC5,Opus Interior Emulsion 10L
+
+340,340,8.756115,87.306246,A,774828,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHNZ7DSONKK1.jpg,Invalid QR,https://qrs.opus.example/CASHNZ7DSONKK1,SKU-OHL1ZU,Opus Primer 5L
+
+341,341,17.335702,70.256833,A,225850,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/LOYZAL4W7S3GO.jpg,Expired,https://qrs.opus.example/LOYZAL4W7S3GO,SKU-7A5JI1,Opus Putty 30kg
+
+342,342,26.886638,68.599753,A,225850,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASH73KLLZCUH1.jpg,Scan successful,https://qrs.opus.example/CASH73KLLZCUH1,SKU-X0RTMG,Opus Interior Emulsion 10L
+
+343,343,25.145436,72.451288,A,225850,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH2J4XYBRXFX.jpg,Scan successful,https://qrs.opus.example/CASH2J4XYBRXFX,SKU-QQUOLG,Opus Gloss Enamel 1L
+
+344,344,10.506225,68.529395,A,225850,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH7NXXBAF4GE.jpg,Scan successful,https://qrs.opus.example/CASH7NXXBAF4GE,SKU-K8YE71,Opus Putty 30kg
+
+345,345,22.272307,86.190892,A,225850,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH6AXUWRIENW.jpg,Already used,https://qrs.opus.example/CASH6AXUWRIENW,SKU-FFY3IW,Opus Putty 30kg
+
+346,346,13.786141,77.522878,P,394863,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/LOYLAXHNOC2XI.jpg,Scan successful,https://qrs.opus.example/LOYLAXHNOC2XI,SKU-NJCGWC,Opus Interior Emulsion 10L
+
+347,347,9.486422,85.337544,P,394863,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHUN9VQR2C23.jpg,Expired,https://qrs.opus.example/CASHUN9VQR2C23,SKU-REXFCH,Opus Exterior WeatherGuard 20L
+
+348,348,21.321711,72.160097,P,394863,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHRRCV1EXYB8.jpg,Scan successful,https://qrs.opus.example/CASHRRCV1EXYB8,SKU-WU6YHV,Opus Gloss Enamel 1L
+
+349,349,28.234744,77.285344,P,394863,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHFVMAM3JKX2.jpg,Invalid QR,https://qrs.opus.example/CASHFVMAM3JKX2,SKU-LT1RKQ,Opus Gloss Enamel 1L
+
+350,350,15.94528,74.421924,A,394863,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/LOYOMZQB09UW8.jpg,Invalid QR,https://qrs.opus.example/LOYOMZQB09UW8,SKU-BNQAND,Opus Putty 30kg
+
+351,351,20.738214,86.887637,A,400472,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHD2H5LOMZOL.jpg,Scan successful,https://qrs.opus.example/CASHD2H5LOMZOL,SKU-JMKJLN,Opus Interior Emulsion 10L
+
+352,352,16.281522,84.431088,P,400472,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHLKJHDKXZO0.jpg,Invalid QR,https://qrs.opus.example/CASHLKJHDKXZO0,SKU-3B29XZ,Opus Exterior WeatherGuard 20L
+
+353,353,15.038579,85.442813,A,400472,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHK4CI248F3V.jpg,Already used,https://qrs.opus.example/CASHK4CI248F3V,SKU-7FHSF2,Opus Interior Emulsion 10L
+
+354,354,13.810075,75.403902,A,400472,404 Not Found,C,https://azure.blob.core.windows.net/coupons/LOYQCYYPQ7A4F.jpg,Invalid QR,https://qrs.opus.example/LOYQCYYPQ7A4F,SKU-C7GIU1,Opus Gloss Enamel 1L
+
+355,355,25.382468,77.525741,P,400472,200 OK,M,https://azure.blob.core.windows.net/coupons/LOYDZ8XEBNP5O.jpg,Already used,https://qrs.opus.example/LOYDZ8XEBNP5O,SKU-WR3OW3,Opus Exterior WeatherGuard 20L
+
+356,356,21.039804,86.075475,P,277608,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASH2ANY1YC1L2.jpg,Expired,https://qrs.opus.example/CASH2ANY1YC1L2,SKU-OWH8VL,Opus Exterior WeatherGuard 20L
+
+357,357,20.360519,74.316093,A,277608,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYCOTFVAN0FV.jpg,Invalid QR,https://qrs.opus.example/LOYCOTFVAN0FV,SKU-XUIIY3,Opus Gloss Enamel 1L
+
+358,358,25.115471,69.674159,P,277608,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHMH0IT4BU4I.jpg,Expired,https://qrs.opus.example/CASHMH0IT4BU4I,SKU-4D32NK,Opus Interior Emulsion 10L
+
+359,359,18.884322,83.518768,P,277608,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHUCLLE4A2G7.jpg,Already used,https://qrs.opus.example/CASHUCLLE4A2G7,SKU-8WK501,Opus Interior Emulsion 10L
+
+360,360,11.206567,83.207028,A,277608,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHGLCKWT2E07.jpg,Scan successful,https://qrs.opus.example/CASHGLCKWT2E07,SKU-VVWUSX,Opus Putty 30kg
+
+361,361,15.313819,77.949571,P,726176,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHDXJ1WQQOQS.jpg,Pending manual check,https://qrs.opus.example/CASHDXJ1WQQOQS,SKU-0AZ0ZN,Opus Gloss Enamel 1L
+
+362,362,16.841773,87.769255,P,726176,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHYWAPKE5AJR.jpg,Already used,https://qrs.opus.example/CASHYWAPKE5AJR,SKU-K1UOAA,Opus Putty 30kg
+
+363,363,8.206415,80.09856,A,726176,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH4EQKQ7MOU3.jpg,Expired,https://qrs.opus.example/CASH4EQKQ7MOU3,SKU-XSOA8E,Opus Interior Emulsion 10L
+
+364,364,12.952489,79.900088,A,726176,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHMDHUTT52LK.jpg,Already used,https://qrs.opus.example/CASHMDHUTT52LK,SKU-R40DM9,Opus Exterior WeatherGuard 20L
+
+365,365,17.159946,78.827246,A,726176,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHD52MH68NDJ.jpg,Invalid QR,https://qrs.opus.example/CASHD52MH68NDJ,SKU-49PUSR,Opus Interior Emulsion 10L
+
+366,366,21.3077,75.265456,P,550822,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHYG4F4DESRW.jpg,Expired,https://qrs.opus.example/CASHYG4F4DESRW,SKU-VJQJIN,Opus Exterior WeatherGuard 20L
+
+367,367,18.892362,80.017508,A,550822,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHQJ4VBISBHT.jpg,Expired,https://qrs.opus.example/CASHQJ4VBISBHT,SKU-G7SS63,Opus Putty 30kg
+
+368,368,14.114031,85.387131,A,550822,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHEYO3HLI32B.jpg,Invalid QR,https://qrs.opus.example/CASHEYO3HLI32B,SKU-R0PNF3,Opus Putty 30kg
+
+369,369,20.424025,81.271422,P,550822,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYBVVBBBVMIA.jpg,Pending manual check,https://qrs.opus.example/LOYBVVBBBVMIA,SKU-KKXO0S,Opus Putty 30kg
+
+370,370,21.361323,86.146078,P,550822,200 OK,M,https://azure.blob.core.windows.net/coupons/LOY1ESEVGC0QT.jpg,Invalid QR,https://qrs.opus.example/LOY1ESEVGC0QT,SKU-QCALUK,Opus Primer 5L
+
+371,371,13.143476,87.130376,A,330064,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHQIX43IRGM5.jpg,Expired,https://qrs.opus.example/CASHQIX43IRGM5,SKU-WX46QG,Opus Interior Emulsion 10L
+
+372,372,11.948206,79.20433,A,330064,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/LOYC6WZ8L6M5W.jpg,Already used,https://qrs.opus.example/LOYC6WZ8L6M5W,SKU-ARHJRH,Opus Exterior WeatherGuard 20L
+
+373,373,23.99395,85.423375,A,330064,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYO2POZ4XV87.jpg,Expired,https://qrs.opus.example/LOYO2POZ4XV87,SKU-1M4I3L,Opus Gloss Enamel 1L
+
+374,374,15.506114,78.239386,A,330064,500 Error,C,https://azure.blob.core.windows.net/coupons/LOY4311BKHSSC.jpg,Pending manual check,https://qrs.opus.example/LOY4311BKHSSC,SKU-0HKRAJ,Opus Exterior WeatherGuard 20L
+
+375,375,15.442479,77.236506,A,330064,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHOM287C45ID.jpg,Invalid QR,https://qrs.opus.example/CASHOM287C45ID,SKU-A1CCYY,Opus Primer 5L
+
+376,376,9.124286,87.567415,A,657793,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYL71029DG38.jpg,Invalid QR,https://qrs.opus.example/LOYL71029DG38,SKU-31K26G,Opus Exterior WeatherGuard 20L
+
+377,377,20.595968,74.002159,P,657793,200 OK,M,https://azure.blob.core.windows.net/coupons/LOY0Q45NAYPWL.jpg,Scan successful,https://qrs.opus.example/LOY0Q45NAYPWL,SKU-U8YJMY,Opus Putty 30kg
+
+378,378,10.652246,77.272179,P,657793,500 Error,C,https://azure.blob.core.windows.net/coupons/CASH59Z025JU26.jpg,Pending manual check,https://qrs.opus.example/CASH59Z025JU26,SKU-96SJQA,Opus Exterior WeatherGuard 20L
+
+379,379,28.474631,73.57205,P,657793,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHO01717HV0E.jpg,Expired,https://qrs.opus.example/CASHO01717HV0E,SKU-JPQ8SE,Opus Putty 30kg
+
+380,380,17.476834,79.874874,A,657793,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH5ML51AATN2.jpg,Scan successful,https://qrs.opus.example/CASH5ML51AATN2,SKU-WAS1UD,Opus Primer 5L
+
+381,381,9.979256,83.431791,P,692306,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHQ2M8OF7MQA.jpg,Already used,https://qrs.opus.example/CASHQ2M8OF7MQA,SKU-8TLTY7,Opus Exterior WeatherGuard 20L
+
+382,382,10.614453,81.097279,P,692306,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHHJOBEIFDD5.jpg,Scan successful,https://qrs.opus.example/CASHHJOBEIFDD5,SKU-JTNRP1,Opus Exterior WeatherGuard 20L
+
+383,383,19.176443,71.263638,A,692306,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYDDINZ298L4.jpg,Expired,https://qrs.opus.example/LOYDDINZ298L4,SKU-LDY3YG,Opus Gloss Enamel 1L
+
+384,384,9.255871,72.15387,A,692306,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHJC755OTS42.jpg,Already used,https://qrs.opus.example/CASHJC755OTS42,SKU-AO73KU,Opus Primer 5L
+
+385,385,24.018072,70.021507,P,692306,404 Not Found,M,https://azure.blob.core.windows.net/coupons/LOY8FMW4V1FJ2.jpg,Invalid QR,https://qrs.opus.example/LOY8FMW4V1FJ2,SKU-ZRHTTQ,Opus Interior Emulsion 10L
+
+386,386,11.23174,85.875146,A,225347,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHEQ1ZQ8DAYD.jpg,Invalid QR,https://qrs.opus.example/CASHEQ1ZQ8DAYD,SKU-Y5V9JR,Opus Interior Emulsion 10L
+
+387,387,12.457704,75.905227,P,225347,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHYZNM5SAXYK.jpg,Expired,https://qrs.opus.example/CASHYZNM5SAXYK,SKU-G8EV2N,Opus Gloss Enamel 1L
+
+388,388,12.547539,75.279574,A,225347,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHU97Z77DBEO.jpg,Pending manual check,https://qrs.opus.example/CASHU97Z77DBEO,SKU-98X16F,Opus Exterior WeatherGuard 20L
+
+389,389,28.673481,81.965718,A,225347,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHV33LIFNCRN.jpg,Already used,https://qrs.opus.example/CASHV33LIFNCRN,SKU-O2I5WL,Opus Primer 5L
+
+390,390,24.870062,70.679728,P,225347,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASH24ERTL15E1.jpg,Expired,https://qrs.opus.example/CASH24ERTL15E1,SKU-V1RDNF,Opus Interior Emulsion 10L
+
+391,391,9.608766,82.089274,A,159188,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHPJAGXLQ0S5.jpg,Invalid QR,https://qrs.opus.example/CASHPJAGXLQ0S5,SKU-A3SFGH,Opus Gloss Enamel 1L
+
+392,392,14.039057,84.742994,A,159188,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASH43XRV8DF2F.jpg,Invalid QR,https://qrs.opus.example/CASH43XRV8DF2F,SKU-OTBGDP,Opus Putty 30kg
+
+393,393,26.540264,68.786753,A,159188,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHRCPACQ5AH9.jpg,Expired,https://qrs.opus.example/CASHRCPACQ5AH9,SKU-MABUHO,Opus Gloss Enamel 1L
+
+394,394,28.718305,77.865126,P,159188,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHBO7JFM03TD.jpg,Scan successful,https://qrs.opus.example/CASHBO7JFM03TD,SKU-TD6ENM,Opus Interior Emulsion 10L
+
+395,395,8.058295,82.963674,A,159188,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHXMHRWWNQA4.jpg,Invalid QR,https://qrs.opus.example/CASHXMHRWWNQA4,SKU-914ABA,Opus Interior Emulsion 10L
+
+396,396,8.552799,79.421638,A,747315,200 OK,C,https://azure.blob.core.windows.net/coupons/LOY4JLYS7JD6Z.jpg,Already used,https://qrs.opus.example/LOY4JLYS7JD6Z,SKU-F0TJ5J,Opus Exterior WeatherGuard 20L
+
+397,397,28.28863,78.034368,A,747315,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHDXKXB4RVWJ.jpg,Pending manual check,https://qrs.opus.example/CASHDXKXB4RVWJ,SKU-I3WYZT,Opus Interior Emulsion 10L
+
+398,398,21.303682,83.712203,P,747315,404 Not Found,M,https://azure.blob.core.windows.net/coupons/LOY51V9PD57FQ.jpg,Invalid QR,https://qrs.opus.example/LOY51V9PD57FQ,SKU-MSG0G1,Opus Gloss Enamel 1L
+
+399,399,23.779124,78.665673,A,747315,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHN75WLN2OTG.jpg,Invalid QR,https://qrs.opus.example/CASHN75WLN2OTG,SKU-M27O19,Opus Gloss Enamel 1L
+
+400,400,25.538098,87.257461,A,747315,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHDUGAAZPGYB.jpg,Pending manual check,https://qrs.opus.example/CASHDUGAAZPGYB,SKU-NGC4XA,Opus Exterior WeatherGuard 20L
+
+401,401,16.736652,79.356399,A,799859,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHJPMH3UQ1AM.jpg,Invalid QR,https://qrs.opus.example/CASHJPMH3UQ1AM,SKU-KQHPZC,Opus Interior Emulsion 10L
+
+402,402,27.984268,78.451006,P,799859,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHLVA2UHTJPK.jpg,Expired,https://qrs.opus.example/CASHLVA2UHTJPK,SKU-JQONTQ,Opus Primer 5L
+
+403,403,14.991499,81.950086,A,799859,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHS30U7FRZUD.jpg,Invalid QR,https://qrs.opus.example/CASHS30U7FRZUD,SKU-X4NKIO,Opus Gloss Enamel 1L
+
+404,404,18.618982,78.141334,P,799859,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHAOZ5E7GGO4.jpg,Invalid QR,https://qrs.opus.example/CASHAOZ5E7GGO4,SKU-LSLV3N,Opus Exterior WeatherGuard 20L
+
+405,405,8.621557,75.815083,P,799859,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASH44WUFEQJ4P.jpg,Pending manual check,https://qrs.opus.example/CASH44WUFEQJ4P,SKU-GCC1U8,Opus Interior Emulsion 10L
+
+406,406,11.139653,71.312088,A,442401,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHOKQBBWBX54.jpg,Invalid QR,https://qrs.opus.example/CASHOKQBBWBX54,SKU-8TX134,Opus Primer 5L
+
+407,407,10.7895,68.334862,P,442401,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHDPA7YZ5ND2.jpg,Already used,https://qrs.opus.example/CASHDPA7YZ5ND2,SKU-WQW29P,Opus Primer 5L
+
+408,408,13.19666,71.652792,P,442401,200 OK,C,https://azure.blob.core.windows.net/coupons/CASH6CA037FF5H.jpg,Already used,https://qrs.opus.example/CASH6CA037FF5H,SKU-6UO3ZI,Opus Gloss Enamel 1L
+
+409,409,26.333085,78.200416,P,442401,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHJ1Z322KAIO.jpg,Invalid QR,https://qrs.opus.example/CASHJ1Z322KAIO,SKU-FMZQRS,Opus Primer 5L
+
+410,410,11.856445,87.22492,P,442401,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHEUUR656EBJ.jpg,Already used,https://qrs.opus.example/CASHEUUR656EBJ,SKU-UENO88,Opus Putty 30kg
+
+411,411,18.256728,70.41032,A,475047,200 OK,C,https://azure.blob.core.windows.net/coupons/LOYQODSU9F16X.jpg,Expired,https://qrs.opus.example/LOYQODSU9F16X,SKU-FICGXL,Opus Gloss Enamel 1L
+
+412,412,11.842433,73.878464,A,475047,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/LOY1GBZ30V0VS.jpg,Invalid QR,https://qrs.opus.example/LOY1GBZ30V0VS,SKU-9JQTAJ,Opus Gloss Enamel 1L
+
+413,413,15.254668,73.359691,P,475047,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHCQB7U2MRIX.jpg,Scan successful,https://qrs.opus.example/CASHCQB7U2MRIX,SKU-N8B3UM,Opus Interior Emulsion 10L
+
+414,414,28.784235,72.972891,P,475047,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYX7BRRBAI3A.jpg,Scan successful,https://qrs.opus.example/LOYX7BRRBAI3A,SKU-7ZFCTY,Opus Putty 30kg
+
+415,415,12.947657,82.416659,A,475047,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHTAOFZD6KPV.jpg,Scan successful,https://qrs.opus.example/CASHTAOFZD6KPV,SKU-EBG9K4,Opus Putty 30kg
+
+416,416,10.471752,71.298176,A,639038,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHB05DWJATE4.jpg,Pending manual check,https://qrs.opus.example/CASHB05DWJATE4,SKU-2IBNAJ,Opus Exterior WeatherGuard 20L
+
+417,417,8.916355,73.7166,A,639038,500 Error,C,https://azure.blob.core.windows.net/coupons/LOY8BWTB5Q787.jpg,Pending manual check,https://qrs.opus.example/LOY8BWTB5Q787,SKU-UVY7ID,Opus Putty 30kg
+
+418,418,24.946975,84.807129,P,639038,200 OK,C,https://azure.blob.core.windows.net/coupons/CASH1OO5VYFRRL.jpg,Invalid QR,https://qrs.opus.example/CASH1OO5VYFRRL,SKU-LPQK5F,Opus Gloss Enamel 1L
+
+419,419,9.568614,72.905899,A,639038,200 OK,M,https://azure.blob.core.windows.net/coupons/LOYYCI08P3LBS.jpg,Expired,https://qrs.opus.example/LOYYCI08P3LBS,SKU-LPJZ80,Opus Primer 5L
+
+420,420,15.821936,77.374148,P,639038,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHO874OHL5TH.jpg,Scan successful,https://qrs.opus.example/CASHO874OHL5TH,SKU-189Y42,Opus Interior Emulsion 10L
+
+421,421,21.382546,83.821708,P,165363,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYB2AUBNBWGS.jpg,Expired,https://qrs.opus.example/LOYB2AUBNBWGS,SKU-KB6JY5,Opus Gloss Enamel 1L
+
+422,422,18.151155,79.723959,P,165363,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYIO2XM43O8J.jpg,Already used,https://qrs.opus.example/LOYIO2XM43O8J,SKU-D79ZUR,Opus Putty 30kg
+
+423,423,20.241628,86.691207,A,165363,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHV2H31PHEIV.jpg,Scan successful,https://qrs.opus.example/CASHV2H31PHEIV,SKU-TXX6LK,Opus Primer 5L
+
+424,424,19.412157,77.661577,A,165363,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHK37FOQSR41.jpg,Expired,https://qrs.opus.example/CASHK37FOQSR41,SKU-LT4CSN,Opus Interior Emulsion 10L
+
+425,425,25.543684,69.187079,P,165363,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYSYWU2GYIAW.jpg,Already used,https://qrs.opus.example/LOYSYWU2GYIAW,SKU-5PNEDL,Opus Primer 5L
+
+426,426,20.895117,73.405297,A,741432,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/LOY1R99ALX8UY.jpg,Pending manual check,https://qrs.opus.example/LOY1R99ALX8UY,SKU-X3BID6,Opus Putty 30kg
+
+427,427,23.082162,72.029332,P,741432,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHXQTQV8ELSP.jpg,Invalid QR,https://qrs.opus.example/CASHXQTQV8ELSP,SKU-S1EV2S,Opus Gloss Enamel 1L
+
+428,428,16.024536,71.635866,A,741432,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH0NWKQ4KSD9.jpg,Already used,https://qrs.opus.example/CASH0NWKQ4KSD9,SKU-VXXYN9,Opus Putty 30kg
+
+429,429,12.765179,81.586193,P,741432,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH477IQFXEW8.jpg,Expired,https://qrs.opus.example/CASH477IQFXEW8,SKU-UB31P3,Opus Putty 30kg
+
+430,430,15.724512,87.751324,P,741432,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYS95TWBQHSM.jpg,Pending manual check,https://qrs.opus.example/LOYS95TWBQHSM,SKU-1WG3HJ,Opus Putty 30kg
+
+431,431,26.443835,72.642415,P,834162,200 OK,C,https://azure.blob.core.windows.net/coupons/LOY4HTPL131V0.jpg,Expired,https://qrs.opus.example/LOY4HTPL131V0,SKU-92WMSJ,Opus Gloss Enamel 1L
+
+432,432,24.177085,72.167546,A,834162,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASH1SHEURQ7VZ.jpg,Already used,https://qrs.opus.example/CASH1SHEURQ7VZ,SKU-BUDU7X,Opus Exterior WeatherGuard 20L
+
+433,433,23.528919,79.446038,A,834162,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHIPO86K24ZN.jpg,Expired,https://qrs.opus.example/CASHIPO86K24ZN,SKU-TX7R07,Opus Putty 30kg
+
+434,434,24.947001,73.756031,A,834162,200 OK,C,https://azure.blob.core.windows.net/coupons/CASH6D2KJRZCV3.jpg,Expired,https://qrs.opus.example/CASH6D2KJRZCV3,SKU-0E34TK,Opus Exterior WeatherGuard 20L
+
+435,435,10.80953,84.980593,P,834162,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH6OQE09O8A9.jpg,Expired,https://qrs.opus.example/CASH6OQE09O8A9,SKU-EY9JVB,Opus Exterior WeatherGuard 20L
+
+436,436,12.782755,77.627622,A,311439,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHPSBTNBDZRI.jpg,Pending manual check,https://qrs.opus.example/CASHPSBTNBDZRI,SKU-OW8A2C,Opus Gloss Enamel 1L
+
+437,437,12.080467,71.70039,A,311439,404 Not Found,M,https://azure.blob.core.windows.net/coupons/LOYXA53XI3C7G.jpg,Scan successful,https://qrs.opus.example/LOYXA53XI3C7G,SKU-S59YMZ,Opus Primer 5L
+
+438,438,13.807595,68.630143,A,311439,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHJ0UA9O6H0F.jpg,Scan successful,https://qrs.opus.example/CASHJ0UA9O6H0F,SKU-L5VGGN,Opus Exterior WeatherGuard 20L
+
+439,439,14.965062,72.331567,P,311439,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHIGGN92F0J3.jpg,Expired,https://qrs.opus.example/CASHIGGN92F0J3,SKU-GO1KP2,Opus Exterior WeatherGuard 20L
+
+440,440,22.386679,87.945576,A,311439,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHW5IXTWGQIO.jpg,Pending manual check,https://qrs.opus.example/CASHW5IXTWGQIO,SKU-9O3UCR,Opus Gloss Enamel 1L
+
+441,441,25.986009,79.772623,A,110402,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/LOYOLKFU3F4K1.jpg,Already used,https://qrs.opus.example/LOYOLKFU3F4K1,SKU-6AOUSX,Opus Interior Emulsion 10L
+
+442,442,12.068967,72.632476,A,110402,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHILVB8DM1AO.jpg,Pending manual check,https://qrs.opus.example/CASHILVB8DM1AO,SKU-8H7PR2,Opus Primer 5L
+
+443,443,26.788232,71.230992,A,110402,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHRHCJTDAKXV.jpg,Invalid QR,https://qrs.opus.example/CASHRHCJTDAKXV,SKU-6FU547,Opus Gloss Enamel 1L
+
+444,444,10.066635,82.037802,A,110402,404 Not Found,M,https://azure.blob.core.windows.net/coupons/LOYHHPZUYR7VH.jpg,Expired,https://qrs.opus.example/LOYHHPZUYR7VH,SKU-DRHEZU,Opus Primer 5L
+
+445,445,20.648603,72.776842,A,110402,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHQWL67C7HP4.jpg,Invalid QR,https://qrs.opus.example/CASHQWL67C7HP4,SKU-2C7RWE,Opus Gloss Enamel 1L
+
+446,446,11.250883,71.852095,P,369473,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHGSEM2FITGU.jpg,Invalid QR,https://qrs.opus.example/CASHGSEM2FITGU,SKU-9VKAD0,Opus Putty 30kg
+
+447,447,23.866671,78.483817,P,369473,404 Not Found,M,https://azure.blob.core.windows.net/coupons/LOYG877FXV7A7.jpg,Scan successful,https://qrs.opus.example/LOYG877FXV7A7,SKU-B7AC6D,Opus Primer 5L
+
+448,448,28.232615,81.473772,P,369473,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHOQ0WTGXY7I.jpg,Expired,https://qrs.opus.example/CASHOQ0WTGXY7I,SKU-IU1YD3,Opus Putty 30kg
+
+449,449,24.740955,76.583016,P,369473,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASH2VL1TKU04V.jpg,Scan successful,https://qrs.opus.example/CASH2VL1TKU04V,SKU-N0NPIQ,Opus Primer 5L
+
+450,450,18.42695,86.187959,A,369473,404 Not Found,M,https://azure.blob.core.windows.net/coupons/LOY6CMWSH0WFW.jpg,Pending manual check,https://qrs.opus.example/LOY6CMWSH0WFW,SKU-L5AKG0,Opus Primer 5L
+
+451,451,18.745166,75.369324,A,121718,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHCAZXPNGMZY.jpg,Invalid QR,https://qrs.opus.example/CASHCAZXPNGMZY,SKU-8L0UW6,Opus Exterior WeatherGuard 20L
+
+452,452,22.004672,87.480699,A,121718,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHNPKIA0W8MY.jpg,Pending manual check,https://qrs.opus.example/CASHNPKIA0W8MY,SKU-PPPCGQ,Opus Gloss Enamel 1L
+
+453,453,13.142956,71.023372,P,121718,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHCECERT7AWR.jpg,Expired,https://qrs.opus.example/CASHCECERT7AWR,SKU-YEMF5N,Opus Putty 30kg
+
+454,454,13.42675,74.891592,P,121718,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH7I31I1UZ5Z.jpg,Pending manual check,https://qrs.opus.example/CASH7I31I1UZ5Z,SKU-XSNWER,Opus Putty 30kg
+
+455,455,26.325629,85.430091,P,121718,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHFD2YBNMZOG.jpg,Already used,https://qrs.opus.example/CASHFD2YBNMZOG,SKU-N2R9LM,Opus Exterior WeatherGuard 20L
+
+456,456,16.102894,73.062546,P,513654,200 OK,C,https://azure.blob.core.windows.net/coupons/CASHY423PACE2F.jpg,Pending manual check,https://qrs.opus.example/CASHY423PACE2F,SKU-8TH1PQ,Opus Putty 30kg
+
+457,457,26.123762,86.161935,P,513654,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/CASHVKP6EUNPU4.jpg,Expired,https://qrs.opus.example/CASHVKP6EUNPU4,SKU-7N385C,Opus Primer 5L
+
+458,458,25.423031,71.818644,A,513654,404 Not Found,C,https://azure.blob.core.windows.net/coupons/LOY80U10KWCCI.jpg,Pending manual check,https://qrs.opus.example/LOY80U10KWCCI,SKU-WDSHLL,Opus Putty 30kg
+
+459,459,15.645505,86.55686,P,513654,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASH4QJD7B52XO.jpg,Invalid QR,https://qrs.opus.example/CASH4QJD7B52XO,SKU-P29EUQ,Opus Gloss Enamel 1L
+
+460,460,21.713192,83.409275,P,513654,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHHGMTVPPFNN.jpg,Scan successful,https://qrs.opus.example/CASHHGMTVPPFNN,SKU-SKNXD6,Opus Gloss Enamel 1L
+
+461,461,12.102182,77.177861,A,325015,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYKV0N4H2AWN.jpg,Already used,https://qrs.opus.example/LOYKV0N4H2AWN,SKU-HZEDCJ,Opus Putty 30kg
+
+462,462,20.495553,85.270341,A,325015,200 OK,M,https://azure.blob.core.windows.net/coupons/CASH6L0DCZ6PBB.jpg,Pending manual check,https://qrs.opus.example/CASH6L0DCZ6PBB,SKU-7HLSZM,Opus Interior Emulsion 10L
+
+463,463,18.835556,74.207559,P,325015,200 OK,C,https://azure.blob.core.windows.net/coupons/LOY79NK33AH78.jpg,Scan successful,https://qrs.opus.example/LOY79NK33AH78,SKU-TJ669R,Opus Exterior WeatherGuard 20L
+
+464,464,25.660829,86.191525,A,325015,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHXNADA1K3RE.jpg,Pending manual check,https://qrs.opus.example/CASHXNADA1K3RE,SKU-NZ3HA6,Opus Interior Emulsion 10L
+
+465,465,17.268764,76.493951,A,325015,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHX8M8CT71WB.jpg,Pending manual check,https://qrs.opus.example/CASHX8M8CT71WB,SKU-IPG6A2,Opus Interior Emulsion 10L
+
+466,466,18.09148,79.654247,A,299184,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHNA46N0ABCZ.jpg,Scan successful,https://qrs.opus.example/CASHNA46N0ABCZ,SKU-U8F855,Opus Primer 5L
+
+467,467,10.580966,82.621728,A,299184,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHAVJVWSQ4RX.jpg,Expired,https://qrs.opus.example/CASHAVJVWSQ4RX,SKU-FWCS4B,Opus Primer 5L
+
+468,468,10.90286,82.03498,P,299184,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHV3WAGB2RH7.jpg,Already used,https://qrs.opus.example/CASHV3WAGB2RH7,SKU-UNQ2W9,Opus Primer 5L
+
+469,469,13.594261,71.965983,A,299184,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/LOY62NK7HLCNP.jpg,Invalid QR,https://qrs.opus.example/LOY62NK7HLCNP,SKU-K0I7MT,Opus Gloss Enamel 1L
+
+470,470,28.833472,81.810176,A,299184,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYRSASVI1X1V.jpg,Pending manual check,https://qrs.opus.example/LOYRSASVI1X1V,SKU-5BA0L2,Opus Primer 5L
+
+471,471,26.172299,71.335724,P,400519,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYEG4OHPN9FD.jpg,Scan successful,https://qrs.opus.example/LOYEG4OHPN9FD,SKU-P5GPSS,Opus Putty 30kg
+
+472,472,24.800026,86.952857,P,400519,500 Error,M,https://azure.blob.core.windows.net/coupons/CASHI2IWMC07LB.jpg,Scan successful,https://qrs.opus.example/CASHI2IWMC07LB,SKU-8H23TU,Opus Interior Emulsion 10L
+
+473,473,20.340825,82.969739,P,400519,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHN4FG0DJQ1P.jpg,Scan successful,https://qrs.opus.example/CASHN4FG0DJQ1P,SKU-WGD4HK,Opus Gloss Enamel 1L
+
+474,474,22.322944,69.667625,P,400519,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHLOYEYQE683.jpg,Already used,https://qrs.opus.example/CASHLOYEYQE683,SKU-BSIWFV,Opus Exterior WeatherGuard 20L
+
+475,475,28.653209,68.117568,P,400519,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/LOYUYRPK404C5.jpg,Invalid QR,https://qrs.opus.example/LOYUYRPK404C5,SKU-1N3IRW,Opus Exterior WeatherGuard 20L
+
+476,476,17.324477,81.687107,P,837123,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYJXN7PRWMOE.jpg,Invalid QR,https://qrs.opus.example/LOYJXN7PRWMOE,SKU-E1SOFP,Opus Putty 30kg
+
+477,477,16.17153,75.625265,P,837123,200 OK,M,https://azure.blob.core.windows.net/coupons/CASHRQH4S03B0H.jpg,Invalid QR,https://qrs.opus.example/CASHRQH4S03B0H,SKU-RHHKYC,Opus Gloss Enamel 1L
+
+478,478,18.166206,80.067028,A,837123,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHJAJLTUV67H.jpg,Invalid QR,https://qrs.opus.example/CASHJAJLTUV67H,SKU-XOI41U,Opus Exterior WeatherGuard 20L
+
+479,479,24.148944,86.920005,P,837123,500 Error,M,https://azure.blob.core.windows.net/coupons/LOYB0YUCQEFRS.jpg,Already used,https://qrs.opus.example/LOYB0YUCQEFRS,SKU-X4RYS0,Opus Putty 30kg
+
+480,480,22.310467,87.151376,P,837123,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHTOMPSDWX96.jpg,Expired,https://qrs.opus.example/CASHTOMPSDWX96,SKU-ZOI9HD,Opus Putty 30kg
+
+481,481,28.020803,68.922829,A,443503,500 Error,C,https://azure.blob.core.windows.net/coupons/CASHJILHBI62VS.jpg,Scan successful,https://qrs.opus.example/CASHJILHBI62VS,SKU-VZL5UQ,Opus Primer 5L
+
+482,482,21.508492,82.699506,P,443503,404 Not Found,C,https://azure.blob.core.windows.net/coupons/LOYCH8Q7QRERI.jpg,Invalid QR,https://qrs.opus.example/LOYCH8Q7QRERI,SKU-8DW54I,Opus Interior Emulsion 10L
+
+483,483,10.46652,82.716772,A,443503,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/LOY1T4F9BYI4N.jpg,Already used,https://qrs.opus.example/LOY1T4F9BYI4N,SKU-PCM9A2,Opus Primer 5L
+
+484,484,12.172351,75.666617,P,443503,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHKLDWC6G4Y3.jpg,Expired,https://qrs.opus.example/CASHKLDWC6G4Y3,SKU-WGU9B8,Opus Exterior WeatherGuard 20L
+
+485,485,11.109842,68.044012,A,443503,404 Not Found,M,https://azure.blob.core.windows.net/coupons/CASHDJ4WT1VAWI.jpg,Invalid QR,https://qrs.opus.example/CASHDJ4WT1VAWI,SKU-PG0JG3,Opus Putty 30kg
+
+486,486,28.552699,79.509674,P,471979,422 Unprocessable,C,https://azure.blob.core.windows.net/coupons/LOYXC0PADRKU0.jpg,Expired,https://qrs.opus.example/LOYXC0PADRKU0,SKU-L59K1A,Opus Primer 5L
+
+487,487,16.941701,71.448593,P,471979,500 Error,C,https://azure.blob.core.windows.net/coupons/LOYQZV62E84L9.jpg,Expired,https://qrs.opus.example/LOYQZV62E84L9,SKU-N3S2W1,Opus Exterior WeatherGuard 20L
+
+488,488,15.8594,77.496963,P,471979,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASH14FTNM8VH1.jpg,Pending manual check,https://qrs.opus.example/CASH14FTNM8VH1,SKU-6NOBGP,Opus Primer 5L
+
+489,489,22.111723,85.803844,P,471979,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/LOYHNYDZ0B545.jpg,Expired,https://qrs.opus.example/LOYHNYDZ0B545,SKU-N7QLBW,Opus Putty 30kg
+
+490,490,8.470822,85.331528,P,471979,404 Not Found,C,https://azure.blob.core.windows.net/coupons/LOYMG025582RQ.jpg,Scan successful,https://qrs.opus.example/LOYMG025582RQ,SKU-PMLQHD,Opus Primer 5L
+
+491,491,17.427305,72.87272,P,343700,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHYWP6CBC5TN.jpg,Scan successful,https://qrs.opus.example/CASHYWP6CBC5TN,SKU-T4J0SG,Opus Gloss Enamel 1L
+
+492,492,26.068626,77.58132,P,343700,500 Error,M,https://azure.blob.core.windows.net/coupons/CASH6ISX49T0Z4.jpg,Invalid QR,https://qrs.opus.example/CASH6ISX49T0Z4,SKU-DDHNSG,Opus Exterior WeatherGuard 20L
+
+493,493,25.545617,87.460026,A,343700,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/LOYYRVMWW3SZY.jpg,Pending manual check,https://qrs.opus.example/LOYYRVMWW3SZY,SKU-DQ1GT7,Opus Interior Emulsion 10L
+
+494,494,11.234017,86.092054,P,343700,404 Not Found,C,https://azure.blob.core.windows.net/coupons/CASHGEV3LFY5U0.jpg,Scan successful,https://qrs.opus.example/CASHGEV3LFY5U0,SKU-K9KOHD,Opus Primer 5L
+
+495,495,24.366486,82.839649,A,343700,200 OK,M,https://azure.blob.core.windows.net/coupons/LOYDZ6W5OWK1L.jpg,Already used,https://qrs.opus.example/LOYDZ6W5OWK1L,SKU-GVF74V,Opus Primer 5L
+
+496,496,18.285663,78.173182,A,631824,200 OK,C,https://azure.blob.core.windows.net/coupons/LOYJDS0SP8JB6.jpg,Expired,https://qrs.opus.example/LOYJDS0SP8JB6,SKU-S0NP99,Opus Putty 30kg
+
+497,497,23.882495,82.605526,P,631824,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASH25UAK3J16C.jpg,Pending manual check,https://qrs.opus.example/CASH25UAK3J16C,SKU-4S210U,Opus Putty 30kg
+
+498,498,26.068708,83.182784,A,631824,409 Duplicate,C,https://azure.blob.core.windows.net/coupons/CASHUV58OHCU0E.jpg,Invalid QR,https://qrs.opus.example/CASHUV58OHCU0E,SKU-OW0O2N,Opus Exterior WeatherGuard 20L
+
+499,499,18.024267,73.376016,A,631824,422 Unprocessable,M,https://azure.blob.core.windows.net/coupons/CASHB6SP0Y3ROR.jpg,Already used,https://qrs.opus.example/CASHB6SP0Y3ROR,SKU-KLUMCM,Opus Exterior WeatherGuard 20L
+
+500,500,23.637211,70.356326,A,631824,409 Duplicate,M,https://azure.blob.core.windows.net/coupons/CASHRTQJ8CW8N5.jpg,Already used,https://qrs.opus.example/CASHRTQJ8CW8N5,SKU-WRJIWM,Opus Primer 5L

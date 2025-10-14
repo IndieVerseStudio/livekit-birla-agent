@@ -49,6 +49,10 @@ Ishita Mishra | 9812345679 | PC-012340 | type=C (Contractor) | KYC=N | data_crea
 # Test Case KYC-4: REJECTED KYC (R) - KYC was rejected
 Aanya Goyal | 9812345687 | PC-046802 | type=TC (Contractor) | KYC=R | data_created=35 days | KYC was rejected, needs to resubmit
 
+# Test Case KYC-5: PARTIAL KYC WITH EXISTING COMPLAINT - Complaint already lodged
+Siddharth Jain | 9812345678 | PC-090123 | type=C (Contractor) | KYC=P | data_created=32 days | Partial KYC with active complaint
+
+
 
 # Testing Data for Unable to Redeem Points Flow 
 

@@ -12,3 +12,4 @@ KMS
 .ruff_cache
 service-account-key.json
 lk.exe
+./birla-frontend

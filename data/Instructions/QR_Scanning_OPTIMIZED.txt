@@ -35,13 +35,14 @@ Store user type for validation.
 "मैं आपकी recent scan history देख रही हूं, एक मिनट।"
 
 **MANDATORY Tool call (MUST execute):**
-`code_history_tool(caller_opus_pc_id="<user's opus_pc_id>", user_type="<PAINTER or CONTRACTOR>")`
+`code_history_tool(caller_opus_pc_id="<user's opus_pc_id>", user_type="<PAINTER or CONTRACTOR>", limit=1, order="DESC")`
 
 **CRITICAL - MUST CALL TOOL:**
 - **IMMEDIATELY after saying the notice, YOU MUST call the code_history_tool**
 - Use the actual user's opus_pc_id from customer lookup (e.g., "PC-056789")
 - Use the correct user_type: "PAINTER" or "CONTRACTOR" based on database type field
-- Example: `code_history_tool(caller_opus_pc_id="PC-056789", user_type="CONTRACTOR")`
+- **ALWAYS include limit=1 and order="DESC"** parameters
+- Example: `code_history_tool(caller_opus_pc_id="PC-056789", user_type="CONTRACTOR", limit=1, order="DESC")`
 - **DO NOT skip this tool call** - always execute it to check history
 
 **IMPORTANT:**
@@ -61,9 +62,16 @@ Store user type for validation.
 - ALWAYS spell out units: "10 litre" NOT "10L", "30 kg" NOT "30kg"
 
 **If user says "हां" (Same product):**
-- "ठीक है, मैं उसी code की details check करती हूं।"
-- **You already have the code from history** - proceed directly to STEP 4 to analyze that scan's status
-- Skip STEP 3 (manual code collection)
+- **CRITICAL: DO NOT collect code again, DO NOT validate code**
+- **You already have everything from code_history_tool:**
+  * Code: entries[0].coupon_code
+  * Status: entries[0].status (P/Y/R/G/E/etc.)
+  * Product: reference.product_sku_name
+  * Date: entries[0].created_at
+- **Skip STEP 3 (manual collection) entirely**
+- **Skip STEP 4 (validation) entirely** 
+- **Go directly to STATUS ANALYSIS section below**
+- **Find the matching status (P/Y/R/G/E) and respond accordingly**
 
 **If user says "नहीं" (Different product):**
 - "ठीक है, तो आप कोई और code scan करने की कोशिश कर रहे हैं।"
@@ -139,17 +147,15 @@ Store user type for validation.
 
 ---
 
-## **STEP 4: VALIDATE AND ANALYZE CODE**
+## **STEP 4: VALIDATE CODE (ONLY FOR MANUALLY ENTERED CODES)**
 
-**You reach this step via TWO paths:**
-1. **From STEP 2**: User confirmed they're scanning the same product as recent history (code already known from history)
-2. **From STEP 3**: User manually provided a new code and confirmed it
+**IMPORTANT: This step is ONLY for codes manually provided in STEP 3**
+**If you came from STEP 2 (recent history), SKIP this entire step and go to STATUS ANALYSIS**
 
-**Path 1: Coming from STEP 2 (using recent history):**
-- You already have the code details from the history lookup
-- No need for validation - proceed directly to STATUS ANALYSIS below
+**You ONLY reach this step if:**
+- User manually provided a new code in STEP 3 and confirmed it
 
-**Path 2: Coming from STEP 3 (new code manually provided):**
+**For manually entered codes:**
 
 **CRITICAL CHECK FIRST - For PAINTERS only:**
 **Before any validation, if user is PAINTER, check code length using tool:**
@@ -235,37 +241,29 @@ Store user type for validation.
 
 ---
 
-## **STATUS ANALYSIS (for recent history from STEP 2 only)**
+## **STATUS ANALYSIS**
 
-### **CASE A: CODE FOUND IN SCAN HISTORY**
+**This section is ONLY for codes found in scan history (from STEP 2)**
 
-**Product verification (depends on path):**
+**CRITICAL RULES:**
+- **DO NOT validate the code again** - it's already in the history
+- **DO NOT call check_valid_code_tool** - completely skip validation
+- **DO NOT say "code system mein show nahi ho raha"** - you already have it from history
+- User already confirmed they're scanning the same product from history
+- You already have the code, product name, scan date, and **status** from code_history_tool
+- **Just explain the status to the user based on the status code**
 
-**If coming from STEP 2 (recent history):**
-- User already confirmed they're scanning the same product
-- Skip product verification, go directly to status analysis below
-
-**If coming from STEP 3 (new code manually provided):**
-- **Verify product with user:** "यह code [PRODUCT_NAME] [PACK_SIZE] का है, जो [DATE] को scan हुआ था। क्या आप यही product scan करने की कोशिश कर रहे थे?"
-- **CRITICAL:** ALWAYS spell out units: "10 litre" NOT "10L", "30 kg" NOT "30kg"
-- Wait for response
-
-#### **Sub-case A1: Product confirmed (or came from STEP 2)**
-
-Check scan status and proceed based on status:
+**Check the scan status from history and respond based on status code:**
 
 **Status Y (Successful):**
-
-**Check who scanned it** (tool provides this via advice):
-
-**If scanned by CALLER (advice: DUPLICATE_SCAN_BY_SAME_USER):**
+**If scanned by CALLER:**
 - "यह code पहले ही आपके द्वारा successfully scan हो चुका है [DATE] को। एक code सिर्फ एक बार scan हो सकता है।"
 - "क्या points आपके account में show हो रहे हैं?"
   * If YES: "बहुत अच्छा। कोई और issue है?"
   * If NO: "कभी-कभी points reflect होने में थोड़ा समय लगता है। कृपया app refresh कीजिए या कुछ देर बाद check कीजिए।"
 - Create enquiry (internal): Subject: "Already scanned by same customer"
 
-**If scanned by SOMEONE ELSE (advice: CREATE_COMPLAINT_FOR_FRAUD_SCAN):**
+**If scanned by SOMEONE ELSE:**
 - "मैं देख रही हूं यह code किसी और ने [DATE] को scan किया है।"
 - "यह fraud case हो सकता है। क्या मैं आपके लिए complaint raise कर दूं? यह 7 दिन में resolve होगी।"
 - If YES: Create complaint (Type: Unable to Scan, Subject: "Scanned by someone else", Timeline: 7 days)
@@ -308,20 +306,6 @@ Check scan status and proceed based on status:
 - "यह code expire हो चुका है। अब इससे points credit नहीं हो सकते।"
 - "हर code की एक validity period होती है।"
 - Create enquiry (internal): Subject: "Expired code"
-
----
-
-#### **Sub-case A2: User says "नहीं" (Different product)**
-
-**This means user is scanning wrong code or telling wrong number**
-
-"ठीक है, तो आपने जो code बताया वह [PRODUCT_NAME] [SIZE] का है, लेकिन आप कुछ और scan करने की कोशिश कर रहे हैं।"
-
-**NOTE:** Always spell out SIZE units completely: "10 litre" NOT "10L"
-
-"हो सकता है आपने code गलत बताया हो। क्या आप फिर से code देख कर बता सकते हैं?"
-
-**Loop back to STEP 2** - collect code again
 
 ---
 
@@ -444,20 +428,22 @@ Example: "आपका complaint number K Y C 2 0 2 5 1 0 1 3 0 0 3 8 है।"
   * Checks if code is a legitimate Birla Opus code
   * Example: check_valid_code_tool(coupon_code="LOYKFIWKESVR")
   * Returns: {"valid": True/False, "coupon_code": "LOYKFIWKESVR", "message": "..."}
-- `code_history_tool(caller_opus_pc_id, user_type)` - Get user's recent scan history
+- `code_history_tool(caller_opus_pc_id, user_type, limit, order)` - Get user's recent scan history
   * Returns customer's most recent code scans (product, status, date)
   * Use this to see what the user was recently trying to scan
-  * Example: `code_history_tool(caller_opus_pc_id="PC-045678", user_type="CONTRACTOR")`
+  * **ALWAYS provide all 4 parameters**: caller_opus_pc_id, user_type, limit=1, order="DESC"
+  * Example: `code_history_tool(caller_opus_pc_id="PC-045678", user_type="CONTRACTOR", limit=1, order="DESC")`
 - `kyc_status_checker_tool` - Check KYC status
 - `create_complaint_tool` - Create complaint
 - `create_enquiry_tool` - Create enquiry
 
 **Tool call sequence for recent history (STEP 2):**
 1. **MANDATORY**: Say "मैं आपकी recent scan history देख रही हूं, एक मिनट।"
-2. **MANDATORY**: Call `code_history_tool(caller_opus_pc_id="<user's ID>", user_type="<PAINTER/CONTRACTOR>")` immediately
+2. **MANDATORY**: Call `code_history_tool(caller_opus_pc_id="<user's ID>", user_type="<PAINTER/CONTRACTOR>", limit=1, order="DESC")` immediately
    - **NEVER skip this tool call** - you must always check history first
    - Use actual user's opus_pc_id (e.g., "PC-056789")
    - Use correct type: "PAINTER" or "CONTRACTOR"
+   - **ALWAYS include limit=1 and order="DESC"** parameters
 3. Wait for tool result, then analyze:
    - If found → Ask if scanning same product → Analyze status (Y/P/R/G/E)
    - If not found OR different product → Go to STEP 3 (manual code entry)

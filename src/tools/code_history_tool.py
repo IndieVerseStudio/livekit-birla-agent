@@ -427,8 +427,8 @@ async def code_history_tool(
     context: RunContext,
     caller_opus_pc_id: str,
     user_type: str,
-    limit: int = 1,
-    order: str = "DESC"
+    limit: int,
+    order: str
 ) -> dict:
     """Get user's recent scan history.
     
@@ -438,19 +438,20 @@ async def code_history_tool(
     Args:
         caller_opus_pc_id: Customer's Opus PC ID (e.g., "PC-012345"). Required.
         user_type: User type - "PAINTER" or "CONTRACTOR". Required for code-type validation.
-        limit: Maximum number of records to return. Default: 1 (most recent).
-        order: Sort order - "ASC" or "DESC". Default: "DESC" (most recent first).
+        limit: Maximum number of records to return. Typically 1 for most recent scan.
+        order: Sort order - "ASC" or "DESC". Use "DESC" for most recent first.
     
     Returns:
         Dict with success status, code scan history, product details, and status information.
     
     Example:
-        code_history_tool(caller_opus_pc_id="PC-012345", user_type="CONTRACTOR", limit=1)
+        code_history_tool(caller_opus_pc_id="PC-012345", user_type="CONTRACTOR", limit=1, order="DESC")
     
     Note:
         - This tool ONLY gets user's scan history (by opus_pc_id)
         - To validate a specific code, use check_valid_code_tool instead
         - Most recent scan will be first when order="DESC"
+        - ALL parameters are required - always provide limit and order
     """
     return query_code_history_func(
         opus_pc_id=caller_opus_pc_id,

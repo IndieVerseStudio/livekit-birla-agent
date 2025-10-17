@@ -131,3 +131,43 @@ Mobile: 9812345672
 Opus ID: PC-034567
 Type: P (Painter)
 Code trying to scan: LOYABCD12345 (12-digit Loyalty code - starts with LOY)
+
+
+# TEST CASE QR-9: Status I (Invalid) - Recent Scan
+# User's most recent scan has status I (Invalid)
+Name: Nisha Dubey
+Mobile: 9812345713
+Opus ID: PC-003614
+Type: P (Painter)
+Latest Scan: LOYYCI08P3LBS (Status I - Invalid)
+Scan Date: 07/07/25
+
+
+# TEST CASE QR-10: Status V (Inactive) - Recent Scan
+# User's most recent scan has status V (Inactive)
+Name: Yash Chawla
+Mobile: 9812345708
+Opus ID: PC-058169
+Type: C (Contractor)
+Latest Scan: CASHRHCJTDAKXV (Status V - Inactive)
+Scan Date: 13/12/24
+
+
+# TEST CASE QR-11: Status V (Inactive) - Recent Scan
+# User's most recent scan has status V (Inactive)
+Name: Trisha Joshi
+Mobile: 9812345693
+Opus ID: PC-002468
+Type: TC (Contractor)
+Latest Scan: CASH6V1MZB3I4F (Status V - Inactive)
+Scan Date: 23/08/25
+
+
+# TEST CASE QR-12: Status I (Invalid) - Recent Scan
+# User's most recent scan has status I (Invalid)
+Name: Deepak Gupta
+Mobile: 9812345706
+Opus ID: PC-036947
+Type: C (Contractor)
+Latest Scan: LOYG4C8J6E07F (Status I - Invalid)
+Scan Date: 04/01/25

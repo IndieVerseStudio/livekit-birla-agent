@@ -1,0 +1,106 @@
+%% livekit_birla_opus_architecture.mmd
+%% Component Architecture (GCP-only). Keep it simple for first pass; refine in design tool later.
+%% Notes:
+%% - Ports: LiveKit uses UDP 7881 for media, TCP 7880/WebSocket for signaling (can be proxied to 443).
+%% - Scale: Use Managed Instance Groups (MIG) with autoscaler on CPU or custom metric (rooms/sessions).
+%% - Egress whitelisting: NAT with static egress IP(s) for Birla-side allowlist.
+%% - PSTN/IVR provider TBD. Represented generically with SIP ingress/egress.
+%% - Storage: Cloud Storage for audio blobs; Cloud SQL for relational metadata; swap as needed.
+
+flowchart LR
+  %% Clients and Telephony
+  subgraph CLIENTS["Clients & Telephony"]
+    caller["PSTN Caller (Customer)"]
+    ivr["IVR/PSTN Provider (TBD)\nQueue & Transfer"]
+    caller --> ivr
+  end
+
+  %% GCP Edge
+  subgraph EDGE["GCP Edge & Networking"]
+    armor["Cloud Armor (WAF, IP rules)"]
+    lb_udp["External Network LB (UDP 7881)\nMedia passthrough"]
+    lb_tcp["HTTPS/TCP LB (443/7880)\nSignaling & Webhooks"]
+    nat["Cloud NAT + Static Egress IP(s)"]
+    armor --> lb_udp
+    armor --> lb_tcp
+  end
+
+  %% LiveKit compute pool
+  subgraph LIVEKIT["LiveKit Node Pool (Compute Engine MIG)\nE2, 2 vCPU / 8GB per node"]
+    lk1["LiveKit Node #1\nSFU + Room Server\nSIP Ingress/Egress"]
+    lk2["LiveKit Node #2\nSFU + Room Server\nSIP Ingress/Egress"]
+  end
+  lb_udp --> lk1
+  lb_udp --> lk2
+  lb_tcp --> lk1
+  lb_tcp --> lk2
+
+  %% Agent workers running alongside or as separate service
+  subgraph AGENTS["Agent Workers (2–4 per node)\nContainers / Services"]
+    aw1["Worker A (LLM Tools, orchestration)"]
+    aw2["Worker B (LLM Tools, orchestration)"]
+  end
+  lk1 <--> aw1
+  lk2 <--> aw2
+
+  %% API Gateway on CE
+  subgraph APIGW["Unified API Gateway (Compute Engine MIG)"]
+    apilb["HTTPS LB (Internal to VPC or External)"]
+    apivm1["API VM #1\nRate limit, fan-out, retries"]
+    apivm2["API VM #2\nRate limit, fan-out, retries"]
+    cache["Memorystore (Redis)\nCache & RL counters"]
+    apilb --> apivm1
+    apilb --> apivm2
+    apivm1 --> cache
+    apivm2 --> cache
+  end
+  aw1 --> apilb
+  aw2 --> apilb
+
+  %% Data & Observability
+  subgraph DATA["Data, Storage, and Observability (GCP)"]
+    sql["Cloud SQL (Postgres)\ncall sessions, events, indices"]
+    gcs["Cloud Storage (Audio + Transcripts)\nSigned URLs"]
+    stt["Speech-to-Text (optional)\nBatch or streaming"]
+    pubsub["Pub/Sub (event bus)\nasync tasks, hooks"]
+    logs["Cloud Logging & Monitoring\nDashboards, alerts"]
+  end
+  lk1 -->|"Recordings"| gcs
+  lk2 -->|"Recordings"| gcs
+  aw1 -->|"Metadata writes"| sql
+  aw2 -->|"Metadata writes"| sql
+  gcs -->|"Transcript job (opt)"| stt
+  stt -->|"Text results"| gcs
+  lk1 --> logs
+  lk2 --> logs
+  apivm1 --> logs
+  apivm2 --> logs
+
+  %% PSTN interop via SIP
+  ivr <-.-> |"SIP trunk\nIngress/Egress"| lk1
+  ivr <-.-> |"SIP trunk\nIngress/Egress"| lk2
+
+  %% External partner APIs
+  subgraph EXTERNAL["External Partner APIs"]
+    birla["Birla Opus APIs\nCRM/User DB"]
+    salesforce["Salesforce APIs"]
+    propex["Propex APIs\nCoupons/Validation"]
+  end
+  apivm1 -->|"whitelisted egress via NAT"| birla
+  apivm1 --> salesforce
+  apivm1 --> propex
+  apivm2 --> birla
+  apivm2 --> salesforce
+  apivm2 --> propex
+
+  %% NAT for stable egress IPs
+  apivm1 -.-> nat
+  apivm2 -.-> nat
+
+  %% Human handoff path
+  aw1 -.-> |"Escalate"| ivr
+  aw2 -.-> |"Escalate"| ivr
+
+  %% LB arrows for clarity
+  classDef subtle fill:#f7f7f7,stroke:#ccc,color:#333,stroke-width:1px;
+  class EDGE,LIVEKIT,AGENTS,APIGW,DATA,EXTERNAL,CLIENTS subtle;

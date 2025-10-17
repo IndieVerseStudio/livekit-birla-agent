@@ -11,8 +11,22 @@ class InstructionLoader:
         project_root = os.path.dirname(os.path.dirname(current_dir))
         self.instructions_dir = os.path.join(project_root, 'data', 'Instructions')
         
-        # Mapping between intents and instruction files (OPTIMIZED/CORRECT versions)
-        self.intent_to_file = {
+        # Mapping between intents and instruction files
+        # COMPACT versions are shorter, guideline-based (for state management system)
+        # OPTIMIZED versions are detailed, script-based (legacy)
+        self.use_compact = True  # Toggle between compact and optimized versions
+        
+        self.intent_to_file_compact = {
+            'IDENTITY_VERIFICATION': 'IDENTITY_VERIFICATION_FLOW.txt',  # V4: Separate identity flow
+            'KYC_APPROVAL': 'Enhanced_KYC_Approval_Contractor_OPTIMIZED.txt',  # TODO: Create V2 compact version
+            'POINT_REDEMPTION': 'Unable_to_redeem_points_OPTIMIZED.txt',  # TODO: Create V2 compact version
+            'QR_SCANNING': 'QR_Scanning_V2_COMPACT.txt',  # V2: Prerequisites separate, intent switching
+            'ACCOUNT_BLOCKED': 'Account_Blocked_OPTIMIZED.txt',  # TODO: Create V2 compact version
+            'TDS_ENQUIRY': 'TDS_Related_Enquiry_OPTIMIZED.txt',  # TODO: Create V2 compact version
+            'UNCLEAR': None
+        }
+        
+        self.intent_to_file_optimized = {
             'KYC_APPROVAL': 'Enhanced_KYC_Approval_Contractor_OPTIMIZED.txt',
             'POINT_REDEMPTION': 'Unable_to_redeem_points_OPTIMIZED.txt', 
             'QR_SCANNING': 'QR_Scanning_OPTIMIZED.txt',
@@ -20,6 +34,9 @@ class InstructionLoader:
             'TDS_ENQUIRY': 'TDS_Related_Enquiry_OPTIMIZED.txt',
             'UNCLEAR': None
         }
+        
+        # Use compact versions by default (for state management)
+        self.intent_to_file = self.intent_to_file_compact if self.use_compact else self.intent_to_file_optimized
         
         self.scenario_to_file = {
             'KYC_PENDING': 'Enhanced_KYC_Approval_Contractor_OPTIMIZED.txt',

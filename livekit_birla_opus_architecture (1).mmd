@@ -1,0 +1,74 @@
+%% livekit_birla_opus_architecture.mmd
+flowchart LR
+  %% Clients
+  subgraph CLIENTS["CLIENTS"]
+    tc["Telephone Caller"]
+    ivr["IVR Provider (Queue & Transfer)"]
+    webrtc["WebRTC Client"]
+  end
+
+  %% LiveKit ingress
+  subgraph LIVEKIT["LIVEKIT INGRESS"]
+    lhttps["HTTPS LB"]
+    subgraph MIG["MIG"]
+      w1["Worker VM"]
+      w2["Worker VM"]
+    end
+  end
+
+  tc -->|SIP| ivr
+  ivr -->|SIP| lhttps
+  ivr -->|SIP (call transfer)| lhttps
+  webrtc -->|WebRTC/WebSocket| lhttps
+
+  lhttps --> w1
+  lhttps --> w2
+
+  %% API Gateway
+  subgraph APIGW["API GATEWAY INGRESS"]
+    apilb["HTTPS LB"]
+    subgraph AMIG["MIG"]
+      apivm1["API Gateway VM"]
+      apivm2["API Gateway VM"]
+      redis["Redis Cache"]
+    end
+  end
+
+  w1 -->|HTTPS/WebSocket| apilb
+  w2 -->|HTTPS/WebSocket| apilb
+  apilb --> apivm1
+  apilb --> apivm2
+  apivm1 --- redis
+  apivm2 --- redis
+
+  %% Persistence
+  subgraph PERSIST["PERSISTENCE"]
+    sql["Cloud SQL"]
+    gcs["Cloud Storage"]
+  end
+
+  w1 -->|logs| sql
+  w2 -->|logs| sql
+  w1 -->|audio/transcript| gcs
+  w2 -->|audio/transcript| gcs
+
+  %% External APIs
+  subgraph EXTERNAL["EXTERNAL APIS"]
+    birla["Birla Opus API"]
+    sf["Salesforce API"]
+    propex["Propex API"]
+  end
+
+  apivm1 -->|HTTPS| birla
+  apivm1 -->|HTTPS| sf
+  apivm1 -->|HTTPS| propex
+  apivm2 -->|HTTPS| birla
+  apivm2 -->|HTTPS| sf
+  apivm2 -->|HTTPS| propex
+
+  %% Observability
+  obs["Observability"]
+  w1 -->|metrics/logs| obs
+  w2 -->|metrics/logs| obs
+  apivm1 -->|metrics/logs| obs
+  apivm2 -->|metrics/logs| obs

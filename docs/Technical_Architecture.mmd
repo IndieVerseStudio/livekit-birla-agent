@@ -1,0 +1,90 @@
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'14px', 'fontFamily':'Inter, system-ui, sans-serif'}}}%%
+
+graph TB
+    %% End User
+    USER[Customer]
+    
+    %% ================================================================
+    %% TELEPHONY PROVIDER - Birla's Existing IVR System
+    %% ================================================================
+    subgraph TELEPHONY["TELEPHONY PROVIDER<br/><i>Birla's Existing IVR System</i>"]
+        IVR[IVR System<br/>SIP/WebRTC Bridge]
+        AGENTS[Human Agent Queue]
+    end
+    
+    %% ================================================================
+    %% GOOGLE CLOUD PLATFORM
+    %% ================================================================
+    subgraph GCP["GOOGLE CLOUD PLATFORM"]
+        
+        LB[Cloud Load Balancer<br/>HTTPS + WebSocket]
+        
+        subgraph COMPUTE["Compute Engine"]
+            VM[LiveKit AI Agent VMs<br/>E2: 2vCPU, 8GB RAM<br/>Auto-Scale: 1-20 instances<br/>Capacity: 40+ concurrent calls]
+        end
+        
+        subgraph GATEWAY["API Gateway"]
+            API[Unified API Gateway<br/>FastAPI Service<br/>Request Aggregation<br/>Response Caching]
+        end
+        
+        subgraph DATA["Data & Storage"]
+            direction LR
+            DB[(Cloud SQL<br/>PostgreSQL<br/>HA Config)]
+            CACHE[(Memorystore<br/>Redis<br/>TTL: 5-15min)]
+            STORAGE[(Cloud Storage<br/>Audio + Transcripts<br/>7-year retention)]
+        end
+        
+        MONITOR[Cloud Monitoring<br/>Metrics & Auto-Scaling]
+        
+        subgraph SEC["Security"]
+            direction LR
+            VPC[VPC Network]
+            SECRET[Secret Manager]
+        end
+    end
+    
+    %% ================================================================
+    %% EXTERNAL SERVICES
+    %% ================================================================
+    subgraph EXTERNAL["EXTERNAL SERVICES"]
+        BIRLA[Birla Opus API<br/>Customer Database<br/>Auth: API Key + Whitelist]
+        SALESFORCE[Salesforce CRM<br/>Case Management<br/>Auth: OAuth 2.0]
+        PROPEX[Propex API<br/>Coupon Validation<br/>Auth: API Key]
+    end
+    
+    %% ================================================================
+    %% FLOWS
+    %% ================================================================
+    USER -->|1. Phone Call| IVR
+    IVR -->|2. Route| LB
+    LB -->|3. Distribute| VM
+    VM -->|4. API Calls| API
+    
+    API -->|5. Fetch Data| BIRLA
+    API -->|5. Fetch Data| SALESFORCE
+    API -->|5. Validate| PROPEX
+    
+    API <-->|Cache| CACHE
+    VM -->|Logs| DB
+    VM -->|Audio| STORAGE
+    VM -->|Metrics| MONITOR
+    
+    VM -.->|6. Transfer + Context| IVR
+    IVR -.->|7. Queue| AGENTS
+    
+    MONITOR -.->|Scale Trigger| VM
+    VPC -.->|Protects| VM
+    VPC -.->|Protects| API
+    SECRET -.->|Credentials| API
+    
+    %% ================================================================
+    %% PROFESSIONAL STYLING - 3 Colors: Blue, Gray, White
+    %% ================================================================
+    classDef primary fill:#1a73e8,stroke:#174ea6,stroke-width:2px,color:#fff
+    classDef secondary fill:#5f6368,stroke:#3c4043,stroke-width:2px,color:#fff
+    classDef tertiary fill:#f8f9fa,stroke:#dadce0,stroke-width:2px,color:#202124
+    
+    class GCP,COMPUTE,GATEWAY,DATA,MONITOR,SEC primary
+    class TELEPHONY,EXTERNAL,BIRLA,SALESFORCE,PROPEX secondary
+    class USER,LB,VM,API,DB,CACHE,STORAGE,VPC,SECRET,IVR,AGENTS tertiary
+

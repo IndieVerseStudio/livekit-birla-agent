@@ -15,10 +15,25 @@ from livekit.agents import (
 )
 from livekit.plugins import (deepgram, silero, sarvam, google, cartesia)
 
+from constants.root_instruction_v4 import root_instruction  # Using V4 ultra-lean (identity as separate flow)
 from tools.hardcoded_context import hardcoded_context_tool, set_caller_context_tool
-
-from constants.root_instruction import root_instruction
-from tools.hardcoded_context import hardcoded_context_tool, set_caller_context_tool
+from tools.conversation_state_tools import (
+    get_conversation_state_tool,
+    update_conversation_mode_tool,
+    transition_flow_step_tool,
+    update_customer_data_tool,
+    record_agent_action_tool,
+    handle_confusion_tool,
+    reset_error_recovery_tool
+)
+from tools.intent_switching_tool import (
+    detect_intent_switch_tool,
+    confirm_intent_switch_tool,
+    offer_additional_help_tool
+)
+from utils.prerequisite_checker import check_prerequisites_tool
+from utils.conversation_state import init_conversation_state, cleanup_conversation_state, get_context_summary
+from utils.state_injector import inject_context_into_instructions
 from tools.customer_lookup import customer_lookup_tool, customer_lookup_by_opus_id_tool
 from tools.phone_verification import verify_phone_number
 from tools.kyc_status_checker import kyc_status_checker_tool
@@ -37,10 +52,33 @@ logger = logging.getLogger("agent")
 load_dotenv(".env.local")
 
 class Assistant(Agent):
-    def __init__(self) -> None:
+    def __init__(self, session_id: str = "default") -> None:
+        # Store session ID for state management
+        self.session_id = session_id
+        
+        # Inject conversation context into instructions
+        contextualized_instructions = inject_context_into_instructions(
+            root_instruction,
+            session_id
+        )
+        
         super().__init__(
-            instructions=root_instruction,
+            instructions=contextualized_instructions,
             tools=[
+                # Prerequisites & State management
+                check_prerequisites_tool,
+                get_conversation_state_tool,
+                update_conversation_mode_tool,
+                transition_flow_step_tool,
+                update_customer_data_tool,
+                record_agent_action_tool,
+                handle_confusion_tool,
+                reset_error_recovery_tool,
+                # Intent switching (NEW V3)
+                detect_intent_switch_tool,
+                confirm_intent_switch_tool,
+                offer_additional_help_tool,
+                # Identity & customer tools
                 hardcoded_context_tool,
                 set_caller_context_tool,
                 customer_lookup_tool,
@@ -74,6 +112,11 @@ async def entrypoint(ctx: JobContext):
     ctx.log_context_fields = {
         "room": ctx.room.name,
     }
+    
+    # Initialize conversation state for this session
+    session_id = ctx.room.name
+    init_conversation_state(session_id)
+    logger.info(f"Initialized conversation state for session: {session_id}")
 
     # Set up a voice AI pipeline using OpenAI, Cartesia, Deepgram, and the LiveKit turn detector
 
@@ -142,11 +185,17 @@ async def entrypoint(ctx: JobContext):
     async def log_usage():
         summary = usage_collector.get_summary()
         logger.info(f"Usage: {summary}")
+    
+    async def cleanup_state():
+        # Cleanup conversation state when session ends
+        cleanup_conversation_state(session_id)
+        logger.info(f"Cleaned up conversation state for session: {session_id}")
 
     ctx.add_shutdown_callback(log_usage)
+    ctx.add_shutdown_callback(cleanup_state)
 
     await session.start(
-        agent=Assistant(),
+        agent=Assistant(session_id=session_id),
         room=ctx.room,
         room_input_options=RoomInputOptions(
             # LiveKit Cloud enhanced noise cancellation

@@ -1,0 +1,147 @@
+// livekit_birla_opus_architecture.d2
+direction: right
+style: {
+  fill: "#0f1117"
+  stroke: "#444"
+  color: "#e6edf3"
+  border-radius: 8
+}
+
+CLIENTS: {
+  label: "CLIENTS"
+  style.stroke: "#6b5d3e"
+  style.fill: "#1a1d26"
+  Telephone: {
+    label: "Telephone Caller"
+    shape: page
+  }
+  IVR: {
+    label: "IVR Provider (Queue & Transfer)"
+    shape: cylinder
+  }
+  WebRTC: {
+    label: "WebRTC Client"
+    shape: browser
+  }
+}
+
+LIVEKIT: {
+  label: "LIVEKIT INGRESS"
+  style.stroke: "#6b5d3e"
+  style.fill: "#1a1d26"
+  HTTPS_LB: {
+    label: "HTTPS LB"
+    shape: queue
+  }
+  MIG: {
+    label: "MIG"
+    style.fill: "#0e1420"
+    style.stroke: "#4b6aff"
+    Worker1: {
+      label: "Worker VM"
+      icon: "cpu"
+    }
+    Worker2: {
+      label: "Worker VM"
+      icon: "cpu"
+    }
+  }
+}
+
+APIGW: {
+  label: "API GATEWAY INGRESS"
+  style.stroke: "#6b5d3e"
+  style.fill: "#1a1d26"
+  HTTPS_LB: {
+    label: "HTTPS LB"
+    shape: queue
+  }
+  MIG: {
+    label: "MIG"
+    style.fill: "#0e1420"
+    style.stroke: "#4b6aff"
+    APIVM1: {
+      label: "API Gateway VM"
+      icon: "cpu"
+    }
+    APIVM2: {
+      label: "API Gateway VM"
+      icon: "cpu"
+    }
+    Redis: {
+      label: "Redis Cache"
+      shape: cylinder
+    }
+  }
+}
+
+PERSIST: {
+  label: "PERSISTENCE"
+  style.stroke: "#6b5d3e"
+  style.fill: "#1a1d26"
+  SQL: {
+    label: "Cloud SQL"
+    shape: cylinder
+  }
+  GCS: {
+    label: "Cloud Storage"
+    shape: cylinder
+  }
+}
+
+EXTERNAL: {
+  label: "EXTERNAL APIS"
+  style.stroke: "#6b5d3e"
+  style.fill: "#1a1d26"
+  Birla: {
+    label: "Birla Opus API"
+    shape: cylinder
+  }
+  Salesforce: {
+    label: "Salesforce API"
+    shape: cylinder
+  }
+  Propex: {
+    label: "Propex API"
+    shape: cylinder
+  }
+}
+
+Observability: {
+  label: "Observability"
+  shape: wave
+  style.fill: "#1a1d26"
+  style.stroke: "#6b5d3e"
+}
+
+// Edges
+CLIENTS.Telephone -> CLIENTS.IVR: "SIP"
+CLIENTS.IVR -> LIVEKIT.HTTPS_LB: "SIP"
+CLIENTS.IVR -> LIVEKIT.HTTPS_LB: "SIP (call transfer)"
+CLIENTS.WebRTC -> LIVEKIT.HTTPS_LB: "WebRTC/WebSocket"
+LIVEKIT.HTTPS_LB -> LIVEKIT.MIG.Worker1
+LIVEKIT.HTTPS_LB -> LIVEKIT.MIG.Worker2
+
+LIVEKIT.MIG.Worker1 -> APIGW.HTTPS_LB: "HTTPS/WebSocket"
+LIVEKIT.MIG.Worker2 -> APIGW.HTTPS_LB: "HTTPS/WebSocket"
+APIGW.HTTPS_LB -> APIGW.MIG.APIVM1
+APIGW.HTTPS_LB -> APIGW.MIG.APIVM2
+APIGW.MIG.APIVM1 -- APIGW.MIG.Redis
+APIGW.MIG.APIVM2 -- APIGW.MIG.Redis
+
+LIVEKIT.MIG.Worker1 -> PERSIST.SQL: "logs"
+LIVEKIT.MIG.Worker2 -> PERSIST.SQL: "logs"
+LIVEKIT.MIG.Worker1 -> PERSIST.GCS: "audio/transcript"
+LIVEKIT.MIG.Worker2 -> PERSIST.GCS: "audio/transcript"
+
+APIGW.MIG.APIVM1 -> EXTERNAL.Birla: "HTTPS"
+APIGW.MIG.APIVM1 -> EXTERNAL.Salesforce: "HTTPS"
+APIGW.MIG.APIVM1 -> EXTERNAL.Propex: "HTTPS"
+APIGW.MIG.APIVM2 -> EXTERNAL.Birla: "HTTPS"
+APIGW.MIG.APIVM2 -> EXTERNAL.Salesforce: "HTTPS"
+APIGW.MIG.APIVM2 -> EXTERNAL.Propex: "HTTPS"
+
+LIVEKIT.MIG.Worker1 -> Observability: "metrics/logs"
+LIVEKIT.MIG.Worker2 -> Observability: "metrics/logs"
+APIGW.MIG.APIVM1 -> Observability: "metrics/logs"
+APIGW.MIG.APIVM2 -> Observability: "metrics/logs"

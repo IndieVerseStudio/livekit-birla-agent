@@ -1,0 +1,111 @@
+direction: right
+
+title: LiveKit + Birla Opus Integration Component Architecture
+
+// Entry Points - Left side
+Clients: {
+  icon: users
+  Telephone Caller: {icon: phone}
+  WebRTC Client: {icon: monitor}
+}
+
+// IVR Provider - Left side
+IVR Provider: {icon: phone-call}
+Human Agent Queue: {icon: users}
+
+// LiveKit Ingress & Workers - Center
+LiveKit Ingress: {
+  LiveKit HTTPS Load Balancer: {icon: gcp-load-balancer}
+  LiveKit Managed Group: {
+    icon: gcp-compute-engine
+    label: MIG (Auto-scale 1-20 VMs)
+    
+    LiveKit Worker VM: {
+      icon: gcp-compute-engine
+      label: Worker VM (2vCPU, 8GB, 2-4 concurrent sessions)
+      
+      Orchestrator: {icon: workflow}
+      STT: {icon: mic; label: STT - Deepgram}
+      LLM: {icon: cpu; label: LLM - Google Gemini}
+      TTS: {icon: volume-2; label: TTS - Google Chirp}
+      
+      Orchestrator -> STT
+      STT -> LLM
+      LLM -> TTS
+      TTS -> Orchestrator
+    }
+  }
+}
+
+// API Gateway & Caching - Right side
+API Gateway Ingress: {
+  API Gateway HTTPS Load Balancer: {icon: gcp-load-balancer}
+  API Gateway Managed Group: {
+    icon: gcp-compute-engine
+    label: MIG
+    
+    API Gateway VM 1: {icon: gcp-compute-engine}
+    API Gateway VM 2: {icon: gcp-compute-engine}
+    Redis Cache: {icon: redis}
+  }
+}
+
+// External APIs - Far right
+External APIs: {
+  icon: cloud
+  Birla Opus API: {icon: database}
+  Salesforce API: {icon: cloud}
+  Propex API: {icon: key}
+}
+
+// Data Persistence & Logging - Right side
+Persistence: {
+  icon: database
+  Cloud SQL: {icon: gcp-sql}
+  Cloud Storage: {icon: gcp-storage}
+}
+
+// Monitoring & Observability - Right side
+Observability: {icon: activity}
+
+// ============================================
+// CONNECTIONS
+// ============================================
+
+// Entry to IVR
+Telephone Caller -> IVR Provider: SIP
+WebRTC Client -> LiveKit HTTPS Load Balancer: WebRTC
+
+// IVR to LiveKit
+IVR Provider -> LiveKit HTTPS Load Balancer: SIP
+
+// Load balancer to worker
+LiveKit HTTPS Load Balancer -> LiveKit Worker VM
+
+// Worker to API Gateway
+LiveKit Worker VM -> API Gateway HTTPS Load Balancer: tool calls
+
+// API Gateway LB to VMs
+API Gateway HTTPS Load Balancer -> API Gateway VM 1
+API Gateway HTTPS Load Balancer -> API Gateway VM 2
+
+// API Gateway to Redis
+API Gateway VM 1 <-> Redis Cache
+API Gateway VM 2 <-> Redis Cache
+
+// API Gateway to External APIs
+API Gateway VM 1 -> External APIs: HTTPS
+API Gateway VM 2 -> External APIs: HTTPS
+
+// Worker to Persistence
+LiveKit Worker VM -> Cloud SQL: logs
+LiveKit Worker VM -> Cloud Storage: audio
+
+// Observability
+LiveKit Worker VM -> Observability
+API Gateway VM 1 -> Observability
+API Gateway VM 2 -> Observability
+
+// Call transfer flow
+LiveKit Worker VM -> IVR Provider: transfer
+IVR Provider -> Human Agent Queue

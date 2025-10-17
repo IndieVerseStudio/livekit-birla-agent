@@ -1,0 +1,3 @@
+# Conversation State Files
+This directory stores active conversation states as JSON files.
+Files are automatically created, updated, and archived by the state management system.

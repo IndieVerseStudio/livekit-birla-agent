@@ -1,0 +1,158 @@
+sequenceDiagram
+    actor Customer
+    participant IVR as IVR Provider
+    participant LB as Load Balancer
+    participant Agent as LiveKit Agent
+    participant STT as Speech-to-Text
+    participant Intent as Intent Classifier
+    participant Tools as Agent Tools
+    participant Gateway as API Gateway
+    participant Cache as Redis Cache
+    participant BirlaAPI as Birla Opus API
+    participant SFAPI as Salesforce API
+    participant PropexAPI as Propex API
+    participant DB as Cloud SQL
+    participant Storage as Cloud Storage
+    participant Monitor as Monitoring
+
+    Note over Customer,Monitor: Normal Call Flow - Customer Query Resolution
+
+    Customer->>IVR: 1. Dials support number
+    IVR->>LB: 2. Route call (SIP/WebRTC)
+    LB->>Agent: 3. Assign to available VM worker
+    
+    Agent->>Customer: 4. Greeting message (TTS)
+    Customer->>Agent: 5. Speaks query
+    
+    Agent->>STT: 6. Convert speech to text
+    STT-->>Agent: 7. Transcribed text
+    
+    Agent->>Intent: 8. Classify intent
+    Intent-->>Agent: 9. Intent identified (e.g., "code_validation")
+    
+    Agent->>Tools: 10. Execute tool (check_valid_code)
+    Tools->>Gateway: 11. API call: /api/codes/validate
+    
+    Gateway->>Cache: 12. Check cache for code
+    alt Code in cache
+        Cache-->>Gateway: 13a. Return cached result
+    else Code not in cache
+        Cache-->>Gateway: 13b. Cache miss
+        Gateway->>PropexAPI: 14. Validate code
+        PropexAPI-->>Gateway: 15. Validation result
+        Gateway->>Cache: 16. Store in cache (TTL: 10min)
+    end
+    
+    Gateway-->>Tools: 17. Return validation result
+    Tools-->>Agent: 18. Tool execution result
+    
+    Agent->>Agent: 19. Generate natural language response
+    Agent->>Customer: 20. Speak response (TTS)
+    
+    Agent->>DB: 21. Log interaction
+    Agent->>Storage: 22. Save audio segment
+    Agent->>Monitor: 23. Update metrics
+    
+    Note over Customer,Monitor: Multi-API Call Flow - Complex Query
+
+    Customer->>Agent: 24. "Check my KYC status and points balance"
+    Agent->>STT: 25. Transcribe
+    STT-->>Agent: 26. Text
+    Agent->>Intent: 27. Classify
+    Intent-->>Agent: 28. Multiple intents detected
+    
+    Agent->>Tools: 29. Execute customer_lookup + kyc_status + points_balance
+    
+    par Parallel API Calls
+        Tools->>Gateway: 30a. /api/customer/profile
+        Gateway->>Cache: Check cache
+        Cache-->>Gateway: Cache miss
+        Gateway->>BirlaAPI: Fetch customer profile
+        BirlaAPI-->>Gateway: Profile data
+        Gateway-->>Tools: Return profile
+    and
+        Tools->>Gateway: 30b. /api/customer/kyc-status
+        Gateway->>BirlaAPI: Check KYC status
+        BirlaAPI-->>Gateway: KYC status
+        Gateway-->>Tools: Return status
+    and
+        Tools->>Gateway: 30c. /api/points/balance
+        Gateway->>BirlaAPI: Get points balance
+        BirlaAPI-->>Gateway: Points data
+        Gateway-->>Tools: Return balance
+    end
+    
+    Tools-->>Agent: 31. Aggregated results
+    Agent->>Customer: 32. Comprehensive response
+    
+    Agent->>DB: 33. Log multiple tool executions
+    Agent->>Monitor: 34. Update performance metrics
+    
+    Note over Customer,Monitor: Call Transfer Flow - Escalation to Human
+
+    Customer->>Agent: 35. "I want to speak to a manager"
+    Agent->>Intent: 36. Classify intent
+    Intent-->>Agent: 37. Transfer request detected
+    
+    Agent->>Customer: 38. "I'll transfer you to an agent. Please hold."
+    
+    Agent->>DB: 39. Log call context & transcript
+    Agent->>Gateway: 40. /api/transfer/prepare
+    Gateway->>SFAPI: 41. Push call context to CRM
+    SFAPI-->>Gateway: 42. Case ID created
+    Gateway-->>Agent: 43. Transfer ready
+    
+    Agent->>IVR: 44. Transfer call with context
+    IVR->>IVR: 45. Place in human agent queue
+    Agent->>Storage: 46. Save complete call recording
+    Agent->>DB: 47. Mark session as "transferred"
+    Agent->>Monitor: 48. Update transfer metrics
+    
+    IVR-->>Customer: 49. Queue position announcement
+    Note over Customer,IVR: Customer waits in queue
+    IVR->>Customer: 50. Connected to human agent (with full context)
+    
+    Note over Customer,Monitor: Failed Call Flow - System Error
+
+    Customer->>Agent: 51. Complex query
+    Agent->>Tools: 52. Execute tool
+    Tools->>Gateway: 53. API call
+    Gateway->>BirlaAPI: 54. Request data
+    BirlaAPI-->>Gateway: 55. 500 Internal Server Error
+    
+    Gateway->>Monitor: 56. Log error
+    Monitor->>Monitor: 57. Increment error counter
+    Gateway->>Gateway: 58. Retry logic (3 attempts)
+    Gateway->>BirlaAPI: 59. Retry request
+    BirlaAPI-->>Gateway: 60. Still failing
+    
+    Gateway-->>Tools: 61. Return error with fallback
+    Tools-->>Agent: 62. Tool failed gracefully
+    
+    Agent->>Customer: 63. "I'm experiencing technical difficulties. Let me transfer you."
+    Agent->>IVR: 64. Emergency transfer
+    Agent->>DB: 65. Log error details
+    Agent->>Monitor: 66. Trigger alert (error rate threshold)
+    
+    Monitor->>Monitor: 67. Send alert to ops team
+    
+    Note over Customer,Monitor: Auto-scaling Trigger Flow
+
+    loop High Load Detection
+        Agent->>Monitor: Continuous metrics
+        Monitor->>Monitor: CPU > 70% for 5 min
+        Monitor->>Monitor: Active calls > 3 per VM
+    end
+    
+    Monitor->>LB: Trigger scale-up event
+    LB->>LB: Spin up new VM instance
+    LB->>Agent: Health check new instance
+    Agent-->>LB: Healthy
+    LB->>LB: Add to load balancer pool
+    
+    Note over LB: New VM ready to accept calls
+    
+    Customer->>IVR: New incoming call
+    IVR->>LB: Route call
+    LB->>Agent: Assign to new VM (less load)
+

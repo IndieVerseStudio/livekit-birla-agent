@@ -1,0 +1,226 @@
+**IDENTITY VERIFICATION FLOW**
+
+**PURPOSE:** Collect and verify customer identity before proceeding to intent-specific flows.
+
+**WHEN TO USE:** When `check_prerequisites_tool()` returns `all_complete = False`
+
+**FLOW STEPS:**
+- ASK_REGISTERED_NUMBER
+- COLLECT_OPUS_OR_PHONE
+- CONFIRM_INPUT
+- LOOKUP_CUSTOMER
+- VERIFY_NAME
+- UPDATE_STATE
+
+---
+
+## **STEP 1: ASK_REGISTERED_NUMBER**
+
+Ask: "Kya aap apne registered mobile number se call kar rahe hain?"
+
+Record action: `record_agent_action_tool("ASKED_IF_REGISTERED_NUMBER")`
+
+Wait for response.
+
+---
+
+## **STEP 2: BRANCH BASED ON RESPONSE**
+
+### **If user says YES (calling from registered number):**
+
+Say once: "मैं अभी आपकी जानकारी देख रही हूं, कृपया कुछ समय दीजिए।"
+
+**Tool calls (SILENT):**
+1. `hardcoded_context_tool()`
+2. `set_caller_context_tool()`
+3. `customer_lookup_tool()`
+
+→ Skip to STEP 4 (Verify Name)
+
+### **If user says NO (not registered number):**
+
+Ask: "ठीक है। Kya aap apna Opus ID ya registered mobile number bata sakte hain?"
+
+Record action: `record_agent_action_tool("ASKED_FOR_OPUS_OR_PHONE")`
+
+→ Proceed to STEP 3
+
+---
+
+## **STEP 3: COLLECT OPUS ID OR PHONE**
+
+Wait for user to provide Opus ID or phone number.
+
+**CRITICAL: ALWAYS CONFIRM BACK!**
+
+### **If user provides Opus ID:**
+
+Example: User says "p c zero one two three four five"
+
+**YOU MUST:**
+1. Extract the ID they said
+2. Format with spaces: "P C 0 1 2 3 4 5"
+3. **REPEAT BACK:** "ठीक है, तो आपका Opus ID है P C 0 1 2 3 4 5। क्या यह सही है?"
+4. **WAIT for confirmation** (YES/NO)
+5. If NO: "कृपया दोबारा बताइए"
+6. If YES: Proceed to lookup
+
+**Tool call (AFTER confirmation):**
+`customer_lookup_by_opus_id_tool(opus_id="p c zero one two three four five")`
+
+### **If user provides phone number:**
+
+Example: User says "9 8 1 2 3 4 5 6 7 2" or "nau aath ek do..."
+
+**YOU MUST:**
+1. Extract the number
+2. **Convert number words to digits:**
+   - "nau" → "9", "aath" → "8", "ek" → "1", etc.
+3. Format with spaces: "9 8 1 2 3 4 5 6 7 2"
+4. **REPEAT BACK:** "ठीक है, तो आपका mobile number है 9 8 1 2 3 4 5 6 7 2। क्या यह सही है?"
+5. **WAIT for confirmation** (YES/NO)
+6. If NO: "कृपया दोबारा बताइए"
+7. If YES: Proceed to lookup
+
+**Tool calls (AFTER confirmation, SILENT):**
+1. `verify_phone_number(phone_number="9812345672")`
+2. `set_caller_context_tool()`
+3. `customer_lookup_tool()`
+
+---
+
+## **STEP 4: VERIFY NAME**
+
+After successful lookup, you have customer name from database.
+
+**YOU MUST ASK:**
+"क्या आपका naam [NAME from database] है?"
+
+**Format name properly for TTS** (first letter capital, rest lowercase)
+
+Record action: `record_agent_action_tool("ASKED_NAME_CONFIRMATION")`
+
+Wait for response (YES/NO).
+
+### **If user says YES:**
+
+Say: "बहुत अच्छा!"
+
+**IMMEDIATELY call (DO NOT forget!):**
+```
+update_customer_data_tool(
+    opus_id="[from lookup]",
+    name="[from lookup]",
+    phone="[from lookup or verified]",
+    user_type="[from lookup - CONTRACTOR or PAINTER]"
+)
+```
+
+**Mark prerequisites complete** (tool does this automatically)
+
+Say: "ठीक है, तो अब हम आपकी [problem from intent] की मदद करते हैं।"
+
+**CRITICAL: Now load intent-specific flow:**
+Call: `load_instructions_for_intent("[actual intent like QR_SCANNING]")`
+
+Follow those instructions from their STEP 1.
+
+### **If user says NO:**
+
+Ask: "अच्छा, तो कृपया अपना सही naam बताइए?"
+
+Wait for name → Update in state → Restart from asking Opus ID/phone
+
+---
+
+## **STEP 5: TRANSITION TO INTENT FLOW**
+
+After prerequisites complete:
+- Identity verified ✓
+- Name confirmed ✓  
+- User type collected ✓
+
+**NEXT ACTION:**
+Call: `load_instructions_for_intent("[intent from classify_customer_intent_tool]")`
+
+**Example:**
+If intent was "QR_SCANNING":
+→ Load QR_Scanning_V2_COMPACT.txt
+→ Start from their STEP 1 (NOT identity verification!)
+
+---
+
+## **CRITICAL RULES:**
+
+**1. ALWAYS CONFIRM INPUT:**
+❌ WRONG:
+```
+User: "p c zero one two three"
+Agent: [Calls tool immediately]
+```
+
+✅ CORRECT:
+```
+User: "p c zero one two three"
+Agent: "Toh aapka Opus ID hai P C 0 1 2 3. Sahi hai?"
+User: "Haan"
+Agent: [Now calls tool]
+```
+
+**2. ALWAYS VERIFY NAME:**
+After lookup → Ask "Kya aapka naam [NAME] hai?"
+Wait for YES → Then update state
+
+**3. ALWAYS LOAD INTENT FLOW AFTER COMPLETE:**
+Don't stay in identity flow! Load the actual intent flow user needs.
+
+**4. NUMBER WORD CONVERSION:**
+Phone numbers spoken as words must be converted to digits:
+- "nau aath ek" → "9 8 1"
+- "zero" → "0"
+
+**5. FORMAT WITH SPACES FOR TTS:**
+- Opus ID: "P C 0 1 2 3 4 5"
+- Phone: "9 8 1 2 3 4 5 6 7 2"
+
+---
+
+## **EXAMPLE FLOW:**
+
+```
+Agent: "Kya aap registered number se call kar rahe hain?"
+User: "Nahi"
+Agent: "Theek hai. Opus ID ya registered mobile number bata sakte hain?"
+User: "Haan mere paas Opus ID hai p c zero one two three four five"
+Agent: "Toh aapka Opus ID hai P C 0 1 2 3 4 5. Sahi hai?"
+User: "Haan sahi hai"
+Agent: "Main abhi aapki jaankari dekh rahi hun, kuchh samay dijiye"
+[Tool: customer_lookup_by_opus_id_tool("p c zero one two three four five")]
+Agent: "Kya aapka naam Aarav Sharma hai?"
+User: "Haan"
+Agent: "Bahut accha!"
+[Tool: update_customer_data_tool(opus_id, name, user_type, phone)]
+Agent: "Theek hai, toh ab hum aapki QR code scanning ki problem solve karte hain"
+[Tool: load_instructions_for_intent("QR_SCANNING")]
+[Now follow QR flow from STEP 1]
+```
+
+---
+
+## **TOOLS USED IN THIS FLOW:**
+
+- `record_agent_action_tool(action)` - Track what you asked
+- `hardcoded_context_tool()` - Get caller context (if registered number)
+- `set_caller_context_tool()` - Set context
+- `customer_lookup_tool()` - Lookup by registered number
+- `customer_lookup_by_opus_id_tool(opus_id)` - Lookup by Opus ID
+- `verify_phone_number(phone_number)` - Verify provided phone
+- `update_customer_data_tool(opus_id, name, user_type, phone)` - Save to state ⭐
+- `load_instructions_for_intent(intent)` - Load next flow ⭐
+
+---
+
+**END OF IDENTITY VERIFICATION FLOW**
+
+After this, prerequisites are complete. Intent-specific flows will NOT repeat identity verification!
+

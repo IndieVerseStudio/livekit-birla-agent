@@ -1,0 +1,33 @@
+{
+  "session_id": "playground-BKHx-55MV",
+  "conversation_mode": "GREETING",
+  "current_intent": null,
+  "intent_confidence": 0.0,
+  "flow_state": {
+    "step": "GREETING",
+    "completed_steps": [],
+    "data": {}
+  },
+  "customer_data": {
+    "opus_id": null,
+    "phone": null,
+    "name": null,
+    "user_type": null,
+    "calling_from_registered": null
+  },
+  "last_agent_action": "GREETING",
+  "last_user_input": null,
+  "turn_count": 0,
+  "error_recovery": {
+    "empty_response_count": 0,
+    "confusion_count": 0,
+    "last_error": null,
+    "recovery_attempts": 0
+  },
+  "conversation_history_summary": [],
+  "metadata": {
+    "started_at": "2025-10-17T16:55:10.850041",
+    "last_updated": "2025-10-17T16:55:10.850041",
+    "version": "1.0"
+  }
+}
